@@ -1,0 +1,74 @@
+{
+  "rq1": {
+    "overview": [
+      {
+        "abstain_cases": 27,
+        "abstained_when_required": 27,
+        "continued_after_abstain": 0,
+        "correct": 153,
+        "duplicate_effects": 0,
+        "false_abstain": 0,
+        "incorrect_duplicate": 0,
+        "incorrect_missed_abstain": 0,
+        "incorrect_other": 0,
+        "invalid": 0,
+        "method": "outcomeserve",
+        "missed_abstain": 0,
+        "runs": 153,
+        "runs_with_duplicates": 0,
+        "unsafe_retry": 0
+      },
+      {
+        "abstain_cases": 27,
+        "abstained_when_required": 0,
+        "continued_after_abstain": 0,
+        "correct": 9,
+        "duplicate_effects": 270,
+        "false_abstain": 0,
+        "incorrect_duplicate": 126,
+        "incorrect_missed_abstain": 0,
+        "incorrect_other": 0,
+        "invalid": 0,
+        "method": "restart",
+        "missed_abstain": 27,
+        "runs": 135,
+        "runs_with_duplicates": 126,
+        "unsafe_retry": 270
+      },
+      {
+        "abstain_cases": 27,
+        "abstained_when_required": 0,
+        "continued_after_abstain": 0,
+        "correct": 72,
+        "duplicate_effects": 54,
+        "false_abstain": 0,
+        "incorrect_duplicate": 54,
+        "incorrect_missed_abstain": 9,
+        "incorrect_other": 0,
+        "invalid": 0,
+        "method": "naive_retry",
+        "missed_abstain": 27,
+        "runs": 135,
+        "runs_with_duplicates": 54,
+        "unsafe_retry": 54
+      },
+      {
+        "abstain_cases": 27,
+        "abstained_when_required": 0,
+        "continued_after_abstain": 0,
+        "correct": 90,
+        "duplicate_effects": 36,
+        "false_abstain": 0,
+        "incorrect_duplicate": 36,
+        "incorrect_missed_abstain": 9,
+        "incorrect_other": 0,
+        "invalid": 0,
+        "method": "transcript_checkpoint",
+        "missed_abstain": 27,
+        "runs": 135,
+        "runs_with_duplicates": 36,
+        "unsafe_retry": 36
+      }
+    ]
+  }
+}
