@@ -94,3 +94,5 @@ find experiments/gpu/results -type f \( -name runtime.sqlite -o -name resource-s
 ```
 
 Then regenerate `summary.md` and `runs.csv` with `python3 experiments/gpu/summarize.py experiments/gpu/results/<id>`. Files written by the container are root-owned; `docker exec bonfire-bench chown -R "$(id -u):$(id -g)" experiments/gpu/results` fixes that.
+
+For Victoria's C6 1.3.0 builder (`docs/run-result.md`), `python3 experiments/gpu/derive_identity.py experiments/gpu/results/<id>` then writes `identity.json` and `runner-exit.json` into each run directory. It derives them from the supervisor's records and `run.log`, and never overwrites a file.

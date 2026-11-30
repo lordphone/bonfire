@@ -1,0 +1,26 @@
+{
+  "run_id": "p16k-f10-s011-restart",
+  "task_id": "gpu:p16k:s11",
+  "seed": 11,
+  "method": "restart",
+  "tier": "3",
+  "no_fault": false,
+  "fault_domain": "inference",
+  "boundary": "DURING_GENERATION",
+  "prefix_target_tokens": 16384,
+  "requested_progress": 0.1,
+  "actual_progress": 0.1,
+  "apc": false,
+  "method_order": 1,
+  "configuration_id": "gpu-p16k-f10-46516b38af88",
+  "context_spec_id": "context-11c7ac282be6ff7d1ae394316d27cac1de59ee4a25bc9e7534145949f70486d0",
+  "business_fixture_sha256": "2c05a1c7f48cbb9554e93ea8847543a6d0b5dd35b1cae297952eb791aefddc49",
+  "hardware_id": "GPU-673894ba-fd05-18da-27c6-10391d4cc209",
+  "gpu_name": "NVIDIA GeForce RTX 5090",
+  "driver_version": "580.178.04",
+  "runtime_versions": {
+    "vllm": "0.32.0+cu129",
+    "torch": "2.13.0+cu129"
+  },
+  "environment_lock_sha256": "db82cc5c8b68c3269b8a6620c493618364ee3078b5a64c8640a9d73191d3e0f1"
+}
