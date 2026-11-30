@@ -17,6 +17,10 @@ class InferenceUnavailable(InferenceError):
     """
 
 
+class MalformedCall(InferenceError):
+    """The model's output is not a tool_name/args call. Serving problems stay InferenceError."""
+
+
 TRANSPORT_ERRORS = (OSError, http.client.HTTPException)
 
 
@@ -110,9 +114,9 @@ class CompletionBackend:
         try:
             call = json.loads("".join(text))
         except ValueError as exc:
-            raise InferenceError("stream output is not a structured tool call") from exc
+            raise MalformedCall("stream output is not a structured tool call") from exc
         if not isinstance(call, dict) or set(call) != {"tool_name", "args"} or not isinstance(call["args"], dict):
-            raise InferenceError("invalid streamed tool call")
+            raise MalformedCall("invalid streamed tool call")
         return {"call": call, "generated_token_ids": tokens, "context_spec_id": self.context_id}
 
     def generate(self, prefix_token_ids, *, max_tokens=256, seed=33):
@@ -134,8 +138,8 @@ class CompletionBackend:
         try:
             call = json.loads(choice["text"])
         except (ValueError, KeyError) as exc:
-            raise InferenceError("model output is not a structured tool call") from exc
+            raise MalformedCall("model output is not a structured tool call") from exc
         if not isinstance(call, dict) or set(call) != {"tool_name", "args"} or not isinstance(call["args"], dict):
-            raise InferenceError("expected tool_name/args object")
+            raise MalformedCall("expected tool_name/args object")
         return {"call": call, "generated_token_ids": token_ids, "usage": answer.get("usage", {}),
                 "context_spec_id": self.context_id}

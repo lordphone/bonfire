@@ -8,7 +8,7 @@
 Events are measurement-event 1.1.0 records; run_id, configuration_id and clock_id
 come from the supervisor so they join its FAULT_APPLIED and VERIFIED_COMPLETE.
 
-Exit codes: 0 completed, 1 protocol failure, 3 abstained, 4 restart baseline
+Exit codes: 0 completed, 1 protocol or serving failure, 3 abstained, 4 restart baseline
 needs a supervisor reset, 5 model error (generated call differs from the request).
 """
 
