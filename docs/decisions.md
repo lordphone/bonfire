@@ -4,7 +4,18 @@ Record decisions that change scope, contracts or experiment design: what was dec
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-11-29 | Record how the 11-18 tier rules were applied when the matrix ran; no decision changes ([details](#2026-11-29-gpu-matrix-tiers-as-executed)) | The matrix ran under the 11-18 rule (#14); the record should match what happened | Lordphone (execution), Victoria (statistics), in #13 and #14 |
 | 2026-11-18 | Run the main GPU matrix in four preregistered tiers, and cut by the date the integrated pilot first passes ([details](#2026-11-18-gpu-matrix-tiers-and-cut-rule)) | The 11/15 integrated-pilot gate was missed. The matrix itself needs only about 10 GPU hours, so the integration date, not compute, decides what fits before the 11/25 data freeze | Shirley (proposed; Lordphone and Victoria confirm in the PR) |
+
+## 2026-11-29: GPU matrix tiers as executed
+
+An addendum to the 11-18 entry below, recording how its open points were resolved during execution (#14, data in `experiments/gpu/results/20261122-rtx5090/`). None of this changes a decision.
+
+- **Gate.** The integrated pilot passed on 2026-11-22 as defined: zero duplicate effects, and the fault run's committed prefix equal to the fault-free run's (`pilot/gate.json`). So all tiers ran. In addition, the model-mode protocol check (`verify_workload(token_source="model")`) passes on all 249 OutcomeServe logs (`log-verification.json`). For future gates, equal final prefixes cannot be required in general, because later tokens may differ. The general gate is the model-mode protocol check plus zero duplicates (`docs/gpu-handoff.md`).
+- **1H precision rule, as applied.** "Smallest Tier 1 saving" was evaluated at execution time on the fault → verified difference, with t-intervals. After 10 seeds the 8K H interval was 0.74 s wide, above a quarter of the smallest Tier 1 saving (≈ 0.45 s), so 10 more seeds ran before Tier 2. The rule allows one extension, so Tier 1H is final at 20 pairs. At 20 pairs the 8K width (0.48 s) is still slightly above the threshold (0.43 s). The report states this as a limitation; it is not grounds for further runs.
+- **Order.** The first method alternates by seed, and both methods of a pair run back to back. The 14 runs that failed only on incomplete GPU resource sampling were rerun with the same seed and fixture at the end of their tier, so those pairs are not back to back (`method_order` in each `identity.json` is the order actually executed). Their originals, with valid timing and verification, are kept under `rejected/`. The analysis uses the original back-to-back pairs for timing.
+- **Report CIs.** The report's intervals are paired bootstrap 95% CIs (2000 resamples) from the analysis pipeline. They may differ slightly from the quick t-intervals used for the execution decisions, which stand as made.
+- **Invalid and failed runs.** No run failed verification. The only non-completed outcomes were the 14 resource-sampling cases above, all retained with their reason.
 
 ## 2026-11-18: GPU matrix tiers and cut rule
 
