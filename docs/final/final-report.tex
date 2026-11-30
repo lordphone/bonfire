@@ -1,6 +1,6 @@
 %%%%%%%% 11-868 LLM SYSTEMS FINAL REPORT %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Status (2026-11-30): Victoria's sections are drafted. Sections owned by
-% Shirley and Lordphone are left as gray placeholders (\placeholder{...}),
+% Status (2026-11-30): Victoria's and Lordphone's sections are drafted. Sections owned by
+% Shirley are left as gray placeholders (\placeholder{...}),
 % following docs/work-distribution.md sections 2, 3 and 8.
 %
 % Every RQ1 number below is copied from retained evidence, never typed from memory:
@@ -123,7 +123,19 @@ For the GPU comparisons (RQ2, RQ3) the unit of analysis is a \emph{pair}: restar
 
 \subsection{Worker lifecycle, fault injection and telemetry}
 % Owner: Lordphone.
-\placeholder{Supervisor, fencing, fault hooks, resource sampling, GPU matrix automation (Lordphone).}
+\label{sec:impl-supervisor}
+
+\textbf{Owned processes in the locked environment.} The GPU supervisor (\path{experiments/gpu/matrix.py}) runs inside the pinned vLLM~0.32.0 image (digest in \path{infra/environment.lock.json}), so the inference worker is a child process of the same environment rather than a separate container. Each run starts the tool service and a fresh worker (Qwen3-4B, BF16, APC off), and refuses to start one if the endpoint is already in use, so every run begins from a worker it owns. The container runs under an init process, so vLLM's engine process is reaped when its parent is killed and never holds GPU memory into the next run. A single run is one task of 20 steps whose initial prompt is padded, using the live tokenizer, to within 2 tokens of 2{,}048, 8{,}192 or 16{,}384 tokens.
+
+\textbf{Fault injection.} The fault step is step $\lfloor 20p\rfloor+1$ for progress $p$, so $20p$ steps are committed when it hits. The runner pauses at a \path{DURING_GENERATION} barrier once the first token of that step has streamed. The supervisor then records \path{FAULT_APPLIED}, sends \texttt{SIGKILL} to the worker's whole process tree, releases the runner and starts a replacement worker with a cold cache; no KV state survives. Under \system{}, the runner sees the broken stream as lost inference (a stream that ends without a finish reason is never treated as a malformed call), waits for the replacement and submits the durable committed prefix. Under full restart, the runner exits with a dedicated code; the supervisor advances the task's owner epoch, which fences any write from the old runner, resets the isolated task and starts a new runner from step~1 while the replacement worker loads. Both methods therefore pay the same worker restart. The replacement was requested 65~ms after the fault under \system{} and 117~ms on average under restart (at most 1.3~s), which includes the runner's exit and the reset; the reset itself took at most 5~ms.
+
+\textbf{Constrained generation.} Unconstrained greedy decoding on the 5090 produced the correct JSON call but did not stop after it. Following the plan's scope (a recovery system, not a model-capability benchmark), each step is generated under vLLM structured outputs with a schema that admits exactly that step's call. Generated tokens are still real model tokens with exact IDs, and a call that still differs exits as a model error, separately from protocol failures. None occurred.
+
+\textbf{Telemetry.} Supervisor and runner write schema-validated measurement events on one clock (\texttt{perf\_counter} on one host, shared \texttt{clock\_id}), so fault, readiness, first-token and verification boundaries are directly comparable. A separate sampler records CPU time and RSS of every owned process and NVML GPU memory every 200~ms. A run in which an owned process exited between process discovery and sampling is flagged as incomplete for resources only (Section~\ref{sec:stats}).
+
+\textbf{Matrix automation.} \path{scripts/run_gpu_matrix.py} runs the integrated pilot gate and the preregistered tiers in order, resumes after an interruption, and reruns a failed run into a fresh directory while keeping the original. Every run directory keeps the workload, context specification, both event streams, raw resource samples, the worker log, the SQLite state and the verifier report. After the batch, \path{experiments/gpu/verify_logs.py} reran the model-mode protocol oracle offline on every \system{} database, and \path{derive_identity.py} wrote the C6 identity files from the supervisor's own records.
+
+\textbf{A measurement artifact we removed.} In the first pilot, the durable log re-validated every stored record against the JSON schema on each append. Because each context record carries the full token prefix, this cost about 0.9~s per step by step 20 at 8K and doubled the fault-free \system{} task time (35~s instead of 18~s). The log now schema-checks only records it is about to insert. Stored records are trusted because they were checked before insert, a database trigger rejects any \texttt{UPDATE} of the log table, and the independent oracle still checks every record. The first pilot is retained to show the old cost.
 
 \subsection{Durable log and transactional tool service}
 \label{sec:impl-state}
@@ -239,7 +251,52 @@ Transcript ckpt. & 90 / 135 & 36 & 36 & 0 / 27 \\
 \subsection{RQ2: recovery cost on the RTX 5090}
 \label{sec:rq2-results}
 % Owner: Lordphone. Victoria: pairing, exclusions and CIs per Section 3.4.
-\placeholder{GPU matrix setup, tiers, completion-time and resource results (Lordphone). Use the paired bootstrap estimates from \path{scripts/analyze_runs.py}, not the medians in \path{summary.md}.}
+% Numbers: gpu-matrix.json from scripts/analyze_runs.py on the C6 results built from
+% experiments/gpu/results/20261122-rtx5090 (identity files at 87840df). Per-method means are
+% over the same selected runs.
+
+\textbf{Setup.} One RTX 5090 (32~GB, driver 580.178.04) ran the vLLM~0.32.0 image with Qwen3-4B (BF16, \texttt{max\_model\_len} 32{,}768, APC off) and the supervisor of Section~\ref{sec:impl-supervisor}. The fault is an inference-process kill during generation; the tool service, durable log and runner survive. The integrated pilot gate (8K, 50\%: a fault-free \system{} run and a fault run of each method, all verified with zero duplicate effects, and the fault run's committed prefix equal to the fault-free one) passed on 2026-11-22, so under the preregistered cut rule all four tiers ran: Tier~1 (50\% progress), Tier~1H (no fault, extended once from 10 to 20 pairs under its precision rule), Tier~2 (90\%) and Tier~3 (10\%), each at 2K, 8K and 16K with 20 paired seeds. Within a seed both methods ran back to back, and the first method alternated by seed. The matrix is 480 runs and took about 8 hours on the GPU, reruns included. Fourteen runs in 13 pairs had incomplete resource sampling (an owned process exited mid-sample); they were rerun at the end of their tier, and by the rule of Section~\ref{sec:stats} the analysis uses the original attempts, which were complete and verified, and excludes those pairs from resource comparisons only. Every selected run completed and was verified.
+
+\begin{table}[t]
+\caption{RQ2: time from the inference-process kill to verified task completion (s), means over 20 pairs per cell. $\Delta T$ = restart $-$ \system{}, with paired 95\% bootstrap CI; positive favors resume.}
+\label{tab:rq2}
+\vskip 0.05in
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Prefix & Progress & Restart & \system{} & $\Delta T$ [95\% CI] \\
+\midrule
+2K & 10\% & 26.31 & 27.24 & $-0.93$ [$-1.08$, $-0.80$] \\
+   & 50\% & 25.76 & 24.04 & 1.71 [1.56, 1.87] \\
+   & 90\% & 26.29 & 21.28 & 5.01 [4.91, 5.12] \\
+\midrule
+8K & 10\% & 33.84 & 36.61 & $-2.77$ [$-2.89$, $-2.63$] \\
+   & 50\% & 33.13 & 29.46 & 3.67 [3.49, 3.83] \\
+   & 90\% & 33.83 & 22.81 & 11.01 [10.91, 11.12] \\
+\midrule
+16K & 10\% & 48.49 & 53.54 & $-5.05$ [$-5.25$, $-4.85$] \\
+    & 50\% & 48.01 & 38.80 & 9.21 [8.99, 9.44] \\
+    & 90\% & 48.48 & 25.55 & 22.93 [22.67, 23.16] \\
+\bottomrule
+\end{tabular}
+\vskip -0.05in
+\end{table}
+
+\begin{figure}[t]
+\centering
+% Generated by scripts/make_paper_figures.py --gpu-results ... --gpu-raw experiments/gpu/results/20261122-rtx5090
+\IfFileExists{rq2-recovery-trace.pdf}{\includegraphics[width=\columnwidth]{rq2-recovery-trace.pdf}}{\placeholder{rq2-recovery-trace.pdf: regenerate the GPU figures and add their directory to \texttt{\textbackslash graphicspath}.}}
+\caption{One 16K, 90\% pair: GPU memory of the owned inference processes around the kill ($t=0$). Both methods wait for the same cold replacement worker; restart then runs all 20 steps again, \system{} only the remaining ones. Generated from the raw resource samples by \texttt{make\_paper\_figures.py}.}
+\label{fig:rq2-trace}
+\end{figure}
+
+\textbf{Completion time.} Table~\ref{tab:rq2} gives the primary endpoint. Resume is faster at 50\% and 90\% progress in every cell, by 1.71 to 22.93~s, and slower at 10\% in every cell, by 0.93 to 5.05~s. Every interval excludes zero, and the medians agree with the means to within 0.2~s. Restart's time depends on the prefix but hardly on progress (about 26, 33 and 48~s at 2K, 8K and 16K), because it always runs the whole task again. \system{}'s time falls with progress because only the remaining steps run. Per-method p95 values are within 1~s of the means in every cell (descriptive only, 20 pairs).
+
+\textbf{Time to the first new token.} Both methods reach their first new token 19.9--21.4~s after the kill, and the paired difference is within $\pm 0.2$~s in every cell. This is dominated by the replacement worker: from its start request to readiness took 19.5--19.9~s in every cell for both methods. The remainder, 0.4~s at 2K to 1.5~s at 16K and 90\% for \system{}, is the re-prefill of the replayed prefix plus one decode step, observed on the client stream. For restart, the first new token is the first token of the replayed task (step~1 again), not new progress.
+
+\textbf{Resources.} Peak GPU memory is the same for both methods (within 3.5~MiB; vLLM preallocates 85\% of the device). \system{} used more process CPU time in 8 of 9 cells, up to 5.3~s at 16K and 10\%, consistent with writing and checking durable records. GPU-allocation time follows completion time: \system{} held the GPU 1.3 to 16.9~s less at 50\% and 90\%, and 1.1 to 5.6~s more at 10\%. These comparisons use 16 to 20 pairs per cell after excluding pairs with incomplete sampling.
 
 \subsection{RQ3: failure-free overhead and break-even}
 \label{sec:rq3-results}
@@ -267,8 +324,18 @@ The baselines differ from \system{} by successively fewer mechanisms, so the mat
 \textbf{Limits of the evidence.} The matrix covers five deterministic boundaries with scripted traces on one host and one SQLite database; it shows zero observed violations in these cells, not safety under arbitrary interleavings, concurrent runners or storage loss. The guarantees rest on the tool contract: an API that lies about commits or forgets operation IDs is outside it, and is treated as unqueryable at best.
 
 \subsection{RQ2 and RQ3 findings}
+\label{sec:rq2-findings}
 % Owners: Lordphone (RQ2), Shirley (RQ3).
-\placeholder{Latency decomposition, where resume does not pay off (10\% progress), APC, overhead versus the 5\% target, break-even (Lordphone, Shirley).}
+
+\textbf{The replacement worker dominates recovery.} After an inference-process kill, both methods first wait 19.5--19.9~s for a cold worker. That is 78\% of \system{}'s fault-to-verified time at 16K and 90\%, and 93\% at 2K and 90\%. Re-prefilling the durable prefix is comparatively cheap: the first new token arrives 0.4--1.5~s after the worker is ready, including one decode step. What resume removes is the re-execution of completed steps, so the saving grows with both progress and prefix length (Table~\ref{tab:rq2}): from 1.7~s at 2K and 50\% to 22.9~s at 16K and 90\%. The Week~1 spike on the same GPU breaks the cold start down into imports, engine-process spawn, weight loading and engine initialization, 5~s of which is CUDA graph capture (\path{experiments/spike/report.md}); shortening it, for example with a warm standby worker, would shrink the common term for both methods and is outside this project's scope.
+
+\textbf{Where resume does not pay off.} At 10\% progress \system{} finished 0.9--5.1~s later than restart in every cell. Two steps are committed at the fault, so resume avoids replaying only those, while each of the 18 remaining steps still pays the durable-log overhead that restart, which keeps no log, does not. The loss grows with the prefix because the per-step overhead does (below).
+
+\textbf{APC.} All matrix runs had APC off, and in this fault domain APC could not help: the cache lives in the killed process, and the replacement starts empty. APC matters when only the runner crashes and the worker survives. In the spike, runner-crash recovery to the next token took 633~ms with APC off, almost all of it re-prefill, and 81~ms with APC on, against 21.7~s for an inference kill. A design that keeps the worker alive across runner failures therefore gets near-free resume from the prefix cache, and the durable prefix remains the fallback when the worker itself is lost.
+
+\textbf{Failure-free overhead against the 5\% target.} The proposal targeted under 5\% overhead without faults. Measured $H$ (Tier~1H, 20 pairs) is 1.60~s [1.55, 1.65] at 2K, 4.41~s [4.20, 4.64] at 8K and 7.89~s [7.76, 8.06] at 16K: 25\%, 32\% and 28\% of the fault-free restart task (6.4, 13.9 and 28.6~s, measured from task start, after the worker is ready). The target is missed by a factor of five to six. $H$ grows with the prefix, which points at per-step costs that scale with context length; each context record stores the complete token prefix (Section~\ref{sec:impl-state}), so every commit writes the whole context again. We did not time individual commits, so this attribution is a hypothesis; storing only each step's new tokens is the obvious next experiment. The first pilot showed how sensitive this overhead is to the log path: re-validating stored records alone had doubled the fault-free \system{} task time at 8K (Section~\ref{sec:impl-supervisor}).
+
+\placeholder{Break-even $q=H/(H+S)$ from whole-task $S$, and cost-model prediction versus measurement (Shirley).}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion and Discussion}
@@ -279,12 +346,14 @@ The baselines differ from \system{} by successively fewer mechanisms, so the mat
 
 \textbf{Known limitations (RQ1 and analysis).} \placeholder{Merge with the other limitations.} (1) The correctness matrix uses scripted traces, not model-driven tool calls; model behavior enters only through the GPU runs, which cover the inference-kill fault domain. (2) Guarantees assume the tool contract and a durable store that survives the runner; one SQLite database serves both log and tools, so a distributed log and tool service would need a cross-service commit or the same reconciliation over the network. (3) Abstention trades liveness for safety and needs an external resolution path. (4) RQ2/RQ3 statistics come from 20 pairs per cell on one RTX 5090, so p95 values are descriptive and nothing is pooled across hardware.
 
+\textbf{Known limitations (RQ2).} (1) One GPU, one 4B model, one task shape (20 steps) and one fault domain: an inference-process kill with a cold replacement worker. Warm standby workers, concurrent tasks and runner-only GPU faults were not measured in the matrix. (2) Generation is constrained to each step's exact call, so the GPU runs measure recovery cost, not tool choice, and cannot show model errors. (3) Time to the first new token is observed on the client stream; it includes one decode step, and prefill and decode are not separated. (4) Fourteen runs had incomplete resource sampling and were rerun at the end of their tier; their original attempts enter the timing analysis, and their pairs are excluded from resource comparisons only. (5) Tier~1H was extended once under its precision rule; at 20 pairs the 8K interval for $H$ is still wider than a quarter of the smallest Tier~1 whole-task saving (0.44~s against 0.31~s), so $H$ at 8K is less precise than planned.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Team Member Contributions}
 
 \textbf{Shirley Li.} \placeholder{To be written by Shirley.}
 
-\textbf{Lordphone Wen.} \placeholder{To be written by Lordphone.}
+\textbf{Lordphone Wen} owned the GPU platform, the worker lifecycle and fault-injection experiments, and RQ2. In PR~\#8 he ran the Week~1 spike on the local RTX 5090 (cold start, prefill and decode at 2K--16K, inference- and runner-crash recovery with APC off and on; \path{experiments/spike/}), moved the project's GPU platform from the planned PSC H100 to the 5090 (\path{docs/infrastructure/environment.md}), and wrote the midterm RQ2 section. In PR~\#14 he built the GPU supervisor and matrix automation (\path{experiments/gpu/matrix.py}, \path{scripts/run_gpu_matrix.py}, \path{scripts/gpu_container.sh}, \path{experiments/gpu/summarize.py}); integrated the recovering runner with the real vLLM worker, adding per-step constrained generation, the model-error exit code and measurement events on the supervisor's clock; found and removed the durable-log re-validation cost, made the log table append-only and checked all 249 \system{} logs offline with the model-mode oracle (\path{experiments/gpu/verify_logs.py}); and ran the integrated pilot gate and the full 480-run matrix, keeping every raw run. In PR~\#17 he added the C6 identity files for all 497 run directories (\path{experiments/gpu/derive_identity.py}) and the record of how the tier rules were applied (\path{docs/decisions.md}). He reviewed PRs~\#15, \#16 and \#18, including an end-to-end run of the analysis pipeline on the GPU data, and wrote Sections~\ref{sec:impl-supervisor} and \ref{sec:rq2-results} and the RQ2 parts of Section~\ref{sec:rq2-findings}.
 
 \textbf{Victoria Zhu} owned RQ1 and the durable-state, verification and statistics modules. In PR~\#7 she implemented the durable log and its transaction boundaries (\path{outcomeserve/log/}, \path{outcomeserve/storage.py}, \path{outcomeserve/contracts.py}, \path{schemas/durable-log.schema.json}); the transactional tool service with stable-ID deduplication, stored results, fingerprint mismatch and outcome query (\path{outcomeserve/tools/}, \path{schemas/tool-service.schema.json}); committed-prefix reconstruction (\path{DurableLog.committed_prefix}); the business and protocol oracles (\path{outcomeserve/verify/}); scripted workloads (\path{workloads/}); the CPU fault harness for five boundaries and four methods (\path{experiments/cpu/}); and the run-result schema with paired bootstrap analysis (\path{analysis/pipeline/}, \path{scripts/analyze_runs.py}). In PR~\#15 and its follow-up she added the mixed workload with an idempotent write and the unqueryable external call, the decision oracle (\texttt{decisions.py}), the correctness sweep and exit criteria (\path{analysis/correctness.py}, \path{scripts/run_correctness_matrix.py}), model-token protocol verification for GPU runs (\path{scripts/verify_run.py}), the C6 1.3.0 run-result contract and builder (\path{analysis/runresult.py}, \path{scripts/build_run_result.py}), attempt selection and resource-only exclusion, the GPU hand-off specification (\path{docs/gpu-handoff.md}) and the paper figures (\path{scripts/make_figures.py}, \path{scripts/make_paper_figures.py}). She ran and analyzed the 558-run RQ1 correctness matrix, checked that all 497 retained GPU run directories build into paired results, reviewed PRs~\#11, \#13, \#14 and \#16, and wrote Sections~\ref{sec:rq1-design}, \ref{sec:stats}, \ref{sec:impl-state}--\ref{sec:impl-analysis}, \ref{sec:rq1-results} and \ref{sec:rq1-analysis}.
 
