@@ -30,9 +30,12 @@ def main():
     # Validate grouping before creating output files, including the H/S linkage.
     gpu = [r for r in records if r.get("schema_version") == "1.3.0" and r.get("backend") == "vllm"]
     matrix = gpu_matrix_analysis(gpu) if gpu else None
+    # Main-matrix GPU results are analyzed only in gpu-matrix.json, which knows their
+    # cells, pilot runs, attempts and H/S linkage. The files below cover the rest.
+    legacy = [r for r in records if not (r.get("schema_version") == "1.3.0" and r.get("backend") == "vllm")]
     # Different settings are never pooled: pair_key without the seed identifies a cell.
     cells = {}
-    for record in records:
+    for record in legacy:
         setting = record["pair_key"].split(":", 1)[1]
         cells.setdefault(setting, []).append(record)
     result = {setting: {metric: paired_comparison(rows, metric=metric) for metric in (
@@ -41,7 +44,7 @@ def main():
     args.output.mkdir(parents=True)
     (args.output / "analysis.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     settings = {}
-    for record in records:
+    for record in legacy:
         key = record["pair_key"].split(":", 1)[1].rsplit(":", 1)[0]
         settings.setdefault(key, []).append(record)
     break_even = {setting: whole_task_break_even(rows) for setting, rows in settings.items()}
@@ -82,7 +85,8 @@ def main():
                                  estimate.get("mean_restart_minus_outcomeserve"), interval[0], interval[1],
                                  saving.get("mean_restart_minus_outcomeserve"), h,
                                  (cell["break_even"] or {}).get("break_even_q"), failures])
-    print(json.dumps(result, indent=2))
+    print(json.dumps({"output": str(args.output), "gpu_runs": len(gpu), "other_runs": len(legacy),
+                      "files": sorted(p.name for p in args.output.iterdir())}, indent=2))
     return 0
 
 

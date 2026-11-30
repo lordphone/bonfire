@@ -119,10 +119,11 @@ def test_unestablished_fault_or_mixed_clocks_are_invalid_not_failed(mutate, reas
     assert result["fault_to_verified_seconds"] is None
 
 
-def test_completed_run_without_resource_window_is_not_a_timing_sample():
+def test_incomplete_resource_sampling_keeps_the_run_for_timing_only():
     ident = identity()
     result = assemble(ident, events(ident, fault=30, verified=60), verification(), None, runner_exit_code=0, protocol=protocol_report(ident))
-    assert result["outcome"] == "INFRASTRUCTURE_FAILURE" and not result["passed"]
+    assert result["outcome"] == "COMPLETED" and result["passed"]
+    assert result["resources"]["measurement_valid"] is False
 
 
 def test_identity_must_be_complete_and_closed():
@@ -374,7 +375,7 @@ def test_ram_and_gpu_memory_differences_use_paired_samples_without_inventing_val
 def test_precision_check_requires_all_prefixes_and_positive_savings():
     rows = matrix(range(33, 36), prefixes=((2048, 48), (8192, 56), (16384, 71)))
     precision = gpu_matrix_analysis(rows)["tier_1H_precision"]
-    assert precision["extend_tier_1H"] is False and precision["threshold_seconds"] == 2
+    assert precision["width_exceeds_threshold"] is False and precision["threshold_seconds"] == 2
     for row in rows:
         if not row["no_fault"] and row["gpu_matrix"]["prefix_target_tokens"] == 2048:
             row["task_to_verified_seconds"] = 100 if row["method"] == "outcomeserve" else 60

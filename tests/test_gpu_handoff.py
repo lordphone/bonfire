@@ -13,7 +13,7 @@ import sys
 
 import pytest
 
-from analysis.runresult import assemble, assemble_directory, read_events
+from analysis.runresult import assemble, assemble_directory, fixture_sha256, read_events
 from outcomeserve.context import context_spec_id, scripted_context
 from outcomeserve.contracts import validate_schema
 from outcomeserve.storage import StateStore
@@ -156,7 +156,8 @@ def synthetic_run(folder, *, method, seed=33, prefix=2048, no_fault=False, pilot
     save(folder / "workload.json", workload)
     save(folder / "context.json", spec)
     ident = identity(method, seed, prefix, no_fault=no_fault, task_id=task_id,
-                     context_spec_id=context_spec_id(spec), hardware_id="SYNTHETIC-NO-GPU",
+                     context_spec_id=context_spec_id(spec), business_fixture_sha256=fixture_sha256(workload),
+                     hardware_id="SYNTHETIC-NO-GPU",
                      gpu_name="SYNTHETIC-NOT-HARDWARE", driver_version="synthetic")
     if pilot:
         ident["tier"] = "pilot"
@@ -165,9 +166,11 @@ def synthetic_run(folder, *, method, seed=33, prefix=2048, no_fault=False, pilot
     supervisor = events(ident, fault=None if no_fault else 30, verified=total, failed=bad,
                         reset=(31, 32) if method == "restart" and not no_fault else None)
     if not no_fault:
-        for name, stamp in (("INFERENCE_RESTART_REQUESTED", 31), ("INFERENCE_REPLACEMENT_READY", 39)):
+        # Real supervisor names: one start/ready pair per worker instance (docs/measurement.md).
+        for name, stamp, instance in (("INFERENCE_START_REQUESTED", 1, 1), ("INFERENCE_READY", 2, 1),
+                                      ("INFERENCE_START_REQUESTED", 31, 2), ("INFERENCE_READY", 39, 2)):
             supervisor.append({**supervisor[0], "event_type": name, "monotonic_ns": stamp * 10**9,
-                               "sequence": len(supervisor) + 1})
+                               "sequence": len(supervisor) + 1, "details": {"instance": instance}})
     (folder / "measurements.jsonl").write_text("".join(json.dumps(e) + "\n" for e in supervisor))
     raw = [{"event_type": "TASK_COMPLETED", "monotonic_ns": (total - 1) * 10**9,
             "clock_id": "clock-a", "epoch": 1, "step_id": "none"}]

@@ -30,7 +30,7 @@ Event files may also be in the runner's raw format (one JSON object per line wit
 Then build the result once; it refuses to overwrite an existing `result.json`:
 
 ```bash
-python scripts/build_run_result.py <run-dir> --events measurements.jsonl runner-events.jsonl
+python scripts/build_run_result.py <run-dir>   # events default to measurements.jsonl runner-events.jsonl
 ```
 
 Every event file named by `--events` is required. If a named file is missing, its
@@ -58,8 +58,9 @@ Builder exit code 0 means a valid result was assembled, including valid failed r
 | `requested_progress` | `0.1`, `0.5`, `0.9`; `null` when `no_fault` |
 | `actual_progress` | Completed steps at the fault / 20; 1.0 for a completed no-fault task |
 | `actual_prefix_tokens_at_fault` | Optional: committed prefix tokens when the fault was applied |
+| `attempt` | Optional, default 1: the execution number of this planned run (1 = first execution, 2 = first rerun, ...). A rerun keeps the run's `run_id` and pair key and gets the next attempt |
 | `apc` | Boolean, always recorded |
-| `method_order` | `1` or `2`: position within this seed/prefix/progress pair. The two methods must use different positions. This validates pair-local order only; it does not prove alternation or randomization across seeds, which remains the scheduler's responsibility |
+| `method_order` | `1` or `2`: the run's position relative to its partner's **first** attempt, the run the analysis pairs it with. A rerun that ran after its partner is `2`. The two methods of a pair must use different positions |
 | `configuration_id` | Identifies this run's configuration; every event must match it. Method-specific configuration IDs may differ within a pair |
 | `context_spec_id`, `business_fixture_sha256` | Same for both methods of a pair |
 | `hardware_id`, `gpu_name`, `driver_version` | GPU UUID, model name and driver. Different GPU models are never pooled |
@@ -73,23 +74,23 @@ Intervals follow `docs/measurement.md`. An interval is `null` unless both bounda
 | --- | --- | --- |
 | `task_to_verified_seconds` | `TASK_STARTED` | `VERIFIED_COMPLETE` |
 | `fault_to_verified_seconds` (primary) | `FAULT_APPLIED` | `VERIFIED_COMPLETE` |
-| `fault_to_first_new_token_seconds` (secondary) | `FAULT_APPLIED` | first `FIRST_NEW_TOKEN` at or after the fault |
+| `fault_to_first_new_token_seconds` (secondary) | `FAULT_APPLIED` | first `FIRST_NEW_TOKEN` at or after the fault. For restart this is the first token of the replayed task (step 1 again), not new progress |
 | `reset_seconds` | `TOOL_RESET_STARTED` | `TOOL_RESET_FINISHED` |
-| `inference_restart_seconds` | `INFERENCE_RESTART_REQUESTED` | `INFERENCE_REPLACEMENT_READY` |
+| `inference_restart_seconds` | first `INFERENCE_START_REQUESTED` at or after `FAULT_APPLIED` | first `INFERENCE_READY` after that start (each worker instance has one start/ready pair, `details.instance`) |
 
 ## Outcome
 
 Every run gets exactly one `outcome`. **No outcome is silently excluded from a cell.** INVALID runs remain in raw data, outcome counts and pair diagnostics. Any invalid, valid failed, missing or incompatible pair member suppresses that cell's paired estimate and CI. `complete_pairs` is diagnostic when `estimate` is null; it is not a success-only estimate. `invalid_runs` and `valid_failed_runs` distinguish unusable evidence from recovery/model/infrastructure failures. This rule applies equally to CPU/legacy comparisons, GPU primary/secondary/resource comparisons, H, S and break-even.
 
-Reruns use fresh directories and unique seed/repetition identities, retain all original attempts, and are never silently substituted for an invalid or failed member. Duplicate method entries for a pair are rejected. An unmeasured cell is absent; a measured cell with unusable pairs remains present with null estimates and reasons. Completed-run p95 is explicitly descriptive and is always accompanied by all-run outcome counts.
+Reruns keep every attempt in the dataset with its own `attempt` number. For each pair and method the analysis uses the **first attempt whose fault was established** (not INVALID); later attempts are listed as `superseded_attempts`. The rule depends only on execution order and fault establishment, so a rerun can never replace a slow or failed original. Two runs of one pair and method with the same attempt number are rejected. An unmeasured cell is absent; a measured cell with unusable pairs remains present with null estimates and reasons. Completed-run p95 is explicitly descriptive and is always accompanied by all-run outcome counts.
 
 | Outcome | Rule |
 | --- | --- |
-| `INVALID` | The fault was not established (a one-fault run without exactly one `FAULT_APPLIED`, or a fault in a no-fault run), fault precedes task start, events mix clocks, runs or configurations, or `TASK_STARTED` is not unique |
-| `MODEL_ERROR` | Runner exit code 5: the generated tool call did not match the business request |
-| `RECOVERY_VIOLATION` | The business verifier finds duplicate effects, an incomplete effect audit or a committed tool result that disagrees with the oracle (also after a halt), or, for a run that did not abstain, an inventory mismatch; or an identity-matched valid model-mode protocol/replay check fails (OutcomeServe) |
+| `INVALID` | The fault was not established (a one-fault run without exactly one `FAULT_APPLIED`, or a fault in a no-fault run), fault precedes task start, events mix clocks, runs or configurations, `TASK_STARTED` is not unique, or the identity contradicts the run's own `workload.json` (task, fixture hash) or `context.json` |
+| `MODEL_ERROR` | Runner exit code 5: the generated tool call did not match the business request, and the business verifier found no violation |
+| `RECOVERY_VIOLATION` | Checked first, whatever the exit code: the business verifier finds duplicate effects, an incomplete effect audit or a committed tool result that disagrees with the oracle (also after a halt), or, for a run that did not abstain, an inventory mismatch; or an identity-matched valid model-mode protocol/replay check fails (OutcomeServe) |
 | `ABSTAINED` | Runner exit code 3 with available verification, no duplicate effects, a complete effect audit and no tool-result mismatch. Incomplete final inventory is expected after a halt and does not by itself reclassify abstention as a recovery violation. Query capability alone does not prove availability at decision time; a final snapshot cannot establish false-abstain accuracy |
-| `INFRASTRUCTURE_FAILURE` | Missing required event files or protocol evidence, wrong protocol identity/mode/checkpoint, no verification, a missing `VERIFIED_COMPLETE`, incomplete resource sampling, or any other exit |
+| `INFRASTRUCTURE_FAILURE` | Missing required event files or protocol evidence, wrong protocol identity/mode/checkpoint, no verification, a missing `VERIFIED_COMPLETE`, or any other exit. Incomplete resource sampling is not a failure (see below) |
 | `COMPLETED` | Exit code 0, business verification passes for this task with zero duplicates, timing/resources are complete, and OutcomeServe additionally has a valid completed model-mode protocol report with matching task/context and task_success=true. Replay evidence is optional; if supplied, it must pass. The only outcome with `passed: true` |
 
 Exit code 5 for model errors has been requested from the runner owner. Until it exists, a model error surfaces as `INFRASTRUCTURE_FAILURE` with its `failure_reason`, so it is still counted, just not as its own category.
@@ -102,11 +103,11 @@ Exit code 5 for model errors has been requested from the runner owner. Until it 
 - `gpu-matrix.json`: for each measured (L, f) cell, ΔT (restart − OutcomeServe, fault to verified completion) with a paired 95% bootstrap CI, the secondary first-new-token difference, reset time, descriptive p95, resource differences and outcomes; H(L) from the no-fault pairs; S(L, f) and the break-even q = H / (H + S) from whole-task times; and the Tier 1H precision check;
 - `gpu-heatmap.csv`: one row per measured cell for the 3 × 3 figure. Cells that were not measured have no row; predictions are never written into it.
 
-GPU resource differences include process CPU time, GPU allocation-seconds, peak summed RSS and peak GPU memory. Missing resource metrics remain null and suppress only that metric's estimate; values are never fabricated. Sampled GPU utilization remains in the raw resource samples; this pipeline does not infer utilization from allocation time.
+GPU resource differences include process CPU time, GPU allocation-seconds, peak summed RSS and peak GPU memory. A run with incomplete resource sampling (`measurement_valid: false`) stays a valid sample for timing and verification. Its pair is left out of the resource comparisons only and listed in that comparison's `excluded_pairs`; values are never fabricated. Sampled GPU utilization remains in the raw resource samples; this pipeline does not infer utilization from allocation time.
 
 One GPU analysis accepts only one GPU model/driver, hardware UUID, context, runtime/environment lock, APC setting and fault domain/boundary. Analyze other configurations separately; H from one configuration must not be combined with S from another. The analyzer rejects mixed input before creating its output directory.
 
-**Tier 1H precision check.** Use 2000 paired bootstrap resamples. Only evaluate when all three Tier 1 prefix cells have positive, usable whole-task savings and all three prefixes have usable H confidence intervals. Otherwise the check is null (undetermined), not a recommendation to stop sampling. If the full width of H's 95% CI, at any prefix length, is larger than 0.25 × the smallest Tier 1 whole-task saving S, report a recommendation for 10 more 1H seeds before Tier 2. This implements the proposed decision rule without changing its sample-size policy or running extra experiments. Break-even q is a point estimate from H/S, not a confidence interval or an observed crash rate.
+**Tier 1H precision diagnostic.** With 2000 paired bootstrap resamples, `gpu-matrix.json` reports the full width of H's 95% CI per prefix, its pair count, and whether it exceeds 0.25 × the smallest Tier 1 whole-task saving S (`width_exceeds_threshold`). It is reported, not a recommendation: the execution-time rule (one 10-seed extension, judged on fault → verified) and its application are recorded in `docs/decisions.md`. Break-even q is a point estimate from H/S, not a confidence interval or an observed crash rate.
 
 ## Report figures and tables
 
@@ -120,7 +121,7 @@ Either input may be left out. The script writes:
 - `rq1-correctness.pdf/png` and `rq1-correctness-table.tex`;
 - `rq2-delta-t-heatmap.pdf/png`, where unmeasured cells are hatched and labelled, never filled;
 - `rq2-resource-table.tex`;
-- `rq3-break-even.pdf/png`, with q on a log scale and labelled as an assumption;
+- `rq3-break-even.pdf/png`, q from 0 to 1, labelled as an assumption; colour is prefix length, line style is progress;
 - `figures-data.json`, every plotted number.
 
 Rerunning on the same results gives byte-identical files. That is the reproducibility check before the data freeze: regenerate into a new directory and compare `figures-data.json`.
