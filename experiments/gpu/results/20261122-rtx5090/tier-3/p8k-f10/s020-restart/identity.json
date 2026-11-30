@@ -10,6 +10,7 @@
   "prefix_target_tokens": 8192,
   "requested_progress": 0.1,
   "actual_progress": 0.1,
+  "attempt": 1,
   "apc": false,
   "method_order": 2,
   "configuration_id": "gpu-p8k-f10-7874c2ab1b9d",

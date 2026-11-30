@@ -10,6 +10,7 @@
   "prefix_target_tokens": 2048,
   "requested_progress": 0.5,
   "actual_progress": 0.5,
+  "attempt": 1,
   "apc": false,
   "method_order": 1,
   "configuration_id": "gpu-p2k-f50-b2de8bf688ed",

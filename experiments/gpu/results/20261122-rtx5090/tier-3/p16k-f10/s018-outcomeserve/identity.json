@@ -10,6 +10,7 @@
   "prefix_target_tokens": 16384,
   "requested_progress": 0.1,
   "actual_progress": 0.1,
+  "attempt": 1,
   "apc": false,
   "method_order": 1,
   "configuration_id": "gpu-p16k-f10-46516b38af88",

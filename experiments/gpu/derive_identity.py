@@ -1,16 +1,20 @@
 """Write the C6 1.3.0 `identity.json` and `runner-exit.json` for every GPU run.
 
-    python3 experiments/gpu/derive_identity.py experiments/gpu/results/<id> [--vllm V --torch V]
+    python3 experiments/gpu/derive_identity.py experiments/gpu/results/<id> [--replace] [--vllm V --torch V]
 
 Both files are derived from the supervisor's own records in each run directory
 (`result.json`, `workload.json`, `resources.json`, `runner-boundary.json`,
 `runner-events.jsonl`, `runtime.sqlite.gz`) and from `run.log`. Field names
-follow docs/run-result.md. Files are created exclusively, so retained evidence
-is never overwritten. Pilot runs and `rejected/` originals are included.
+follow docs/run-result.md. Only these two derived files are written; retained
+evidence is never touched. They are created exclusively unless `--replace` is
+given, which rewrites existing derived files. Pilot runs and `rejected/`
+originals are included.
 
-- `method_order` is the position actually executed within the pair, from the
-  execution order in `run.log`. A rerun ran at the end of its tier, so it is
-  usually 2 even when the schedule put it first.
+- `attempt` is the execution number of the planned run: `rejected/<name>-N` is
+  attempt N, and the kept run is the last attempt.
+- `method_order` is the run's position relative to its partner's first attempt,
+  from the execution order in `run.log`. First attempts ran back to back as
+  scheduled; a rerun ran at the end of its tier, after its partner, so it is 2.
 - `actual_progress` is completed steps at the fault / 20: the fault hits step
   `int(20 × p) + 1` after its first token, so that step is not complete.
 - `runtime_versions` are the image's package versions. The matrix result.json did
@@ -65,20 +69,16 @@ def prefix_at_fault(run: Path, fault_step: str) -> int | None:
     return None
 
 
-def execution_order(root: Path) -> dict[tuple[str, int], int]:
-    """(run_id, attempt) → global position. Attempt n is `rejected/<name>-n`; the kept run is the last."""
+def execution_order(root: Path) -> tuple[dict[tuple[str, int], int], dict[str, int]]:
+    """(run_id, attempt) → position in run.log, and the number of executions per run_id."""
     order, seen = {}, {}
-    lines = (root / "run.log").read_text().splitlines()
-    for index, line in enumerate(lines):
+    for index, line in enumerate((root / "run.log").read_text().splitlines()):
         if not line.startswith("{"):
             continue
         run_id = json.loads(line)["run"]
         seen[run_id] = seen.get(run_id, 0) + 1
         order[run_id, seen[run_id]] = index
-    for (run_id, attempt) in list(order):
-        if attempt == seen[run_id]:
-            order[run_id, 0] = order[run_id, attempt]  # 0 = the kept run
-    return order
+    return order, seen
 
 
 def runs(root: Path):
@@ -87,7 +87,10 @@ def runs(root: Path):
 
 
 def attempt(run: Path) -> int:
-    return int(run.name.rsplit("-", 1)[1]) if run.parent.name == "rejected" else 0
+    """Execution number: `rejected/<name>-N` is attempt N; the kept run follows its rejected attempts."""
+    if run.parent.name == "rejected":
+        return int(run.name.rsplit("-", 1)[1])
+    return len(list((run.parent / "rejected").glob(run.name + "-*"))) + 1
 
 
 def tier(run: Path, root: Path) -> str:
@@ -98,16 +101,21 @@ def tier(run: Path, root: Path) -> str:
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("root", type=Path)
+    parser.add_argument("--replace", action="store_true", help="rewrite existing identity.json / runner-exit.json")
     parser.add_argument("--vllm", default="0.32.0+cu129")
     parser.add_argument("--torch", default="2.13.0+cu129")
     args = parser.parse_args()
     root = args.root
     lock_sha = hashlib.sha256((ROOT / "infra/environment.lock.json").read_bytes()).hexdigest()
-    order = execution_order(root)
+    order, executions = execution_order(root)
     all_runs = list(runs(root))
     results = {run: json.loads((run / "result.json").read_text()) for run in all_runs}
-    kept = {(tier(run, root), r["cell"], r["seed"], r["method"]): run
-            for run, r in results.items() if attempt(run) == 0}
+    attempts = {run: attempt(run) for run in results}
+    for run, result in results.items():
+        if tier(run, root) != "pilot" and executions.get(result["run_id"]) != max(
+                n for other, n in attempts.items() if results[other]["run_id"] == result["run_id"]
+                and tier(other, root) == tier(run, root)):
+            raise SystemExit(f"{run}: run.log executions do not match the run directories")
     written = 0
     with tempfile.TemporaryDirectory() as scratch:
         for run, result in results.items():
@@ -121,9 +129,8 @@ def main():
                 method_order = 1 if result["method"] == "outcomeserve" else 2
             else:
                 other = "restart" if result["method"] == "outcomeserve" else "outcomeserve"
-                partner = kept[run_tier, result["cell"], result["seed"], other]
-                mine = order[result["run_id"], attempt(run)]
-                method_order = 1 if mine < order[results[partner]["run_id"], 0] else 2
+                partner_first = order[result["run_id"].removesuffix(result["method"]) + other, 1]
+                method_order = 1 if order[result["run_id"], attempts[run]] < partner_first else 2
             no_fault = result["no_fault"]
             identity = {
                 "run_id": result["run_id"], "task_id": workload["task_id"], "seed": result["seed"],
@@ -132,7 +139,7 @@ def main():
                 "prefix_target_tokens": result["target_initial_prefix"],
                 "requested_progress": None if no_fault else result["requested_progress"],
                 "actual_progress": 1.0 if no_fault else (int(result["fault_step"].removeprefix("step-")) - 1) / STEPS,
-                "apc": result["apc"], "method_order": method_order,
+                "attempt": attempts[run], "apc": result["apc"], "method_order": method_order,
                 "configuration_id": result["configuration_id"],
                 "context_spec_id": context_spec_id(run, workload["task_id"], Path(scratch)),
                 "business_fixture_sha256": fixture_sha256(workload),
@@ -147,7 +154,7 @@ def main():
             code = EXIT_CODE[result["runner_exit"]]
             runner_exit = {"exit_code": code, "failure_reason": None if code == 0 else result.get("failure_reason")}
             for name, content in (("identity.json", identity), ("runner-exit.json", runner_exit)):
-                with (run / name).open("x") as stream:  # never overwrite
+                with (run / name).open("w" if args.replace else "x") as stream:  # derived files only
                     stream.write(json.dumps(content, indent=2) + "\n")
             written += 1
     print(f"wrote identity.json and runner-exit.json for {written} runs")
