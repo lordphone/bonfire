@@ -8,7 +8,40 @@ _To be added by Shirley._
 
 ## Lordphone Wen
 
-_To be added by Lordphone._
+Owner of the GPU platform, worker lifecycle and fault-injection experiments, and RQ2 (work distribution §3).
+
+### Week of 10/26
+
+- **PR #6** (closed): proposed the PSC H100 as the primary platform with `max_model_len` 32768, plus an H100 spike Slurm job (`lordphone/spike-job`). Superseded by the move to the local RTX 5090 in #8.
+
+### Week of 11/2
+
+- **PR #8** (merged 11/12): Week 1 spike on the local RTX 5090.
+  - Cold start, prefill (2K / 8K / 16K, APC off and on), decode, and recovery after an inference-process kill and a runner kill (APC off and on), with 2,630 schema-valid telemetry events: `experiments/spike/`, `experiments/spike/report.md`.
+  - Moved the GPU platform to the 5090 and documented the locked environment: `docs/infrastructure/environment.md`.
+  - Midterm RQ2 section and recovery figure: `docs/midterm/`.
+  - Review fixes: removed a harness wait from the inference-recovery interval, corrected claims, labelled the 86 s empty-JIT cold start as n=1.
+
+### Week of 11/16
+
+- **PR #14** (merged 11/26): GPU integration and the main matrix on the RTX 5090.
+  - Supervisor and matrix automation: `experiments/gpu/matrix.py`, `scripts/run_gpu_matrix.py` (pilot, tiers, resume, `--rerun-failed`), `scripts/gpu_container.sh`, `experiments/gpu/summarize.py`, `docs/infrastructure/gpu-matrix.md`.
+  - Runner on the real worker: per-step constrained generation (structured outputs), shorter instruction (makes the 2K cell possible), `MODEL_ERROR` / exit 5, runner events through `Measurements` on the supervisor's clock.
+  - Durable log: schema-check only new records (the full re-validation had doubled the fault-free task time at 8K).
+  - Ran the integrated pilot gate (passed 11/22) and the full preregistered matrix: Tiers 1, 1H (extended to 20 pairs), 2 and 3, 480 runs plus 14 resource-sampling reruns, all verified with zero duplicate effects: `experiments/gpu/results/20261122-rtx5090/`.
+- Confirmed #13 (GPU matrix tiers and cut rule) for execution.
+
+### Week of 11/23
+
+- Review fixes in **#14**: append-only trigger on `log_records`, and offline model-mode verification of every OutcomeServe log (`experiments/gpu/verify_logs.py`, 249/249 pass).
+- **PR #17** (opened 11/29): C6 identity files for all 497 run directories (`experiments/gpu/derive_identity.py`), model errors narrowed to malformed or wrong calls (`MalformedCall`), and the `docs/decisions.md` record of how the tier rules were applied.
+- Reviews: #15 (end-to-end run of the analysis pipeline on the GPU data), #16 (cost model v2: break-even must use whole-task S).
+
+### Week of 11/30
+
+- **PR #17** revisions: `attempt` and `method_order` relative to the partner's first attempt (for #18), and the corrected 1H metric and rerun pairing in the decisions addendum.
+- Review: #18.
+- Final report: Sections 4.2 (worker lifecycle, fault injection and telemetry) and 5.2 (RQ2), the RQ2 findings and limitations, and my contribution paragraph.
 
 ## Victoria Zhu
 
