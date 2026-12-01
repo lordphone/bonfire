@@ -1,0 +1,618 @@
+{
+  "spike": "experiments/spike/results/20261103-rtx5090",
+  "spike_validation": {
+    "calibration": {
+      "prefill_miss": [
+        4.312030754934838e-05,
+        1.4451563429599798e-09
+      ],
+      "prefill_hit": [
+        0.010860407878378369,
+        1.8902645494615717e-06
+      ],
+      "decode_points": [
+        [
+          2048,
+          161.29549618383237
+        ],
+        [
+          16384,
+          128.73631144784935
+        ]
+      ],
+      "worker_startup": 20.453253356,
+      "source": {
+        "prefill_miss": "prefill-apc-off first pass, medians at [2048, 8192, 16384]",
+        "prefill_hit": "prefill-apc-on repeat pass, medians at [2048, 8192, 16384]",
+        "decode": "decode fixed-512 medians at contexts [2048, 16384]",
+        "worker_startup": "coldstart page_cache/warm median, n=5"
+      }
+    },
+    "runner_fixed_costs": {
+      "detect": 0.007021042,
+      "teardown": 0.000635632,
+      "runner_start": 0.032831068000000005,
+      "reconcile": 0.001157572
+    },
+    "cells": [
+      {
+        "cell": "inference kill, APC off",
+        "basis": "fixed costs in-cell; startup from coldstart",
+        "prefix_tokens": 10112,
+        "n": 5,
+        "measured_s": 21.65711984,
+        "predicted_s": 21.45436729495411,
+        "relative_error": -0.00936193485300904,
+        "components_s": {
+          "detect": 0.387602055,
+          "teardown": 0.021353858,
+          "startup": 20.453253356,
+          "reconcile": 0.001360625,
+          "replay_prefill": 0.5838034624844053,
+          "first_token": 0.006993938469705363
+        }
+      },
+      {
+        "cell": "runner kill, APC off",
+        "basis": "fixed costs in-cell",
+        "prefix_tokens": 10112,
+        "n": 5,
+        "measured_s": 0.632629078,
+        "predicted_s": 0.6324427149541106,
+        "relative_error": -0.0002945850141421583,
+        "components_s": {
+          "detect": 0.007021042,
+          "teardown": 0.000635632,
+          "startup": 0.032831068000000005,
+          "reconcile": 0.001157572,
+          "replay_prefill": 0.5838034624844053,
+          "first_token": 0.006993938469705363
+        }
+      },
+      {
+        "cell": "runner kill, APC on",
+        "basis": "held out: fixed costs from the APC-off cell",
+        "prefix_tokens": 10112,
+        "n": 5,
+        "measured_s": 0.08060228,
+        "predicted_s": 0.07861401547223915,
+        "relative_error": -0.02466759659603739,
+        "components_s": {
+          "detect": 0.007021042,
+          "teardown": 0.000635632,
+          "startup": 0.032831068000000005,
+          "reconcile": 0.001157572,
+          "replay_prefill": 0.029974763002533784,
+          "first_token": 0.006993938469705363
+        }
+      }
+    ]
+  },
+  "version": "v2",
+  "matrix": "experiments/gpu/analysis/20261122-rtx5090/selected-runs.csv",
+  "matrix_validation": {
+    "task_shape": {
+      "steps": 20,
+      "initial_prefix": 2048,
+      "step_prompt": 30,
+      "generated": 30,
+      "tool_result": 19,
+      "tool_seconds": 0.002
+    },
+    "logging_cost": {
+      "base": 0.019053467481387896,
+      "per_token": 2.191973797993427e-05
+    },
+    "H": [
+      {
+        "prefix": 2048,
+        "measured_H": 1.5993484356,
+        "predicted_H": 1.7991569214249994,
+        "basis": "leave this prefix out"
+      },
+      {
+        "prefix": 8192,
+        "measured_H": 4.4116508842,
+        "predicted_H": 4.297474606585714,
+        "basis": "leave this prefix out"
+      },
+      {
+        "prefix": 16384,
+        "measured_H": 7.8949761679,
+        "predicted_H": 8.161387482333334,
+        "basis": "leave this prefix out"
+      }
+    ],
+    "S": [
+      {
+        "cell": "p2k-f10",
+        "pairs": 20,
+        "measured_S": -0.9325535761000001,
+        "v1_S": 0.46841439978541605,
+        "v2_S": -1.0410507109577283,
+        "v2_logging_after_fault": 1.5094651107431443,
+        "measured_first_token": 20.2084732635,
+        "predicted_first_token": 20.56298376517514
+      },
+      {
+        "cell": "p2k-f50",
+        "pairs": 20,
+        "measured_S": 1.7136682894499997,
+        "v1_S": 2.8903927841192956,
+        "v2_S": 1.9825346839120677,
+        "v2_logging_after_fault": 0.9078581002072279,
+        "measured_first_token": 19.8308464765,
+        "predicted_first_token": 20.594898597443365
+      },
+      {
+        "cell": "p2k-f90",
+        "pairs": 20,
+        "measured_S": 5.01388944995,
+        "v1_S": 5.584104760724621,
+        "v2_S": 5.388679866279857,
+        "v2_logging_after_fault": 0.19542489444476405,
+        "measured_first_token": 20.278308832,
+        "predicted_first_token": 20.62796890550763
+      },
+      {
+        "cell": "p8k-f10",
+        "pairs": 20,
+        "measured_S": -2.76845674325,
+        "v1_S": 0.8592309177849411,
+        "v2_S": -3.0743818556350937,
+        "v2_logging_after_fault": 3.933612773420035,
+        "measured_first_token": 20.569834837499997,
+        "predicted_first_token": 20.92223198308207
+      },
+      {
+        "cell": "p8k-f50",
+        "pairs": 20,
+        "measured_S": 3.6661863874000007,
+        "v1_S": 6.32566537163401,
+        "v2_S": 4.07105856993962,
+        "v2_logging_after_fault": 2.2546068016943894,
+        "measured_first_token": 20.2817088165,
+        "predicted_first_token": 20.965381100974664
+      },
+      {
+        "cell": "p8k-f90",
+        "pairs": 20,
+        "measured_S": 11.011914035699998,
+        "v1_S": 12.15633819677936,
+        "v2_S": 11.691563562037164,
+        "v2_logging_after_fault": 0.4647746347421964,
+        "measured_first_token": 20.589097754,
+        "predicted_first_token": 21.0096860156694
+      },
+      {
+        "cell": "p16k-f10",
+        "pairs": 20,
+        "measured_S": -5.049156649899999,
+        "v1_S": 1.5613860302345846,
+        "v2_S": -5.604423626754639,
+        "v2_logging_after_fault": 7.165809656989223,
+        "measured_first_token": 21.227287307,
+        "predicted_first_token": 21.571127274955863
+      },
+      {
+        "cell": "p16k-f50",
+        "pairs": 20,
+        "measured_S": 9.2098810797,
+        "v1_S": 12.478009382453601,
+        "v2_S": 8.427737645442996,
+        "v2_logging_after_fault": 4.050271737010605,
+        "measured_first_token": 20.8500490095,
+        "predicted_first_token": 21.62917344060289
+      },
+      {
+        "cell": "p16k-f90",
+        "pairs": 20,
+        "measured_S": 22.92993790335,
+        "v1_S": 23.86232661311269,
+        "v2_S": 23.03841899130725,
+        "v2_logging_after_fault": 0.8239076218054395,
+        "measured_first_token": 21.350355434,
+        "predicted_first_token": 21.688374066504178
+      }
+    ],
+    "mean_abs_error_s": {
+      "v1": 2.3767286978142796,
+      "v2": 0.39872136288671395
+    },
+    "notes": "first-token prediction excludes detect/teardown: the matrix supervisor kills on its barrier, so FAULT_APPLIED -> FIRST_NEW_TOKEN starts at the kill"
+  },
+  "task_shape": {
+    "steps": 20,
+    "initial_prefix": 2048,
+    "step_prompt": 30,
+    "generated": 30,
+    "tool_result": 19,
+    "tool_seconds": 0.002
+  },
+  "predictions": {
+    "inference, APC off": [
+      {
+        "initial_prefix": 2048,
+        "progress": 0.1,
+        "domain": "inference",
+        "apc": false,
+        "completed_steps": 2,
+        "restart_redo_s": 0.5719311840922874,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.10351678430687132,
+        "outcomeserve_logging_after_fault_s": 1.5094651107431443,
+        "S": -1.0410507109577283,
+        "H": 1.642550270372975,
+        "break_even_q": null
+      },
+      {
+        "initial_prefix": 2048,
+        "progress": 0.5,
+        "domain": "inference",
+        "apc": false,
+        "completed_steps": 10,
+        "restart_redo_s": 3.025768483748694,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.13537569962939808,
+        "outcomeserve_logging_after_fault_s": 0.9078581002072279,
+        "S": 1.9825346839120677,
+        "H": 1.642550270372975,
+        "break_even_q": 0.45310669710826873
+      },
+      {
+        "initial_prefix": 2048,
+        "progress": 0.9,
+        "domain": "inference",
+        "apc": false,
+        "completed_steps": 18,
+        "restart_redo_s": 5.752493835930807,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.1683890752061857,
+        "outcomeserve_logging_after_fault_s": 0.19542489444476405,
+        "S": 5.388679866279857,
+        "H": 1.642550270372975,
+        "break_even_q": 0.2336078095084084
+      },
+      {
+        "initial_prefix": 8192,
+        "progress": 0.1,
+        "domain": "inference",
+        "apc": false,
+        "completed_steps": 2,
+        "restart_redo_s": 1.3214060239440273,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.4621751061590862,
+        "outcomeserve_logging_after_fault_s": 3.933612773420035,
+        "S": -3.0743818556350937,
+        "H": 4.336047673347299,
+        "break_even_q": null
+      },
+      {
+        "initial_prefix": 8192,
+        "progress": 0.5,
+        "domain": "inference",
+        "apc": false,
+        "completed_steps": 10,
+        "restart_redo_s": 6.830922500397551,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.5052571287635417,
+        "outcomeserve_logging_after_fault_s": 2.2546068016943894,
+        "S": 4.07105856993962,
+        "H": 4.336047673347299,
+        "break_even_q": 0.5157598283963208
+      },
+      {
+        "initial_prefix": 8192,
+        "progress": 0.9,
+        "domain": "inference",
+        "apc": false,
+        "completed_steps": 18,
+        "restart_redo_s": 12.70583180840162,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.549493611622258,
+        "outcomeserve_logging_after_fault_s": 0.4647746347421964,
+        "S": 11.691563562037164,
+        "H": 4.336047673347299,
+        "break_even_q": 0.27053611481257567
+      },
+      {
+        "initial_prefix": 16384,
+        "progress": 0.1,
+        "domain": "inference",
+        "apc": false,
+        "completed_steps": 2,
+        "restart_redo_s": 2.6714921330338917,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 1.110106102799307,
+        "outcomeserve_logging_after_fault_s": 7.165809656989223,
+        "S": -5.604423626754639,
+        "H": 7.92737754397973,
+        "break_even_q": null
+      },
+      {
+        "initial_prefix": 16384,
+        "progress": 0.5,
+        "domain": "inference",
+        "apc": false,
+        "completed_steps": 10,
+        "restart_redo_s": 13.646161650899936,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 1.168152268446334,
+        "outcomeserve_logging_after_fault_s": 4.050271737010605,
+        "S": 8.427737645442996,
+        "H": 7.92737754397973,
+        "break_even_q": 0.48470325351829796
+      },
+      {
+        "initial_prefix": 16384,
+        "progress": 0.9,
+        "domain": "inference",
+        "apc": false,
+        "completed_steps": 18,
+        "restart_redo_s": 25.08967950746031,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 1.227352894347622,
+        "outcomeserve_logging_after_fault_s": 0.8239076218054395,
+        "S": 23.03841899130725,
+        "H": 7.92737754397973,
+        "break_even_q": 0.25600431543706975
+      }
+    ],
+    "runner, APC off": [
+      {
+        "initial_prefix": 2048,
+        "progress": 0.1,
+        "domain": "runner",
+        "apc": false,
+        "completed_steps": 2,
+        "restart_redo_s": 0.5719311840922874,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.10331373130687131,
+        "outcomeserve_logging_after_fault_s": 1.5094651107431443,
+        "S": -1.0408476579577282,
+        "H": 1.642550270372975,
+        "break_even_q": null
+      },
+      {
+        "initial_prefix": 2048,
+        "progress": 0.5,
+        "domain": "runner",
+        "apc": false,
+        "completed_steps": 10,
+        "restart_redo_s": 3.025768483748694,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.13517264662939807,
+        "outcomeserve_logging_after_fault_s": 0.9078581002072279,
+        "S": 1.982737736912068,
+        "H": 1.642550270372975,
+        "break_even_q": 0.4530813185248339
+      },
+      {
+        "initial_prefix": 2048,
+        "progress": 0.9,
+        "domain": "runner",
+        "apc": false,
+        "completed_steps": 18,
+        "restart_redo_s": 5.752493835930807,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.1681860222061857,
+        "outcomeserve_logging_after_fault_s": 0.19542489444476405,
+        "S": 5.388882919279857,
+        "H": 1.642550270372975,
+        "break_even_q": 0.2336010634062604
+      },
+      {
+        "initial_prefix": 8192,
+        "progress": 0.1,
+        "domain": "runner",
+        "apc": false,
+        "completed_steps": 2,
+        "restart_redo_s": 1.3214060239440273,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.4619720531590862,
+        "outcomeserve_logging_after_fault_s": 3.933612773420035,
+        "S": -3.074178802635094,
+        "H": 4.336047673347299,
+        "break_even_q": null
+      },
+      {
+        "initial_prefix": 8192,
+        "progress": 0.5,
+        "domain": "runner",
+        "apc": false,
+        "completed_steps": 10,
+        "restart_redo_s": 6.830922500397551,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.5050540757635417,
+        "outcomeserve_logging_after_fault_s": 2.2546068016943894,
+        "S": 4.07126162293962,
+        "H": 4.336047673347299,
+        "break_even_q": 0.5157473717854428
+      },
+      {
+        "initial_prefix": 8192,
+        "progress": 0.9,
+        "domain": "runner",
+        "apc": false,
+        "completed_steps": 18,
+        "restart_redo_s": 12.70583180840162,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.549290558622258,
+        "outcomeserve_logging_after_fault_s": 0.4647746347421964,
+        "S": 11.691766615037164,
+        "H": 4.336047673347299,
+        "break_even_q": 0.2705326874475755
+      },
+      {
+        "initial_prefix": 16384,
+        "progress": 0.1,
+        "domain": "runner",
+        "apc": false,
+        "completed_steps": 2,
+        "restart_redo_s": 2.6714921330338917,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 1.1099030497993072,
+        "outcomeserve_logging_after_fault_s": 7.165809656989223,
+        "S": -5.604220573754639,
+        "H": 7.92737754397973,
+        "break_even_q": null
+      },
+      {
+        "initial_prefix": 16384,
+        "progress": 0.5,
+        "domain": "runner",
+        "apc": false,
+        "completed_steps": 10,
+        "restart_redo_s": 13.646161650899936,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 1.167949215446334,
+        "outcomeserve_logging_after_fault_s": 4.050271737010605,
+        "S": 8.427940698442995,
+        "H": 7.92737754397973,
+        "break_even_q": 0.4846972358763128
+      },
+      {
+        "initial_prefix": 16384,
+        "progress": 0.9,
+        "domain": "runner",
+        "apc": false,
+        "completed_steps": 18,
+        "restart_redo_s": 25.08967950746031,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 1.227149841347622,
+        "outcomeserve_logging_after_fault_s": 0.8239076218054395,
+        "S": 23.03862204430725,
+        "H": 7.92737754397973,
+        "break_even_q": 0.2560026367428582
+      }
+    ],
+    "runner, APC on": [
+      {
+        "initial_prefix": 2048,
+        "progress": 0.1,
+        "domain": "runner",
+        "apc": true,
+        "completed_steps": 2,
+        "restart_redo_s": 0.4885572167891873,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.016187903474490596,
+        "outcomeserve_logging_after_fault_s": 1.5094651107431443,
+        "S": -1.0370957974284476,
+        "H": 1.642550270372975,
+        "break_even_q": null
+      },
+      {
+        "initial_prefix": 2048,
+        "progress": 0.5,
+        "domain": "runner",
+        "apc": true,
+        "completed_steps": 10,
+        "restart_redo_s": 2.138820569882972,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.01738255066975031,
+        "outcomeserve_logging_after_fault_s": 0.9078581002072279,
+        "S": 1.2135799190059937,
+        "H": 1.642550270372975,
+        "break_even_q": 0.5750964281954276
+      },
+      {
+        "initial_prefix": 2048,
+        "progress": 0.9,
+        "domain": "runner",
+        "apc": true,
+        "completed_steps": 18,
+        "restart_redo_s": 3.812617219594414,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.018577197865010022,
+        "outcomeserve_logging_after_fault_s": 0.19542489444476405,
+        "S": 3.59861512728464,
+        "H": 1.642550270372975,
+        "break_even_q": 0.3133940919145701
+      },
+      {
+        "initial_prefix": 8192,
+        "progress": 0.1,
+        "domain": "runner",
+        "apc": true,
+        "completed_steps": 2,
+        "restart_redo_s": 0.8923904085908452,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.02780168886638249,
+        "outcomeserve_logging_after_fault_s": 3.933612773420035,
+        "S": -3.069024053695572,
+        "H": 4.336047673347299,
+        "break_even_q": null
+      },
+      {
+        "initial_prefix": 8192,
+        "progress": 0.5,
+        "domain": "runner",
+        "apc": true,
+        "completed_steps": 10,
+        "restart_redo_s": 2.7826957713124134,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.028996336061642206,
+        "outcomeserve_logging_after_fault_s": 2.2546068016943894,
+        "S": 0.49909263355638167,
+        "H": 4.336047673347299,
+        "break_even_q": 0.8967780453353608
+      },
+      {
+        "initial_prefix": 8192,
+        "progress": 0.9,
+        "domain": "runner",
+        "apc": true,
+        "completed_steps": 18,
+        "restart_redo_s": 4.699254351421048,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.030190983256901918,
+        "outcomeserve_logging_after_fault_s": 0.4647746347421964,
+        "S": 4.204288733421949,
+        "H": 4.336047673347299,
+        "break_even_q": 0.5077139197831197
+      },
+      {
+        "initial_prefix": 16384,
+        "progress": 0.1,
+        "domain": "runner",
+        "apc": true,
+        "completed_steps": 2,
+        "restart_redo_s": 1.6119010861099996,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.043286736055571685,
+        "outcomeserve_logging_after_fault_s": 7.165809656989223,
+        "S": -5.597195306934795,
+        "H": 7.92737754397973,
+        "break_even_q": null
+      },
+      {
+        "initial_prefix": 16384,
+        "progress": 0.5,
+        "domain": "runner",
+        "apc": true,
+        "completed_steps": 10,
+        "restart_redo_s": 3.8554173939868353,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.044481383250831404,
+        "outcomeserve_logging_after_fault_s": 4.050271737010605,
+        "S": -0.23933572627460098,
+        "H": 7.92737754397973,
+        "break_even_q": null
+      },
+      {
+        "initial_prefix": 16384,
+        "progress": 0.9,
+        "domain": "runner",
+        "apc": true,
+        "completed_steps": 18,
+        "restart_redo_s": 6.108929282053949,
+        "restart_reset_s": 0.0,
+        "outcomeserve_resume_s": 0.04567603044609112,
+        "outcomeserve_logging_after_fault_s": 0.8239076218054395,
+        "S": 5.239345629802418,
+        "H": 7.92737754397973,
+        "break_even_q": 0.6020767232172761
+      }
+    ]
+  }
+}
