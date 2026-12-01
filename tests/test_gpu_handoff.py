@@ -226,10 +226,36 @@ def test_synthetic_returned_artifacts_to_all_tables_and_figures(tmp_path):
     hashes = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in dataset.rglob("*") if path.is_file()}
     for output in (first, second):
         cli("make_figures.py", "--gpu-results", dataset, "--correctness", rq1, "--output", output)
-    expected = {"figures-data.json", "rq1-correctness-table.tex", "rq2-resource-table.tex"}
+    expected = {"figures-data.json", "rq1-correctness-table.tex", "rq2-resource-table.tex", "rq2-latency-table.tex"}
     expected |= {f"{name}.{ext}" for name in ("rq1-correctness", "rq2-delta-t-heatmap", "rq3-break-even") for ext in ("pdf", "png")}
     assert {p.name for p in first.iterdir()} == expected
     for name in expected:
         assert (first / name).read_bytes() == (second / name).read_bytes(), name
     cli("make_figures.py", "--gpu-results", dataset, "--output", first, code=2)
     assert hashes == {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in dataset.rglob("*") if path.is_file()}
+
+
+def test_rebuild_rechecks_a_copy_and_never_touches_the_returned_batch(tmp_path):
+    """SYNTHETIC: a returned batch in the supervisor's layout (gzipped database, bare report)."""
+    import gzip
+    batch = tmp_path / "batch"
+    for method in ("restart", "outcomeserve"):
+        run = batch / "tier-1" / "p2k-f50" / f"s033-{method}"
+        synthetic_run(run, method=method)
+        for name in ("result.json", "verification-rechecked.json"):
+            (run / name).unlink()
+        with (run / "runtime.sqlite").open("rb") as source, gzip.open(run / "runtime.sqlite.gz", "wb") as target:
+            target.write(source.read())
+        (run / "runtime.sqlite").unlink()
+    unassigned = batch / "pilot-v0" / "old"
+    unassigned.mkdir(parents=True)
+    save(unassigned / "result.json", {"legacy": True})
+    before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in batch.rglob("*") if p.is_file()}
+    work, results = tmp_path / "work", tmp_path / "results"
+    cli("rebuild_gpu_results.py", batch, "--work", work, "--results", results)
+    summary = json.loads((results / "rebuild-summary.json").read_text())
+    assert summary["runs"] == 2 and summary["outcomes"] == {"COMPLETED": 2} and not summary["problems"]
+    assert summary["directories_without_identity"] == ["pilot-v0/old"]
+    assert len(list(results.rglob("result.json"))) == 2
+    assert before == {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in batch.rglob("*") if p.is_file()}
+    cli("rebuild_gpu_results.py", batch, "--work", work, "--results", tmp_path / "other", code=2)
