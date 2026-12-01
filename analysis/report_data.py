@@ -163,10 +163,34 @@ def latex_resource_table(matrix: dict) -> str:
     return "\n".join(lines)
 
 
+def latex_latency_table(matrix: dict) -> str:
+    """Primary endpoint per measured cell, from gpu-matrix analysis only.
+
+    Delta T is restart minus OutcomeServe from fault to verified completion; S is the
+    same difference over the whole task; H(L) is the no-fault overhead of
+    OutcomeServe. Positive Delta T and S favor OutcomeServe. q* = H / (H + S) is a
+    point estimate under an assumed failure probability and is shown only when S > 0.
+    """
+    overhead = {int(prefix): value for prefix, value in matrix["overhead_H"].items()}
+    lines = [r"\begin{tabular}{llrrrr}", r"\toprule",
+             r"Prefix & Progress & $\Delta T$ s & $S$ s & $H$ s & $q^\ast$ \\", r"\midrule"]
+    for cell in matrix["cells"]:
+        prefix = cell["prefix_target_tokens"]
+        h = overhead.get(prefix)
+        h_estimate = None if not h or h["H_seconds"] is None else {"mean": h["H_seconds"], "ci95": h["H_ci95"]}
+        q = (cell.get("break_even") or {}).get("break_even_q")
+        lines.append(f"{prefix // 1024}K & {int(cell['requested_progress'] * 100)}\\% & "
+                     f"{_format(_estimate(cell['delta_T_fault_to_verified']))} & "
+                     f"{_format(_estimate(cell['whole_task_saving_S']))} & {_format(h_estimate, scale=1.0)} & "
+                     f"{'--' if q is None else f'{q:.2f}'}" + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    return "\n".join(lines)
+
+
 def gpu_report_data(results_root: Path) -> dict:
     matrix = gpu_matrix_analysis(read_gpu_results(results_root))
     return {"platform": matrix["platform"], "run_count": matrix["run_count"], "heatmap": heatmap_grid(matrix),
             "break_even": break_even_lines(matrix), "overhead_H": {str(k): v["H_seconds"] for k, v in
                                                                 matrix["overhead_H"].items()},
             "tier_1H_precision": matrix["tier_1H_precision"], "outcomes": matrix["outcomes_all_runs"],
-            "resource_table": latex_resource_table(matrix)}
+            "resource_table": latex_resource_table(matrix), "latency_table": latex_latency_table(matrix)}

@@ -19,7 +19,7 @@ This replaces the single-cell comparison of 2026-11-02 (20 steps, seed 33, one b
 
 Raw runs: `experiments/gpu/results/20261122-rtx5090/` (pilot, Tiers 1, 1H, 2, 3; 480 matrix runs plus pilot and 14 rejected originals), produced by Lordphone's supervisor ([gpu-matrix.md](../infrastructure/gpu-matrix.md)). Tier rules as applied: [decisions.md](../decisions.md).
 
-The analysis uses C6 1.3.0 results ([run-result.md](../run-result.md), [gpu-handoff.md](../gpu-handoff.md)): `scripts/build_run_result.py` per run, then `scripts/analyze_runs.py` (`gpu-matrix.json`, `gpu-heatmap.csv`) and `scripts/make_figures.py` (heatmap, resource table, break-even plot). The final results are built once the identity files carry `attempt` and the `method_order` definition in run-result.md. The RQ3 cost model is Shirley's ([costmodel-v2.md](costmodel-v2.md) once merged).
+The analysis uses C6 1.3.0 results ([run-result.md](../run-result.md), [gpu-handoff.md](../gpu-handoff.md)): `scripts/build_run_result.py` per run, then `scripts/analyze_runs.py` (`gpu-matrix.json`, `gpu-heatmap.csv`) and `scripts/make_figures.py` (heatmap, resource table, break-even plot). `scripts/rebuild_gpu_results.py` now runs the recheck and build for a whole batch on a copy. Paired estimates, tables, figures and the statistical review: [gpu-statistics.md](gpu-statistics.md) (provisional until the `attempt`/`method_order` fix to the derived identity files is merged; all 497 runs recheck as COMPLETED and every cell has 20 complete pairs). The RQ3 cost model is Shirley's ([costmodel-v2.md](costmodel-v2.md) once merged).
 
 ## Earlier CPU performance smoke run (2026-11-02)
 

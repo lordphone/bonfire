@@ -25,7 +25,11 @@
 \newcommand{\placeholder}[1]{\textcolor{gray}{\emph{[#1]}}}
 
 % Figures: an Overleaf figures/ folder first, then the retained evidence in the repo.
-\graphicspath{{figures/}{../../experiments/cpu/results/20261130-correctness/figures/}}
+% RQ2/RQ3 paths: final location after docs/reports/gpu-statistics.md section 5 is run;
+% until then the provisional copies under run-data/claude-gpu-provisional/ are used.
+\graphicspath{{figures/}{../../experiments/cpu/results/20261130-correctness/figures/}%
+  {../../experiments/gpu/analysis/20261122-rtx5090/paper-figures/}{../../experiments/gpu/analysis/20261122-rtx5090/figures/}%
+  {../../run-data/claude-gpu-provisional/paper-figures/}{../../run-data/claude-gpu-provisional/figures/}}
 
 \lstset{language=Python, basicstyle=\ttfamily\scriptsize, columns=fullflexible,
   keepspaces=true, breaklines=true, frame=tb, framerule=0.4pt, aboveskip=4pt,
@@ -112,7 +116,7 @@ A run is \emph{correct} if it shows the required behavior with no duplicate effe
 
 RQ1 outcomes are deterministic given the case, so we report counts per cell rather than intervals. Zero violations in these cells is an observation about the tested boundaries, not a probability bound for arbitrary interleavings.
 
-For the GPU comparisons (RQ2, RQ3) the unit of analysis is a \emph{pair}: restart and \system{} on the same seed, prefix target, progress, fixture, model and template, GPU and worker-start policy, run back to back in positions 1 and 2. The analysis rejects a pair whose settings differ. When a run was repeated, the first attempt whose fault was established enters the analysis; the rule depends only on execution order, never on timing or outcome, so a rerun cannot replace a slow or failed original, and superseded attempts stay in the data. The primary endpoint is fault-to-verified-completion; the estimate is the mean paired difference $T_{\rm restart}-T_{\rm resume}$ with a 95\% percentile bootstrap interval (2{,}000 resamples, fixed seed), alongside the median. With 20 pairs per cell, p95 is reported as descriptive only. Any invalid, failed or missing member suppresses the whole cell estimate, and outcome counts are reported per method, so the comparison never uses successful runs only. For resource metrics alone, a pair with incomplete resource sampling is excluded from that metric and listed. $H$ and $S$ both come from whole-task completion times; the break-even $q=H/(H+S)$ is a point estimate under an assumed failure probability, not an interval or an observed crash rate. Results from different GPUs are never pooled.
+For the GPU comparisons (RQ2, RQ3) the unit of analysis is a \emph{pair}: restart and \system{} on the same seed, prefix target, progress, fixture, model and template, GPU and worker-start policy, run back to back in positions 1 and 2. The analysis rejects a pair whose settings differ. When a run was repeated, the first attempt whose fault was established enters the analysis; the rule depends only on execution order, never on timing or outcome, so a rerun cannot replace a slow or failed original, and superseded attempts stay in the data. The primary endpoint is fault-to-verified-completion; the estimate is the mean paired difference $T_{\rm restart}-T_{\rm resume}$ with a 95\% percentile bootstrap interval (2{,}000 resamples, fixed seed), alongside the median. With 20 pairs per cell, p95 is reported as descriptive only. Any invalid, failed or missing member suppresses the whole cell estimate, and outcome counts are reported per method, so the comparison never uses successful runs only. For resource metrics alone, a pair with incomplete resource sampling is excluded from that metric and listed. In the RTX~5090 matrix this rule applied to 14 runs that were repeated only because resource sampling was incomplete: their original back-to-back pairs are used for timing, and those pairs are left out of the resource comparisons. $H$ and $S$ both come from whole-task completion times; the break-even $q=H/(H+S)$ is a point estimate under an assumed failure probability, not an interval or an observed crash rate. Results from different GPUs are never pooled.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Implementation Details}
@@ -246,7 +250,7 @@ Transcript ckpt. & 90 / 135 & 36 & 36 & 0 / 27 \\
 
 \textbf{Results.} Table~\ref{tab:rq1} and Figure~\ref{fig:rq1} summarize the matrix. \system{} was correct in all 153 runs: it completed every case whose outcome could be established, abstained in all 27 cases where it could not, and recorded no duplicate effect, unsafe retry, false abstention or continuation after abstention, including after a second crash during recovery. By the tool at the faulted step, \system{} was 54/54 correct for the decrement, 54/54 for the idempotent write and 45/45 for the unqueryable call. The corresponding baseline results were 0/45, 9/45 and 0/45 for full restart; 18/45, 45/45 and 9/45 for naive retry; and 27/45, 45/45 and 18/45 for transcript checkpoint. No baseline abstained in any of the 27 required cases.
 
-\textbf{Correctness on the real-model path.} The same oracles also checked the GPU experiments of Section~\ref{sec:rq2-results}, where the fault is an inference-process kill during generation on Qwen3-4B. All 480 matrix runs, for both methods, passed the business oracle with zero duplicate effects. All 249 retained \system{} GPU logs, which include the pilot runs and the superseded original attempts, passed the model-mode protocol check, including the requirement that the prompt sent to the replacement worker extend the durable committed prefix. This covers one fault domain, not the boundary sweep above.
+\textbf{Correctness on the real-model path.} Before any timing analysis, we independently rechecked all 497 retained GPU run directories of Section~\ref{sec:rq2-results} (480 matrix runs, 3 pilot runs and 14 superseded attempts), where the fault is an inference-process kill during generation on Qwen3-4B. Every run passed the business oracle with zero duplicate effects, and every \system{} run also passed the model-mode protocol check, including the requirement that the prompt sent to the replacement worker extend the durable committed prefix exactly. No run was invalid, abstained, a model error or a recovery violation. This covers one fault domain, not the boundary sweep above.
 
 \subsection{RQ2: recovery cost on the RTX 5090}
 \label{sec:rq2-results}
@@ -297,11 +301,49 @@ Prefix & Progress & Restart & \system{} & $\Delta T$ [95\% CI] \\
 \textbf{Time to the first new token.} Both methods reach their first new token 19.9--21.4~s after the kill, and the paired difference is within $\pm 0.2$~s in every cell. This is dominated by the replacement worker: from its start request to readiness took 19.5--19.9~s in every cell for both methods. The remainder, 0.4~s at 2K to 1.5~s at 16K and 90\% for \system{}, is the re-prefill of the replayed prefix plus one decode step, observed on the client stream. For restart, the first new token is the first token of the replayed task (step~1 again), not new progress.
 
 \textbf{Resources.} Peak GPU memory is the same for both methods (within 3.5~MiB; vLLM preallocates 85\% of the device). \system{} used more process CPU time in 8 of 9 cells, up to 5.3~s at 16K and 10\%, consistent with writing and checking durable records. GPU-allocation time follows completion time: \system{} held the GPU 1.3 to 16.9~s less at 50\% and 90\%, and 1.1 to 5.6~s more at 10\%. These comparisons use 16 to 20 pairs per cell after excluding pairs with incomplete sampling.
+\placeholder{GPU matrix setup, tiers, completion-time and resource results (Lordphone). Table~\ref{tab:gpu-paired} and Figure~\ref{fig:rq2-boxes} are generated from the rechecked results (Victoria); numbers are provisional until the identity fix in \path{docs/reports/gpu-statistics.md} is merged, and should not change. Review notes for the prose are in that file, Section 4.}
+
+\begin{table*}[t]
+\caption{Paired GPU results on one RTX~5090 (Qwen3-4B, inference-process kill, APC off). Restart minus \system{}; positive favors \system{}. Mean of 20 paired differences with 95\% bootstrap interval. $\Delta T$: fault to verified completion. $S$: whole task. $H$: \system{} overhead without a fault (Tier 1H). $q^\ast=H/(H+S)$, shown only where $S>0$. All 480 runs completed and passed verification.}
+\label{tab:gpu-paired}
+\vskip 0.05in
+\centering
+\small
+% Copied from rq2-latency-table.tex (scripts/make_figures.py); do not edit by hand.
+\begin{tabular}{llrrrr}
+\toprule
+Prefix & Progress & $\Delta T$ s & $S$ s & $H$ s & $q^\ast$ \\
+\midrule
+2K & 10\% & -0.9 [-1.1, -0.8] & -1.0 [-1.2, -0.9] & 1.6 [1.6, 1.7] & -- \\
+2K & 50\% & 1.7 [1.6, 1.9] & 1.2 [1.1, 1.4] & 1.6 [1.6, 1.7] & 0.56 \\
+2K & 90\% & 5.0 [4.9, 5.1] & 3.8 [3.7, 4.0] & 1.6 [1.6, 1.7] & 0.29 \\
+8K & 10\% & -2.8 [-2.9, -2.6] & -3.1 [-3.2, -2.9] & 4.4 [4.2, 4.6] & -- \\
+8K & 50\% & 3.7 [3.5, 3.8] & 2.3 [2.1, 2.6] & 4.4 [4.2, 4.6] & 0.65 \\
+8K & 90\% & 11.0 [10.9, 11.1] & 7.6 [7.4, 7.9] & 4.4 [4.2, 4.6] & 0.37 \\
+16K & 10\% & -5.0 [-5.3, -4.8] & -5.6 [-5.8, -5.4] & 7.9 [7.8, 8.1] & -- \\
+16K & 50\% & 9.2 [9.0, 9.4] & 6.5 [6.3, 6.7] & 7.9 [7.8, 8.1] & 0.55 \\
+16K & 90\% & 22.9 [22.7, 23.2] & 17.0 [16.6, 17.4] & 7.9 [7.8, 8.1] & 0.32 \\
+\bottomrule
+\end{tabular}
+\vskip -0.05in
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{rq2-completion-boxes.pdf}
+\caption{Whole-task time to verified completion with one inference-process kill at 90\% progress, 20 paired seeds per method. Generated by \texttt{make\_paper\_figures.py}. \placeholder{Lordphone: choose among this figure, \texttt{rq2-normalized-time}, \texttt{rq2-recovery-trace} and \texttt{rq2-delta-t-heatmap}.}}
+\label{fig:rq2-boxes}
+\end{figure*}
+
+% Other generated candidates (same folders):
+% \includegraphics[width=\textwidth]{rq2-normalized-time.pdf}   % task time vs fault position, normalized to no fault
+% \includegraphics[width=\columnwidth]{rq2-recovery-trace.pdf}  % one representative 16K/90% pair, GPU memory and phases
+% \input{rq2-resource-table.tex}                                % CPU s, GPU alloc. s, peak RSS/GPU memory with CIs
 
 \subsection{RQ3: failure-free overhead and break-even}
 \label{sec:rq3-results}
 % Owner: Shirley. Victoria: CI for H and the Tier 1H precision check.
-\placeholder{Tier 1H overhead $H$, break-even curve, cost-model prediction versus measurement (Shirley).}
+\placeholder{Tier 1H overhead $H$, break-even curve, cost-model prediction versus measurement (Shirley). $H$ and $q^\ast$ with intervals are in Table~\ref{tab:gpu-paired}; the break-even plot is \path{rq3-break-even.pdf}. Statistical notes: $H$ is 25\%, 32\% and 28\% of the fault-free restart task time at 2K/8K/16K, far above the provisional 5\% target; the 8K interval for $H$ (0.44~s wide) exceeds the Tier 1H precision threshold (0.31~s) after the one allowed extension.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Analysis and Findings}
@@ -355,7 +397,7 @@ The baselines differ from \system{} by successively fewer mechanisms, so the mat
 
 \textbf{Lordphone Wen} owned the GPU platform, the worker lifecycle and fault-injection experiments, and RQ2. In PR~\#8 he ran the Week~1 spike on the local RTX 5090 (cold start, prefill and decode at 2K--16K, inference- and runner-crash recovery with APC off and on; \path{experiments/spike/}), moved the project's GPU platform from the planned PSC H100 to the 5090 (\path{docs/infrastructure/environment.md}), and wrote the midterm RQ2 section. In PR~\#14 he built the GPU supervisor and matrix automation (\path{experiments/gpu/matrix.py}, \path{scripts/run_gpu_matrix.py}, \path{scripts/gpu_container.sh}, \path{experiments/gpu/summarize.py}); integrated the recovering runner with the real vLLM worker, adding per-step constrained generation, the model-error exit code and measurement events on the supervisor's clock; found and removed the durable-log re-validation cost, made the log table append-only and checked all 249 \system{} logs offline with the model-mode oracle (\path{experiments/gpu/verify_logs.py}); and ran the integrated pilot gate and the full 480-run matrix, keeping every raw run. In PR~\#17 he added the C6 identity files for all 497 run directories (\path{experiments/gpu/derive_identity.py}) and the record of how the tier rules were applied (\path{docs/decisions.md}). He reviewed PRs~\#15, \#16 and \#18, including an end-to-end run of the analysis pipeline on the GPU data, and wrote Sections~\ref{sec:impl-supervisor} and \ref{sec:rq2-results} and the RQ2 parts of Section~\ref{sec:rq2-findings}.
 
-\textbf{Victoria Zhu} owned RQ1 and the durable-state, verification and statistics modules. In PR~\#7 she implemented the durable log and its transaction boundaries (\path{outcomeserve/log/}, \path{outcomeserve/storage.py}, \path{outcomeserve/contracts.py}, \path{schemas/durable-log.schema.json}); the transactional tool service with stable-ID deduplication, stored results, fingerprint mismatch and outcome query (\path{outcomeserve/tools/}, \path{schemas/tool-service.schema.json}); committed-prefix reconstruction (\path{DurableLog.committed_prefix}); the business and protocol oracles (\path{outcomeserve/verify/}); scripted workloads (\path{workloads/}); the CPU fault harness for five boundaries and four methods (\path{experiments/cpu/}); and the run-result schema with paired bootstrap analysis (\path{analysis/pipeline/}, \path{scripts/analyze_runs.py}). In PR~\#15 and its follow-up she added the mixed workload with an idempotent write and the unqueryable external call, the decision oracle (\texttt{decisions.py}), the correctness sweep and exit criteria (\path{analysis/correctness.py}, \path{scripts/run_correctness_matrix.py}), model-token protocol verification for GPU runs (\path{scripts/verify_run.py}), the C6 1.3.0 run-result contract and builder (\path{analysis/runresult.py}, \path{scripts/build_run_result.py}), attempt selection and resource-only exclusion, the GPU hand-off specification (\path{docs/gpu-handoff.md}) and the paper figures (\path{scripts/make_figures.py}, \path{scripts/make_paper_figures.py}). She ran and analyzed the 558-run RQ1 correctness matrix, checked that all 497 retained GPU run directories build into paired results, reviewed PRs~\#11, \#13, \#14 and \#16, and wrote Sections~\ref{sec:rq1-design}, \ref{sec:stats}, \ref{sec:impl-state}--\ref{sec:impl-analysis}, \ref{sec:rq1-results} and \ref{sec:rq1-analysis}.
+\textbf{Victoria Zhu} owned RQ1 and the durable-state, verification and statistics modules. In PR~\#7 she implemented the durable log and its transaction boundaries (\path{outcomeserve/log/}, \path{outcomeserve/storage.py}, \path{outcomeserve/contracts.py}, \path{schemas/durable-log.schema.json}); the transactional tool service with stable-ID deduplication, stored results, fingerprint mismatch and outcome query (\path{outcomeserve/tools/}, \path{schemas/tool-service.schema.json}); committed-prefix reconstruction (\path{DurableLog.committed_prefix}); the business and protocol oracles (\path{outcomeserve/verify/}); scripted workloads (\path{workloads/}); the CPU fault harness for five boundaries and four methods (\path{experiments/cpu/}); and the run-result schema with paired bootstrap analysis (\path{analysis/pipeline/}, \path{scripts/analyze_runs.py}). In PR~\#15 and its follow-up she added the mixed workload with an idempotent write and the unqueryable external call, the decision oracle (\texttt{decisions.py}), the correctness sweep and exit criteria (\path{analysis/correctness.py}, \path{scripts/run_correctness_matrix.py}), model-token protocol verification for GPU runs (\path{scripts/verify_run.py}), the C6 1.3.0 run-result contract and builder (\path{analysis/runresult.py}, \path{scripts/build_run_result.py}), attempt selection and resource-only exclusion, the GPU hand-off specification (\path{docs/gpu-handoff.md}) and the paper figures (\path{scripts/make_figures.py}, \path{scripts/make_paper_figures.py}). She ran and analyzed the 558-run RQ1 correctness matrix; wrote \path{scripts/rebuild_gpu_results.py}, independently rechecked all 497 retained GPU run directories and produced the paired GPU statistics, latency and resource tables and figures (\path{docs/reports/gpu-statistics.md}), including the fix for the derived attempt and method-order identities; reviewed PRs~\#11, \#13, \#14 and \#16, and wrote Sections~\ref{sec:rq1-design}, \ref{sec:stats}, \ref{sec:impl-state}--\ref{sec:impl-analysis}, \ref{sec:rq1-results} and \ref{sec:rq1-analysis}.
 
 {\small
 \bibliography{references}

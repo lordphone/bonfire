@@ -159,6 +159,7 @@ def main(argv=None):
         heatmap_figure(data["gpu"]["heatmap"], args.output)
         break_even_figure(data["gpu"]["break_even"], args.output)
         (args.output / "rq2-resource-table.tex").write_text(data["gpu"].pop("resource_table"), encoding="utf-8")
+        (args.output / "rq2-latency-table.tex").write_text(data["gpu"].pop("latency_table"), encoding="utf-8")
     (args.output / "figures-data.json").write_text(json.dumps(finite(data), indent=2, sort_keys=True) + "\n",
                                                    encoding="utf-8")
     print(json.dumps({"output": str(args.output), "files": sorted(p.name for p in args.output.iterdir())}))

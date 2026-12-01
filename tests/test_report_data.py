@@ -78,6 +78,9 @@ def test_gpu_report_data_reads_only_main_matrix_results(tmp_path):
     assert data["run_count"] == 4 and data["overhead_H"]["8192"] == pytest.approx(1)
     assert data["break_even"][0]["break_even_q"] == pytest.approx(1 / 11)
     assert "8K & 50\\%" in data["resource_table"]
+    # One pair: S = 60 - 50, H = 31 - 30, q* = H / (H + S); no interval for a single pair.
+    row = next(line for line in data["latency_table"].splitlines() if line.startswith("8K & 50"))
+    assert row.endswith(r"& 10.0 & 1.0 & 0.09 \\")
 
 
 def test_make_figures_regenerates_identically(tmp_path):
