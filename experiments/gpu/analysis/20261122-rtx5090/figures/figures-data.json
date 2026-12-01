@@ -1,0 +1,325 @@
+{
+  "gpu": {
+    "break_even": [
+      {
+        "H": 1.5993484356,
+        "S": -1.0438576421999999,
+        "break_even_q": null,
+        "prefix": 2048,
+        "progress": 0.1
+      },
+      {
+        "H": 1.5993484356,
+        "S": 1.2350859727999999,
+        "break_even_q": 0.5642566400055843,
+        "prefix": 2048,
+        "progress": 0.5
+      },
+      {
+        "H": 1.5993484356,
+        "S": 3.8278176137499997,
+        "break_even_q": 0.2946931089000954,
+        "prefix": 2048,
+        "progress": 0.9
+      },
+      {
+        "H": 4.4116508842,
+        "S": -3.061064852749999,
+        "break_even_q": null,
+        "prefix": 8192,
+        "progress": 0.1
+      },
+      {
+        "H": 4.4116508842,
+        "S": 2.3347659413499993,
+        "break_even_q": 0.6539250387690567,
+        "prefix": 8192,
+        "progress": 0.5
+      },
+      {
+        "H": 4.4116508842,
+        "S": 7.6364224255,
+        "break_even_q": 0.3661706540786189,
+        "prefix": 8192,
+        "progress": 0.9
+      },
+      {
+        "H": 7.8949761678999995,
+        "S": -5.604635201850001,
+        "break_even_q": null,
+        "prefix": 16384,
+        "progress": 0.1
+      },
+      {
+        "H": 7.8949761678999995,
+        "S": 6.523417285250001,
+        "break_even_q": 0.5475628192248545,
+        "prefix": 16384,
+        "progress": 0.5
+      },
+      {
+        "H": 7.8949761678999995,
+        "S": 17.007491198900002,
+        "break_even_q": 0.3170359005640377,
+        "prefix": 16384,
+        "progress": 0.9
+      }
+    ],
+    "heatmap": [
+      {
+        "delta_T": {
+          "ci95": [
+            -1.0775925233499999,
+            -0.7962430820500004
+          ],
+          "mean": -0.9325535761000001,
+          "pairs": 20
+        },
+        "incomplete_pairs": 0,
+        "next_token": {
+          "ci95": [
+            -0.1241671740000001,
+            0.0779527577000005
+          ],
+          "mean": -0.0226810421999998,
+          "pairs": 20
+        },
+        "prefix": 2048,
+        "progress": 0.1,
+        "status": "measured",
+        "total_pairs": 20
+      },
+      {
+        "delta_T": {
+          "ci95": [
+            1.5551006915999999,
+            1.86714559535
+          ],
+          "mean": 1.7136682894499997,
+          "pairs": 20
+        },
+        "incomplete_pairs": 0,
+        "next_token": {
+          "ci95": [
+            -0.15894630255000058,
+            0.06292128919999981
+          ],
+          "mean": -0.048015009300000244,
+          "pairs": 20
+        },
+        "prefix": 2048,
+        "progress": 0.5,
+        "status": "measured",
+        "total_pairs": 20
+      },
+      {
+        "delta_T": {
+          "ci95": [
+            4.9114104541,
+            5.1208237180000005
+          ],
+          "mean": 5.01388944995,
+          "pairs": 20
+        },
+        "incomplete_pairs": 0,
+        "next_token": {
+          "ci95": [
+            -0.16097254745000084,
+            0.01399743640000004
+          ],
+          "mean": -0.07203443785000072,
+          "pairs": 20
+        },
+        "prefix": 2048,
+        "progress": 0.9,
+        "status": "measured",
+        "total_pairs": 20
+      },
+      {
+        "delta_T": {
+          "ci95": [
+            -2.8932465507,
+            -2.6304479269999996
+          ],
+          "mean": -2.76845674325,
+          "pairs": 20
+        },
+        "incomplete_pairs": 0,
+        "next_token": {
+          "ci95": [
+            -0.07429998499999932,
+            0.07745257895000054
+          ],
+          "mean": 0.0010362850000003477,
+          "pairs": 20
+        },
+        "prefix": 8192,
+        "progress": 0.1,
+        "status": "measured",
+        "total_pairs": 20
+      },
+      {
+        "delta_T": {
+          "ci95": [
+            3.4884731148500006,
+            3.8342819957
+          ],
+          "mean": 3.6661863874000002,
+          "pairs": 20
+        },
+        "incomplete_pairs": 0,
+        "next_token": {
+          "ci95": [
+            -0.23208099229999987,
+            0.04182692379999971
+          ],
+          "mean": -0.09109875380000006,
+          "pairs": 20
+        },
+        "prefix": 8192,
+        "progress": 0.5,
+        "status": "measured",
+        "total_pairs": 20
+      },
+      {
+        "delta_T": {
+          "ci95": [
+            10.91205299735,
+            11.1197802499
+          ],
+          "mean": 11.0119140357,
+          "pairs": 20
+        },
+        "incomplete_pairs": 0,
+        "next_token": {
+          "ci95": [
+            -0.049409299400000425,
+            0.12059825194999955
+          ],
+          "mean": 0.03394199754999967,
+          "pairs": 20
+        },
+        "prefix": 8192,
+        "progress": 0.9,
+        "status": "measured",
+        "total_pairs": 20
+      },
+      {
+        "delta_T": {
+          "ci95": [
+            -5.2507354726,
+            -4.848041047899998
+          ],
+          "mean": -5.049156649899999,
+          "pairs": 20
+        },
+        "incomplete_pairs": 0,
+        "next_token": {
+          "ci95": [
+            -0.09254996514999991,
+            0.14837978099999968
+          ],
+          "mean": 0.027152384299999888,
+          "pairs": 20
+        },
+        "prefix": 16384,
+        "progress": 0.1,
+        "status": "measured",
+        "total_pairs": 20
+      },
+      {
+        "delta_T": {
+          "ci95": [
+            8.98817241025,
+            9.437655301200001
+          ],
+          "mean": 9.2098810797,
+          "pairs": 20
+        },
+        "incomplete_pairs": 0,
+        "next_token": {
+          "ci95": [
+            -0.09088571745000067,
+            0.2621777332999997
+          ],
+          "mean": 0.08207213414999952,
+          "pairs": 20
+        },
+        "prefix": 16384,
+        "progress": 0.5,
+        "status": "measured",
+        "total_pairs": 20
+      },
+      {
+        "delta_T": {
+          "ci95": [
+            22.67408360785,
+            23.155672702
+          ],
+          "mean": 22.92993790335,
+          "pairs": 20
+        },
+        "incomplete_pairs": 0,
+        "next_token": {
+          "ci95": [
+            -0.2973644582,
+            -0.10650965504999874
+          ],
+          "mean": -0.19731350259999925,
+          "pairs": 20
+        },
+        "prefix": 16384,
+        "progress": 0.9,
+        "status": "measured",
+        "total_pairs": 20
+      }
+    ],
+    "outcomes": {
+      "outcomeserve": {
+        "ABSTAINED": 0,
+        "COMPLETED": 240,
+        "INFRASTRUCTURE_FAILURE": 0,
+        "INVALID": 0,
+        "MODEL_ERROR": 0,
+        "RECOVERY_VIOLATION": 0,
+        "reasons": {}
+      },
+      "restart": {
+        "ABSTAINED": 0,
+        "COMPLETED": 240,
+        "INFRASTRUCTURE_FAILURE": 0,
+        "INVALID": 0,
+        "MODEL_ERROR": 0,
+        "RECOVERY_VIOLATION": 0,
+        "reasons": {}
+      }
+    },
+    "overhead_H": {
+      "16384": 7.8949761678999995,
+      "2048": 1.5993484356,
+      "8192": 4.4116508842
+    },
+    "platform": {
+      "driver_version": "580.178.04",
+      "gpu_name": "NVIDIA GeForce RTX 5090"
+    },
+    "run_count": 494,
+    "tier_1H_precision": {
+      "H_ci95_width_seconds": {
+        "2048": 0.10275819035000011,
+        "8192": 0.43826016909999943,
+        "16384": 0.3031871645499997
+      },
+      "H_pairs": {
+        "2048": 20,
+        "8192": 20,
+        "16384": 20
+      },
+      "diagnostic": "full 95% CI width of H against 0.25 x smallest Tier 1 whole-task S",
+      "note": "not a run recommendation: the execution-time rule and its one extension are recorded in docs/decisions.md",
+      "smallest_tier1_S_seconds": 1.2350859727999999,
+      "threshold_seconds": 0.30877149319999997,
+      "width_exceeds_threshold": true
+    }
+  }
+}

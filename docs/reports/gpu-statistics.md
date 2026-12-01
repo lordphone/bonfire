@@ -96,3 +96,5 @@ python scripts/make_paper_figures.py --output experiments/gpu/analysis/20261122-
 ```
 
 The rebuild prints `"outcomes": {"COMPLETED": 497}` with no problems. `gpu-matrix.json` should equal the provisional one byte for byte (the bootstrap seed is fixed). Commit the analysis directory; the rechecked copy and results tree are derived and can be regenerated.
+
+**Done 2026-12-01.** Run in a Linux analysis environment (Python 3.12, matplotlib 3.10.7, clean `git archive` of `victoria` e5f0e47, which includes the identity files of #17): the rebuild gave `"COMPLETED": 497` with no problems, and every file in `experiments/gpu/analysis/20261122-rtx5090/` other than the rendered PDF/PNG figures is byte-identical to the provisional analysis (the figure data JSON and the generated `.tex` tables are identical too).
