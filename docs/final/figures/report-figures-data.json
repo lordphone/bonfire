@@ -1,0 +1,689 @@
+{
+  "break_even": [
+    {
+      "H": 1.5993484356,
+      "S": -1.0438576421999999,
+      "prefix": 2048,
+      "progress": 0.1,
+      "q_star": null
+    },
+    {
+      "H": 1.5993484356,
+      "S": 1.2350859727999999,
+      "prefix": 2048,
+      "progress": 0.5,
+      "q_star": 0.5642566400055843
+    },
+    {
+      "H": 1.5993484356,
+      "S": 3.8278176137499997,
+      "prefix": 2048,
+      "progress": 0.9,
+      "q_star": 0.2946931089000954
+    },
+    {
+      "H": 4.4116508842,
+      "S": -3.061064852749999,
+      "prefix": 8192,
+      "progress": 0.1,
+      "q_star": null
+    },
+    {
+      "H": 4.4116508842,
+      "S": 2.3347659413499993,
+      "prefix": 8192,
+      "progress": 0.5,
+      "q_star": 0.6539250387690567
+    },
+    {
+      "H": 4.4116508842,
+      "S": 7.6364224255,
+      "prefix": 8192,
+      "progress": 0.9,
+      "q_star": 0.3661706540786189
+    },
+    {
+      "H": 7.8949761678999995,
+      "S": -5.604635201850001,
+      "prefix": 16384,
+      "progress": 0.1,
+      "q_star": null
+    },
+    {
+      "H": 7.8949761678999995,
+      "S": 6.523417285250001,
+      "prefix": 16384,
+      "progress": 0.5,
+      "q_star": 0.5475628192248545
+    },
+    {
+      "H": 7.8949761678999995,
+      "S": 17.007491198900002,
+      "prefix": 16384,
+      "progress": 0.9,
+      "q_star": 0.3170359005640377
+    }
+  ],
+  "rq1_strip": [
+    {
+      "case": "DURING_GENERATION",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "DURING_GENERATION",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 18,
+      "method": "restart",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "DURING_GENERATION",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "naive_retry",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "DURING_GENERATION",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "PRE_DISPATCH",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "PRE_DISPATCH",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 18,
+      "method": "restart",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "PRE_DISPATCH",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "naive_retry",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "PRE_DISPATCH",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 27,
+      "method": "restart",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 9,
+      "method": "naive_retry",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 9,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "POST_CONTEXT_COMMIT",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "POST_CONTEXT_COMMIT",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 21,
+      "method": "restart",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "POST_CONTEXT_COMMIT",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 9,
+      "method": "naive_retry",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "POST_CONTEXT_COMMIT",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 9,
+      "domain": "tool_response",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "tool_response",
+      "duplicate_effects": 9,
+      "method": "restart",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "tool_response",
+      "duplicate_effects": 9,
+      "method": "naive_retry",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "tool_response",
+      "duplicate_effects": 9,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "DURING_RECOVERY",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "decrement"
+    },
+    {
+      "case": "DURING_GENERATION",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "DURING_GENERATION",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 21,
+      "method": "restart",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "DURING_GENERATION",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "naive_retry",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "DURING_GENERATION",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "PRE_DISPATCH",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "PRE_DISPATCH",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 21,
+      "method": "restart",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "PRE_DISPATCH",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "naive_retry",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "PRE_DISPATCH",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 21,
+      "method": "restart",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "naive_retry",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "POST_CONTEXT_COMMIT",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "POST_CONTEXT_COMMIT",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 21,
+      "method": "restart",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "POST_CONTEXT_COMMIT",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "naive_retry",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "POST_CONTEXT_COMMIT",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 9,
+      "domain": "tool_response",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 9,
+      "domain": "tool_response",
+      "duplicate_effects": 0,
+      "method": "restart",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 9,
+      "domain": "tool_response",
+      "duplicate_effects": 0,
+      "method": "naive_retry",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 9,
+      "domain": "tool_response",
+      "duplicate_effects": 0,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "DURING_RECOVERY",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "idempotent"
+    },
+    {
+      "case": "DURING_GENERATION",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "DURING_GENERATION",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 18,
+      "method": "restart",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "DURING_GENERATION",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "naive_retry",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "DURING_GENERATION",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "PRE_DISPATCH",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "PRE_DISPATCH",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 18,
+      "method": "restart",
+      "missed_abstain": 9,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "PRE_DISPATCH",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "naive_retry",
+      "missed_abstain": 9,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "PRE_DISPATCH",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 9,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 27,
+      "method": "restart",
+      "missed_abstain": 9,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 9,
+      "method": "naive_retry",
+      "missed_abstain": 9,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 9,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 9,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "POST_CONTEXT_COMMIT",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "POST_CONTEXT_COMMIT",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 21,
+      "method": "restart",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "POST_CONTEXT_COMMIT",
+      "correct": 0,
+      "domain": "runner",
+      "duplicate_effects": 9,
+      "method": "naive_retry",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "POST_CONTEXT_COMMIT",
+      "correct": 9,
+      "domain": "runner",
+      "duplicate_effects": 0,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 9,
+      "domain": "tool_response",
+      "duplicate_effects": 0,
+      "method": "outcomeserve",
+      "missed_abstain": 0,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "tool_response",
+      "duplicate_effects": 9,
+      "method": "restart",
+      "missed_abstain": 9,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "tool_response",
+      "duplicate_effects": 9,
+      "method": "naive_retry",
+      "missed_abstain": 9,
+      "runs": 9,
+      "tool": "external"
+    },
+    {
+      "case": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "correct": 0,
+      "domain": "tool_response",
+      "duplicate_effects": 9,
+      "method": "transcript_checkpoint",
+      "missed_abstain": 9,
+      "runs": 9,
+      "tool": "external"
+    }
+  ]
+}
