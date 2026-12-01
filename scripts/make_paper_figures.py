@@ -250,6 +250,17 @@ def _first(events, name, after=None):
     return stamps[0] if stamps else None
 
 
+def _attempt_dir(cell_dir, record):
+    """Directory of the attempt the analysis selected: rejected/<name>-N for attempt N, else the kept run."""
+    name = f"s{record['seed']:03d}-{record['method']}"
+    rejected = cell_dir / "rejected" / f"{name}-{record['attempt']}"
+    run_dir = rejected if rejected.exists() else cell_dir / name
+    identity = json.loads((run_dir / "identity.json").read_text(encoding="utf-8"))
+    if identity.get("attempt") != record["attempt"] or identity["run_id"] != record["run_id"]:
+        raise ValueError(f"{run_dir}: not the selected attempt {record['attempt']} of {record['run_id']}")
+    return run_dir
+
+
 def recovery_trace(records, raw_root, output, prefix=16384, progress=0.9):
     cell = by_cell(records)
     pairs = {}
@@ -265,7 +276,7 @@ def recovery_trace(records, raw_root, output, prefix=16384, progress=0.9):
     data = {"prefix": prefix, "progress": progress, "seed": seed, "median_difference_seconds": target, "runs": {}}
     finish = {}
     for ax, (method, label, color) in zip(axes, (("restart", "Full restart", RESTART), ("outcomeserve", "OutcomeServe", OURS))):
-        run_dir = cell_dir / f"s{seed:03d}-{method}"
+        run_dir = _attempt_dir(cell_dir, pairs[seed][method])
         events = _events(run_dir)
         fault = _first(events, "FAULT_APPLIED")
         marks = {"task start": _first(events, "TASK_STARTED"), "kill": fault,

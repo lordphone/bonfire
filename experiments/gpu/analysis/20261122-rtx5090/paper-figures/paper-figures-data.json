@@ -892,13 +892,13 @@
     "progress": 0.9,
     "runs": {
       "outcomeserve": {
-        "run_dir": "tier-2/p16k-f90/s006-outcomeserve",
+        "run_dir": "tier-2/p16k-f90/rejected/s006-outcomeserve-1",
         "seconds_from_fault": {
-          "first new token": 21.214582121,
+          "first new token": 21.549273898,
           "kill": 0.0,
-          "task start": -32.877288621,
-          "verified": 25.313577908,
-          "worker ready": 19.761372873
+          "task start": -32.252486427,
+          "verified": 25.603589637,
+          "worker ready": 20.100995716
         }
       },
       "restart": {
