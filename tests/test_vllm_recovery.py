@@ -287,3 +287,22 @@ def test_model_error_exits_5_and_is_not_a_protocol_failure(stack):
     events = run.events()
     assert events[-1]["event_type"] == "MODEL_ERROR" and events[-1]["step_id"] == "step-01"
     assert DurableLog(run.store).read(run.task) == []  # nothing was prepared or dispatched
+
+
+def test_output_that_is_not_a_call_is_a_model_error(stack):
+    run = stack(inference_flags=["--garbled"])
+    code, errors = run.finish(run.launch())
+
+    assert code == 5, errors
+    assert run.events()[-1]["event_type"] == "MODEL_ERROR"
+
+
+def test_serving_error_is_not_a_model_error(stack):
+    # A server that hides generated token IDs is a serving problem, not a model error.
+    run = stack(inference_flags=["--no-token-ids"])
+    code, errors = run.finish(run.launch())
+
+    assert code == 1, errors
+    assert "did not expose generated token IDs" in errors
+    assert all(event["event_type"] != "MODEL_ERROR" for event in run.events())
+    assert DurableLog(run.store).read(run.task) == []
