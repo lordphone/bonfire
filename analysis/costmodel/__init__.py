@@ -1,4 +1,4 @@
-"""RQ3 cost model: predict recovery time and the one-fault saving S from component costs.
+"""RQ3 cost model: predict recovery time and the one-fault savings from component costs.
 
 Owner: Shirley · Reviewers: Victoria / Lordphone
 
@@ -8,11 +8,15 @@ explains them: it calibrates per-component costs from standalone experiments
 the planned 2K/8K/16K x 10/50/90% matrix, and reports prediction error so the
 model's claims stay checkable against retained evidence.
 
-v2 adds the durable-logging cost as a function of the committed prefix, and
-charges OutcomeServe that cost on every step it still runs after the fault; v1
-let the remaining steps cancel, which the 480-run RTX 5090 matrix showed was
-wrong (OutcomeServe loses at 10% progress). validate_on_matrix checks v1 and v2
-against that matrix.
+Two savings are kept apart, both restart minus OutcomeServe with one fault:
+
+- delta_t: fault -> verified (docs/measurement.md's Delta T);
+- S: the whole task, start -> verified. It also contains the logging OutcomeServe
+  paid before the fault. Break-even uses S and H only, never delta_t.
+
+v2 adds the durable-logging cost as a function of the committed prefix and charges
+it on every step OutcomeServe runs. It is a structural revision made after v1
+missed the RTX 5090 one-fault cells; its parameters use no one-fault timing.
 
 Units are seconds and tokens. Scope matches the plan: one GPU, process restart,
 at most one fault per task, no warm replica and no decode checkpoint.
@@ -25,9 +29,9 @@ import json
 import tempfile
 from collections import defaultdict
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
-from statistics import median
+from statistics import mean, median
 
 from analysis.pipeline import break_even_curve
 
@@ -223,18 +227,19 @@ class TaskShape:
                    tool_seconds=tool_seconds)
 
     @classmethod
-    def from_matrix(cls, rows: list[dict], *, generated: int = 30, tool_result: int = 19) -> "TaskShape":
+    def from_matrix(cls, rows: list[dict], *, steps: int = 20, generated: int = 30,
+                    tool_result: int = 19) -> "TaskShape":
         """Per-step token growth from matrix runs (initial and final prefix of complete runs).
 
         The matrix records only the total growth, so the split between step prompt,
         generated call and tool result is assumed; only `generated` affects decode time.
         """
-        growth = [(int(r["final_prefix_tokens"]) - int(r["initial_prefix_tokens"])) / 20 for r in rows
+        growth = [(int(r["final_prefix_tokens"]) - int(r["initial_prefix_tokens"])) / steps for r in rows
                   if r.get("final_prefix_tokens") and r.get("initial_prefix_tokens")]
         if not growth:
             raise ValueError("no run records both initial and final prefix")
         per_step = round(median(growth))
-        return cls(steps=20, step_prompt=per_step - generated - tool_result, generated=generated, tool_result=tool_result)
+        return cls(steps=steps, step_prompt=per_step - generated - tool_result, generated=generated, tool_result=tool_result)
 
     def prefix_after(self, completed: int) -> int:
         return self.initial_prefix + completed * (self.step_prompt + self.generated + self.tool_result)
@@ -253,9 +258,10 @@ def step_seconds(cal: Calibration, task: TaskShape, index: int, *, apc: bool) ->
 
 @dataclass(frozen=True)
 class LoggingCost:
-    """Durable prepare + commit per step: base + per_token x committed prefix after the step.
+    """OutcomeServe-only cost per step: base + per_token x committed prefix after the step.
 
-    Each CONTEXT_COMMITTED stores the full token prefix, so the cost grows with it.
+    Fitted to H, so it covers every OutcomeServe-only cost that grows with the
+    prefix, not only writing the full prefix in each CONTEXT_COMMITTED record.
     """
 
     base: float
@@ -276,8 +282,7 @@ def fit_logging_cost(h_by_prefix: dict[int, float], shape: "TaskShape") -> Loggi
     """Fit base and per_token to whole-task fault-free overheads H measured at several initial prefixes."""
     rows, targets = [], []
     for prefix, overhead in sorted(h_by_prefix.items()):
-        task = TaskShape(steps=shape.steps, initial_prefix=prefix, step_prompt=shape.step_prompt,
-                         generated=shape.generated, tool_result=shape.tool_result)
+        task = replace(shape, initial_prefix=prefix)
         rows.append([task.steps, sum(task.prefix_after(i + 1) for i in range(task.steps))])
         targets.append(overhead)
     if len(rows) < 2:
@@ -288,13 +293,14 @@ def fit_logging_cost(h_by_prefix: dict[int, float], shape: "TaskShape") -> Loggi
 
 def one_fault_saving(cal: Calibration, fixed: FixedCosts, task: TaskShape, *, progress: float, domain: str,
                      apc: bool, restart_reset_seconds: float = 0.0, logging: LoggingCost | None = None) -> dict:
-    """S = T_restart,one-fault - T_OutcomeServe,one-fault for a fault during step k+1.
+    """Savings of OutcomeServe over full restart for one fault during step k+1.
 
     Both methods pay detection, teardown, process start and the remaining
     generation; those cancel. Restart redoes the k completed steps and resets
     tool state; OutcomeServe reconciles and replays the committed prefix once
-    instead, and (v2) keeps paying durable logging on steps k+1..N, which the
-    restart baseline does not. With logging=None this is the v1 model.
+    instead, and pays logging on every step. delta_t (fault -> verified) contains
+    the logging after the fault; S (whole task) also the logging before it. With
+    logging=None (v1) both logging terms are zero.
     """
     if not 0 <= progress < 1:
         raise ValueError("progress must be in [0, 1)")
@@ -304,10 +310,12 @@ def one_fault_saving(cal: Calibration, fixed: FixedCosts, task: TaskShape, *, pr
     resume = replay["components"]["reconcile"] + replay["components"]["replay_prefill"]
     # After a restart, step k+1 sees a history that restart rebuilt itself; after a
     # resume, its history was just replayed. Either way it is warm, so it cancels.
+    before_fault = logging.steps(task, 0, completed) if logging else 0.0
     after_fault = logging.steps(task, completed, task.steps) if logging else 0.0
+    delta_t = redo + restart_reset_seconds - resume - after_fault
     return {"completed_steps": completed, "restart_redo_s": redo, "restart_reset_s": restart_reset_seconds,
-            "outcomeserve_resume_s": resume, "outcomeserve_logging_after_fault_s": after_fault,
-            "S": redo + restart_reset_seconds - resume - after_fault}
+            "outcomeserve_resume_s": resume, "outcomeserve_logging_before_fault_s": before_fault,
+            "outcomeserve_logging_after_fault_s": after_fault, "delta_t": delta_t, "S": delta_t - before_fault}
 
 
 def measure_log_overhead(steps: int = 20, repeats: int = 5) -> dict:
@@ -361,36 +369,40 @@ def measure_log_overhead(steps: int = 20, repeats: int = 5) -> dict:
             "note": "host-specific SQLite WAL/FULL fsync cost; rerun on the GPU host for reported H"}
 
 
+def _at_prefix(shape: TaskShape, prefix: int) -> TaskShape:
+    return replace(shape, initial_prefix=prefix)
+
+
 def matrix_predictions(cal: Calibration, fixed: FixedCosts, *, logging: LoggingCost | float,
                        domain: str = "inference", apc: bool = False, prefixes=(2048, 8192, 16384),
                        progresses=(0.1, 0.5, 0.9), shape: TaskShape | None = None) -> list[dict]:
-    """Predicted S, H and break-even q for each planned matrix cell.
-
-    A float `logging` is v1: a constant per-step cost that only enters H.
-    """
+    """Model delta_t, whole-task S, H and break-even q per cell; a float is a constant per-step cost."""
     shape = shape or TaskShape()
-    v1 = not isinstance(logging, LoggingCost)
-    cost = LoggingCost(float(logging)) if v1 else logging
+    cost = logging if isinstance(logging, LoggingCost) else LoggingCost(float(logging))
     cells = []
     for prefix in prefixes:
-        task = TaskShape(steps=shape.steps, initial_prefix=prefix, step_prompt=shape.step_prompt,
-                         generated=shape.generated, tool_result=shape.tool_result, tool_seconds=shape.tool_seconds)
+        task = _at_prefix(shape, prefix)
         overhead = cost.task_seconds(task)
         for progress in progresses:
-            saving = one_fault_saving(cal, fixed, task, progress=progress, domain=domain, apc=apc,
-                                      logging=None if v1 else cost)
-            curve = break_even_curve(overhead, saving["S"]) if saving["S"] > 0 else None
+            saving = one_fault_saving(cal, fixed, task, progress=progress, domain=domain, apc=apc, logging=cost)
             cells.append({"initial_prefix": prefix, "progress": progress, "domain": domain, "apc": apc,
-                          **saving, "H": overhead,
-                          "break_even_q": curve["break_even_q"] if curve else None})
+                          **saving, "H": overhead, "break_even_q": break_even_curve(overhead, saving["S"])["break_even_q"]})
     return cells
+
+
+def delta_logging(cost: LoggingCost, shape: TaskShape) -> LoggingCost:
+    """Hypothetical: the fitted per-token cost paid only for each step's new tokens. Not measured."""
+    return LoggingCost(cost.base + cost.per_token * (shape.step_prompt + shape.generated + shape.tool_result))
 
 
 # ------------------------------------------------------------------ check against the GPU matrix
 
 
 def matrix_measurements(runs_csv: Path) -> dict:
-    """Mean paired S (fault -> verified) and H (fault-free task) per cell from a matrix runs.csv."""
+    """Mean paired differences per cell, restart minus OutcomeServe, from valid passed pairs.
+
+    whole_task is S for one-fault cells and -H for fault-free cells; delta_t exists only with a fault.
+    """
     with open(runs_csv, newline="", encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream))
     pairs = defaultdict(dict)
@@ -400,15 +412,14 @@ def matrix_measurements(runs_csv: Path) -> dict:
     cells = {}
     for cell, seeds in pairs.items():
         complete = [m for m in seeds.values() if set(m) == {"restart", "outcomeserve"}]
-        if "nofault" in cell:
-            diffs = [float(m["outcomeserve"]["task_to_verified_seconds"]) - float(m["restart"]["task_to_verified_seconds"])
-                     for m in complete]
-        else:
-            diffs = [float(m["restart"]["fault_to_verified_seconds"]) - float(m["outcomeserve"]["fault_to_verified_seconds"])
-                     for m in complete]
+        if not complete:
+            continue
+        gap = lambda key: mean(float(m["restart"][key]) - float(m["outcomeserve"][key]) for m in complete)
+        fault = not cell.endswith("-nofault")
         first_token = [float(m["outcomeserve"]["fault_to_first_new_token_seconds"]) for m in complete
                        if m["outcomeserve"].get("fault_to_first_new_token_seconds")]
-        cells[cell] = {"pairs": len(diffs), "mean": sum(diffs) / len(diffs) if diffs else None,
+        cells[cell] = {"pairs": len(complete), "whole_task": gap("task_to_verified_seconds"),
+                       "delta_t": gap("fault_to_verified_seconds") if fault else None,
                        "outcomeserve_fault_to_first_token_median": median(first_token) if first_token else None}
     return {"rows": rows, "cells": cells}
 
@@ -418,47 +429,61 @@ def _cell(prefix: int, progress: float | None) -> str:
 
 
 def validate_on_matrix(spike: Path, runs_csv: Path) -> dict:
-    """Predict the measured matrix from spike calibration plus the fault-free H cells.
+    """Compare v1 and v2 with the measured matrix; cells without pairs are listed, not filled in.
 
-    The one-fault cells are out of sample for both versions: v1 uses only spike
-    calibration; v2 adds a logging cost fitted to the separate fault-free (1H)
-    runs. H itself is checked leave-one-prefix-out.
+    No one-fault timing enters either fit: v1 uses the spike, v2 also the
+    fault-free cells. The step growth (tokens, not time) comes from all
+    OutcomeServe runs. v2's structure was chosen after seeing v1 miss these
+    cells, so this is not a blind out-of-sample test. The logging before the
+    fault (measured as delta_t - S) is the check no design choice used.
     """
     cal = calibrate_from_spike(spike)
-    cells = json.loads((Path(spike) / "recovery.json").read_text(encoding="utf-8"))
-    inference_fixed = fixed_costs_from_cell(next(rows for name, rows in cells.items() if name.startswith("Inference kill")))
+    spike_cells = json.loads((Path(spike) / "recovery.json").read_text(encoding="utf-8"))
+    fixed = fixed_costs_from_cell(next(rows for name, rows in spike_cells.items() if name.startswith("Inference kill")))
     measured = matrix_measurements(runs_csv)
     shape = TaskShape.from_matrix([r for r in measured["rows"] if r["method"] == "outcomeserve"])
     prefixes = (2048, 8192, 16384)
-    h = {p: measured["cells"][_cell(p, None)]["mean"] for p in prefixes}
+    missing = [name for p in prefixes for name in (_cell(p, q) for q in (None, 0.1, 0.5, 0.9))
+               if name not in measured["cells"]]
+    h = {p: -measured["cells"][_cell(p, None)]["whole_task"] for p in prefixes if _cell(p, None) not in missing}
+    if len(h) < 2:
+        raise ValueError("fault-free pairs at two or more prefixes are required to fit the logging cost")
     logging = fit_logging_cost(h, shape)
 
-    def task(prefix):
-        return TaskShape(steps=shape.steps, initial_prefix=prefix, step_prompt=shape.step_prompt,
-                         generated=shape.generated, tool_result=shape.tool_result)
-
     h_check = []
-    for held in prefixes:
+    for held in h if len(h) > 2 else ():
         fitted = fit_logging_cost({p: v for p, v in h.items() if p != held}, shape)
-        h_check.append({"prefix": held, "measured_H": h[held], "predicted_H": fitted.task_seconds(task(held)),
-                        "basis": "leave this prefix out"})
+        h_check.append({"prefix": held, "measured_H": h[held], "fitted_H": logging.task_seconds(_at_prefix(shape, held)),
+                        "left_out_H": fitted.task_seconds(_at_prefix(shape, held))})
 
-    s_check = []
+    checks = []
     for prefix in prefixes:
         for progress in (0.1, 0.5, 0.9):
-            cell = measured["cells"][_cell(prefix, progress)]
-            v1 = one_fault_saving(cal, inference_fixed, task(prefix), progress=progress, domain="inference", apc=False)
-            v2 = one_fault_saving(cal, inference_fixed, task(prefix), progress=progress, domain="inference", apc=False,
-                                  logging=logging)
-            replay = recovery_seconds(cal, inference_fixed, domain="inference",
-                                      prefix_tokens=task(prefix).prefix_after(v2["completed_steps"]), apc=False)
-            s_check.append({"cell": _cell(prefix, progress), "pairs": cell["pairs"], "measured_S": cell["mean"],
-                            "v1_S": v1["S"], "v2_S": v2["S"], "v2_logging_after_fault": v2["outcomeserve_logging_after_fault_s"],
-                            "measured_first_token": cell["outcomeserve_fault_to_first_token_median"],
-                            "predicted_first_token": replay["total"] - replay["components"]["detect"]
-                            - replay["components"]["teardown"]})
-    mae = lambda key: sum(abs(c[key] - c["measured_S"]) for c in s_check) / len(s_check)
-    return {"task_shape": shape.__dict__, "logging_cost": asdict(logging), "H": h_check, "S": s_check,
-            "mean_abs_error_s": {"v1": mae("v1_S"), "v2": mae("v2_S")},
-            "notes": "first-token prediction excludes detect/teardown: the matrix supervisor kills on its barrier, "
-                     "so FAULT_APPLIED -> FIRST_NEW_TOKEN starts at the kill"}
+            name = _cell(prefix, progress)
+            if name in missing:
+                continue
+            cell, task = measured["cells"][name], _at_prefix(shape, prefix)
+            common = dict(progress=progress, domain="inference", apc=False)
+            v1 = one_fault_saving(cal, fixed, task, **common)
+            v2 = one_fault_saving(cal, fixed, task, **common, logging=logging)
+            replay = recovery_seconds(cal, fixed, domain="inference", apc=False,
+                                      prefix_tokens=task.prefix_after(v2["completed_steps"]))
+            overhead = h.get(prefix)
+            checks.append({
+                "cell": name, "pairs": cell["pairs"],
+                "measured_delta_t": cell["delta_t"], "v1_delta_t": v1["delta_t"], "v2_delta_t": v2["delta_t"],
+                "measured_S": cell["whole_task"], "v2_S": v2["S"],
+                "measured_logging_before_fault": cell["delta_t"] - cell["whole_task"],
+                "v2_logging_before_fault": v2["outcomeserve_logging_before_fault_s"],
+                "measured_H": overhead,
+                "measured_break_even_q": None if overhead is None
+                else break_even_curve(overhead, cell["whole_task"])["break_even_q"],
+                "measured_first_token": cell["outcomeserve_fault_to_first_token_median"],
+                "predicted_first_token": replay["total"] - replay["components"]["detect"] - replay["components"]["teardown"]})
+    error = lambda predicted, actual: (mean(abs(c[predicted] - c[actual]) for c in checks) if checks else None)
+    return {"task_shape": shape.__dict__, "logging_cost": asdict(logging), "missing_cells": missing,
+            "H": h_check, "cells": checks,
+            "mean_abs_error_s": {"v1_delta_t": error("v1_delta_t", "measured_delta_t"),
+                                 "v2_delta_t": error("v2_delta_t", "measured_delta_t"),
+                                 "v2_S": error("v2_S", "measured_S"),
+                                 "v2_logging_before_fault": error("v2_logging_before_fault", "measured_logging_before_fault")}}
