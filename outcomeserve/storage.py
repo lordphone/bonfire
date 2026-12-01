@@ -57,6 +57,12 @@ class StateStore:
                     PRIMARY KEY(task_id, sequence),
                     UNIQUE(task_id, record_id)
                 );
+                -- Stored records are never rewritten: DurableLog schema-checks a record once,
+                -- before insert. The only DELETE is the restart baseline's isolated reset,
+                -- which empties the whole task log (workloads/reset.py).
+                CREATE TRIGGER IF NOT EXISTS log_records_append_only
+                    BEFORE UPDATE ON log_records
+                    BEGIN SELECT RAISE(ABORT, 'log_records is append-only'); END;
                 CREATE TABLE IF NOT EXISTS task_context (
                     task_id TEXT PRIMARY KEY REFERENCES tasks(task_id),
                     context_spec_id TEXT NOT NULL,
@@ -73,6 +79,19 @@ class StateStore:
                     logical_step_id TEXT NOT NULL, execution_attempt TEXT NOT NULL,
                     sku TEXT NOT NULL, quantity_delta INTEGER NOT NULL,
                     commit_receipt TEXT NOT NULL, committed_epoch INTEGER NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS reorder_levels (
+                    task_id TEXT NOT NULL REFERENCES tasks(task_id),
+                    sku TEXT NOT NULL,
+                    level INTEGER NOT NULL CHECK(level >= 0),
+                    PRIMARY KEY(task_id, sku)
+                );
+                CREATE TABLE IF NOT EXISTS external_effects (
+                    effect_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    task_id TEXT NOT NULL, op_id TEXT NOT NULL,
+                    logical_step_id TEXT NOT NULL, execution_attempt TEXT NOT NULL,
+                    tool_name TEXT NOT NULL, fingerprint TEXT NOT NULL, result_json TEXT NOT NULL,
+                    commit_receipt TEXT NOT NULL, received_epoch INTEGER NOT NULL
                 );
             """)
         finally:
