@@ -113,12 +113,12 @@ def rq3():
     fig.tight_layout(pad=.4, w_pad=1.2); save(fig, "rq3")
 
 def model():
-    fig, ax = plt.subplots(figsize=(6.9, 5.6)); lim = (-8, 26)
+    fig, ax = plt.subplots(figsize=(8.6, 5.0)); lim = (-8, 26)
     ax.plot(lim, lim, color="black", ls="--", lw=1.8)
     m = d["model"]
     ax.scatter([c["measured_delta_t"] for c in m], [c["v1_delta_t"] for c in m], s=190, marker="X", color="#9a9a9a", label=f'v1: MAE {d["mae"]["v1_delta_t"]:.2f} s')
     ax.scatter([c["measured_delta_t"] for c in m], [c["v2_delta_t"] for c in m], s=190, marker="o", color=OURS, edgecolor="white", label=f'v2: MAE {d["mae"]["v2_delta_t"]:.2f} s')
-    ax.set(xlim=lim, ylim=lim, xlabel=r"Measured $\Delta T$ (s)", ylabel=r"Predicted $\Delta T$ (s)"); ax.set_aspect("equal"); ax.legend(loc="upper left"); ax.set_title("Predicted vs. measured, 9 cells")
+    ax.set(xlim=lim, ylim=lim, xlabel=r"Measured $\Delta T$ (s)", ylabel=r"Predicted $\Delta T$ (s)"); ax.legend(loc="upper left"); ax.set_title("Cost model: predicted vs. measured, 9 cells")
     fig.tight_layout(pad=.4); save(fig, "model")
 
 for f in (rq1, rq2, anatomy, rq3, model): f()
