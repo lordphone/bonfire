@@ -22,19 +22,21 @@ def save(fig, name):
     fig.savefig(OUT / f"{name}.svg", metadata={"Date": None}); plt.close(fig)
 cell = lambda L, f: next(c for c in d["cells"] if c["L"] == L and c["f"] == f)
 
+CELL = {"ok": ("#e4eef8", "#2f7fb8"), "stop": ("#fdf1d2", "#c98a00"), "bad": ("#fbe1df", "#c9403a")}
 def mark(ax, v, x, y):
     """Check, filled square or cross, drawn as vectors so no symbol font is needed."""
-    if v == "ok": ax.plot([x - .2, x - .06, x + .22], [y, y - .17, y + .2], color="white", lw=5, solid_capstyle="round", solid_joinstyle="round")
-    elif v == "stop": ax.add_patch(plt.Rectangle((x - .17, y - .17), .34, .34, color="black", lw=0, zorder=4))
+    c = CELL[v][1]
+    if v == "ok": ax.plot([x - .17, x - .05, x + .19], [y, y - .15, y + .17], color=c, lw=4, solid_capstyle="round", solid_joinstyle="round")
+    elif v == "stop": ax.add_patch(plt.Rectangle((x - .13, y - .13), .26, .26, color=c, lw=0, zorder=4))
     else:
-        for s_ in (1, -1): ax.plot([x - .18, x + .18], [y - .18 * s_, y + .18 * s_], color="white", lw=5, solid_capstyle="round")
+        for s_ in (1, -1): ax.plot([x - .15, x + .15], [y - .15 * s_, y + .15 * s_], color=c, lw=4, solid_capstyle="round")
 
 def rq1():
     meth = [("outcomeserve", "OutcomeServe"), ("transcript_checkpoint", "Transcript ckpt."), ("naive_retry", "Naive retry"), ("restart", "Full restart")]
     tools = [("decrement", "Non-idempotent write"), ("idempotent", "Idempotent write"), ("external", "Unqueryable API")]
     fl = [("DURING_GENERATION", "generating"), ("PRE_DISPATCH", "before dispatch"), ("POST_TOOL_COMMIT_PRE_RESULT_LOG", "after tool commit"),
           ("POST_CONTEXT_COMMIT", "after ctx. commit"), ("ACK_LOST", "reply lost"), ("DURING_RECOVERY", "during recovery")]
-    fig, ax = plt.subplots(figsize=(15.6, 5.3)); ax.grid(False)
+    fig, ax = plt.subplots(figsize=(15.6, 4.5)); ax.grid(False)
     x, ticks, lab, spans = 0.0, [], [], []
     for tk, tn in tools:
         s = x
@@ -42,8 +44,8 @@ def rq1():
             if f"outcomeserve|{tk}|{fk}" not in d["matrix"]: continue
             for i, (mk, _) in enumerate(meth):
                 v = d["verdict"].get(f"{mk}|{tk}|{fk}")
-                ax.add_patch(plt.Rectangle((x, 3 - i), .96, .92, color={"ok": "#2f7fb8", "stop": "#eda100", "bad": "#c9403a"}.get(v, "#f1f1f1"), lw=0))
-                if v is None: ax.text(x + .48, 3 - i + .46, "n/a", ha="center", va="center", color="#777777", fontsize=22)
+                ax.add_patch(plt.Rectangle((x + .05, 3 - i + .05), .86, .82, color=CELL[v][0] if v else "#f6f6f6", lw=0))
+                if v is None: ax.text(x + .48, 3 - i + .46, "n/a", ha="center", va="center", color="#999999", fontsize=20)
                 else: mark(ax, v, x + .48, 3 - i + .46)
             ticks.append(x + .48); lab.append(fn); x += 1
         spans.append((s, x, tn)); x += .28
@@ -52,7 +54,7 @@ def rq1():
     for s, e, n in spans: ax.text((s + e) / 2, 4.18, n, ha="center", fontsize=26, fontweight="bold")
     ax.tick_params(length=0)
     for s in ax.spines.values(): s.set_visible(False)
-    fig.subplots_adjust(left=.145, right=.995, top=.995, bottom=.315); save(fig, "rq1")
+    fig.subplots_adjust(left=.145, right=.995, top=.995, bottom=.37); save(fig, "rq1")
 
 def rq2():
     fig, axes = plt.subplots(1, 2, figsize=(15.6, 4.8), gridspec_kw={"width_ratios": [1, 1.45]})
@@ -90,7 +92,7 @@ def anatomy():
     fig.tight_layout(pad=.4); save(fig, "anatomy")
 
 def rq3():
-    fig, axes = plt.subplots(1, 2, figsize=(15.6, 4.5), gridspec_kw={"width_ratios": [1, 1.5]})
+    fig, axes = plt.subplots(1, 2, figsize=(15.6, 5.0), gridspec_kw={"width_ratios": [1, 1.5]})
     ax = axes[0]
     for i, (L, h) in enumerate(sorted(d["H"].items(), key=lambda kv: int(kv[0]))):
         r = h["restart"]
@@ -109,7 +111,7 @@ def rq3():
             ax.text(c["q"], yl, f'{c["q"]:.2f}', ha="center", va="center", fontsize=20, color=PFX[L], fontweight="bold", zorder=6, bbox={"fc": "white", "ec": "none", "pad": 1.2})
     from matplotlib.lines import Line2D
     ax.legend([Line2D([], [], color=PFX[L], lw=3, marker=MK[L], ms=11) for L in PFX] + [Line2D([], [], color="k", ls=s, lw=3) for s in ("--", "-")], [f"$L$ = {K(L)}" for L in PFX] + ["crash at 50%", "crash at 90%"], loc="upper right", ncol=2, columnspacing=1.0, fontsize=20, framealpha=1)
-    ax.set(xlim=(0, 1), ylim=(-10, 42), xlabel="Assumed probability $q$ of one crash per task", ylabel="Expected saving (s)"); ax.set_title("(b) Break-even $q^*$ (markers)")
+    ax.set(xlim=(0, 1), ylim=(-10, 38), xlabel="Assumed probability $q$ of one crash per task", ylabel="Expected saving (s)"); ax.set_title("(b) Break-even $q^*$ (markers)")
     fig.tight_layout(pad=.4, w_pad=1.2); save(fig, "rq3")
 
 def model():

@@ -83,7 +83,7 @@ def outcome_table():
 panel = lambda title, body, cls="": f'<section class="{cls}"><h2>{title}</h2><div class="in">{body}</div></section>'
 li = lambda s: f'<p class="li"><span>➢</span>{s}</p>'
 fig = lambda n: f'<img src="figs/{n}.svg">'
-rq1_key = '<div class="kk"><span><i style="background:#2f7fb8;color:#fff">✓</i>completed correctly</span><span><i style="background:#eda100;color:#000">■</i>correctly abstained</span><span><i style="background:#c9403a;color:#fff">✕</i>unsafe: duplicate effect or missed abstention</span></div>'
+rq1_key = '<div class="kk"><span><i style="background:#e4eef8;color:#2f7fb8">✓</i>completed correctly</span><span><i style="background:#fdf1d2;color:#c98a00">■</i>correctly abstained</span><span><i style="background:#fbe1df;color:#c9403a">✕</i>unsafe: duplicate effect or missed abstention</span></div>'
 left = [
  panel("Motivation", li("LLM agents call tools that <b>change the real world</b>. After a crash, a call whose result was never recorded is a hazard: retrying may apply it twice, and skipping may lose it.") + motivation()
    + li("<b>OutcomeServe recovers both halves together</b>: the <b>outcome</b> of every tool call, and the <b>model context</b> lost with the KV cache.")),
