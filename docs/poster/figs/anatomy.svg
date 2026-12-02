@@ -1500,21 +1500,29 @@ z
 " clip-path="url(#p878b0340bc)" style="fill: #eb6834; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
+    <path d="M 741.083889 120.0853 
+L 765.89163 120.0853 
+L 765.89163 99.3247 
+L 741.083889 99.3247 
+z
+" clip-path="url(#p878b0340bc)" style="fill: #e0a030"/>
+   </g>
+   <g id="patch_10">
     <path d="M 156.33 134.42 
 L 156.33 35.56 
 " style="fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_10">
+   <g id="patch_11">
     <path d="M 1113.2 134.42 
 L 1113.2 35.56 
 " style="fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_11">
+   <g id="patch_12">
     <path d="M 156.33 134.42 
 L 1113.2 134.42 
 " style="fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_12">
+   <g id="patch_13">
     <path d="M 156.33 35.56 
 L 1113.2 35.56 
 " style="fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter; stroke-linecap: square"/>
@@ -1906,19 +1914,23 @@ z
      <use xlink:href="#TimesNewRomanPSMT-73" transform="translate(905.419922 0)"/>
     </g>
    </g>
-   <g id="patch_13">
-    <path d="M 683.92453 89.030775 
-Q 604.525934 92.405247 527.137984 95.694266 
-" style="fill: none; stroke: #000000; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 536.933143 100.082301 
-L 527.137984 95.694266 
-L 536.525508 90.49096 
-" style="fill: none; stroke: #000000; stroke-width: 1.8; stroke-linecap: round"/>
-   </g>
    <g id="text_16">
-    <!-- prefill + first token -->
-    <g transform="translate(687.924444 90.755625) scale(0.24 -0.24)">
+    <!-- = prefill + first token -->
+    <g transform="translate(774.751537 115.470625) scale(0.24 -0.24)">
      <defs>
+      <path id="TimesNewRomanPSMT-3d" d="M 116 2759 
+L 3488 2759 
+L 3488 2503 
+L 116 2503 
+L 116 2759 
+z
+M 116 1741 
+L 3488 1741 
+L 3488 1484 
+L 116 1484 
+L 116 1741 
+z
+" transform="scale(0.015625)"/>
       <path id="TimesNewRomanPSMT-2b" d="M 1672 441 
 L 1672 2000 
 L 116 2000 
@@ -1935,37 +1947,30 @@ L 1672 441
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#TimesNewRomanPSMT-70"/>
-     <use xlink:href="#TimesNewRomanPSMT-72" transform="translate(50 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(83.300781 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-66" transform="translate(127.685547 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-69" transform="translate(160.986328 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-6c" transform="translate(188.769531 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-6c" transform="translate(216.552734 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(244.335938 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-2b" transform="translate(269.335938 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-3d"/>
+     <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(56.396484 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-70" transform="translate(81.396484 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-72" transform="translate(131.396484 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(164.697266 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-66" transform="translate(209.082031 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-69" transform="translate(242.382812 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-6c" transform="translate(270.166016 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-6c" transform="translate(297.949219 0)"/>
      <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(325.732422 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-66" transform="translate(350.732422 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-69" transform="translate(384.033203 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-72" transform="translate(411.816406 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-73" transform="translate(445.117188 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(484.033203 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(511.816406 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(536.816406 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-6f" transform="translate(564.599609 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-6b" transform="translate(614.599609 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(664.599609 0)"/>
-     <use xlink:href="#TimesNewRomanPSMT-6e" transform="translate(708.984375 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-2b" transform="translate(350.732422 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(407.128906 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-66" transform="translate(432.128906 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-69" transform="translate(465.429688 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-72" transform="translate(493.212891 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-73" transform="translate(526.513672 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(565.429688 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-20" transform="translate(593.212891 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-74" transform="translate(618.212891 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-6f" transform="translate(645.996094 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-6b" transform="translate(695.996094 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-65" transform="translate(745.996094 0)"/>
+     <use xlink:href="#TimesNewRomanPSMT-6e" transform="translate(790.380859 0)"/>
     </g>
-   </g>
-   <g id="patch_14">
-    <path d="M 682.386435 84.858415 
-Q 601.982457 79.552642 523.586573 74.37938 
-" style="fill: none; stroke: #000000; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 533.235643 80.026987 
-L 523.586573 74.37938 
-L 533.8941 70.048688 
-" style="fill: none; stroke: #000000; stroke-width: 1.8; stroke-linecap: round"/>
    </g>
    <g id="text_17">
     <!-- (c) Where the time goes -->

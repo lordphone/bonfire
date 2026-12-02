@@ -60,10 +60,10 @@ def rq2():
     ax.axhline(0, color="black", lw=1.6)
     for L in PFX:
         c = [cell(L, f / 100) for f in xs]; y = [v["dt"] for v in c]
-        ax.errorbar(xs, y, yerr=[[v["dt"] - v["ci"][0] for v in c], [v["ci"][1] - v["dt"] for v in c]], color=PFX[L], marker=MK[L], ms=13, lw=3.2, capsize=7, capthick=2.2, elinewidth=2.2, label=f"$L$ = {K(L)}")
+        ax.errorbar(xs, y, yerr=[[v["dt"] - v["ci"][0] for v in c], [v["ci"][1] - v["dt"] for v in c]], color=PFX[L], marker=MK[L], ms=13, lw=2.6, ls="--", capsize=7, capthick=2.2, elinewidth=2.2, label=f"$L$ = {K(L)}")
     ax.axhspan(0, 26, color="#eaf3fb", zorder=0); ax.axhspan(-8, 0, color="#fdeeee", zorder=0)
     ax.text(50, 21, "resume faster", color=OURS, style="italic", fontsize=24); ax.text(44, -6.6, "restart faster", color=BAD, style="italic", fontsize=24)
-    ax.set(xticks=xs, xlim=(2, 98), ylim=(-8, 26), xlabel="Progress at crash (%)", ylabel=r"$\Delta T$ saved (s)"); ax.legend(loc="upper left"); ax.set_title("(a) Time saved vs. restart")
+    ax.set(xticks=xs, xlim=(2, 98), ylim=(-8, 26), xlabel="Progress at crash (%); dashed = interpolated", ylabel=r"$\Delta T$ saved (s)"); ax.legend(loc="upper left"); ax.set_title("(a) Time saved vs. restart")
     ax = axes[1]; pos, tick = 0, []
     for L in PFX:
         for f in (10, 50, 90):
@@ -85,8 +85,7 @@ def anatomy():
         for lo, hi, c in ((0, a, "#bdbdbd"), (a, f, "#e0a030"), (f, z, OURS if y == 0 else REST)): ax.barh(y, hi - lo, left=lo, color=c, height=.62, edgecolor="white", lw=2)
         ax.text(a / 2, y, "cold worker start", ha="center", va="center", fontsize=25); ax.text(z + .5, y, f"{z:.1f} s", va="center", fontsize=28, fontweight="bold")
         ax.text((f + z) / 2, y, f"redo all 20 steps: {z - f:.1f} s" if y else f"{z - f:.1f} s", ha="center", va="center", color="white", fontsize=25 if y else 23)
-    ax.annotate("prefill + first token", xy=(20.7, .28), xytext=(30, .5), fontsize=24, arrowprops={"arrowstyle": "->", "lw": 1.8}, va="center")
-    ax.annotate("", xy=(20.5, .72), xytext=(29.8, .5), arrowprops={"arrowstyle": "->", "lw": 1.8})
+    ax.barh(0, 1.4, left=33, color="#e0a030", height=.42); ax.text(34.9, 0, "= prefill + first token", fontsize=24, va="center")
     ax.set(yticks=[0, 1], yticklabels=["OutcomeServe", "Full restart"], xlim=(0, 54), ylim=(-.5, 1.5), xlabel="Seconds after the kill (16K prefix, crash at 90%, mean of 20 runs)"); ax.set_title("(c) Where the time goes")
     fig.tight_layout(pad=.4); save(fig, "anatomy")
 
@@ -105,13 +104,16 @@ def rq3():
             c, H = cell(L, f), d["H"][str(L)]["H"]
             ax.plot(q, q * c["S"] - (1 - q) * H, color=PFX[L], ls=ls, lw=3)
             ax.plot([c["q"]], [0], marker=MK[L], color=PFX[L], ms=13, mec="white", mew=1.6, zorder=5)
+            yl = {2048: 8.5, 16384: 13, 8192: 17.5}[L]
+            ax.plot([c["q"], c["q"]], [.6, yl - .9], color=PFX[L], lw=1.2, zorder=4)
+            ax.text(c["q"], yl, f'{c["q"]:.2f}', ha="center", va="center", fontsize=20, color=PFX[L], fontweight="bold", zorder=6, bbox={"fc": "white", "ec": "none", "pad": 1.2})
     from matplotlib.lines import Line2D
-    ax.legend([Line2D([], [], color=PFX[L], lw=3, marker=MK[L], ms=11) for L in PFX] + [Line2D([], [], color="k", ls=s, lw=3) for s in ("--", "-")], [f"$L$ = {K(L)}" for L in PFX] + ["crash at 50%", "crash at 90%"], loc="upper left", ncol=2, columnspacing=1.2)
-    ax.set(xlim=(0, 1), ylim=(-9, 24), xlabel="Assumed probability $q$ of one crash per task", ylabel="Expected saving (s)"); ax.set_title("(b) Break-even $q^*$ (markers)")
+    ax.legend([Line2D([], [], color=PFX[L], lw=3, marker=MK[L], ms=11) for L in PFX] + [Line2D([], [], color="k", ls=s, lw=3) for s in ("--", "-")], [f"$L$ = {K(L)}" for L in PFX] + ["crash at 50%", "crash at 90%"], loc="upper right", ncol=2, columnspacing=1.0, fontsize=20, framealpha=1)
+    ax.set(xlim=(0, 1), ylim=(-10, 42), xlabel="Assumed probability $q$ of one crash per task", ylabel="Expected saving (s)"); ax.set_title("(b) Break-even $q^*$ (markers)")
     fig.tight_layout(pad=.4, w_pad=1.2); save(fig, "rq3")
 
 def model():
-    fig, ax = plt.subplots(figsize=(7.4, 5.5)); lim = (-8, 26)
+    fig, ax = plt.subplots(figsize=(6.9, 5.6)); lim = (-8, 26)
     ax.plot(lim, lim, color="black", ls="--", lw=1.8)
     m = d["model"]
     ax.scatter([c["measured_delta_t"] for c in m], [c["v1_delta_t"] for c in m], s=190, marker="X", color="#9a9a9a", label=f'v1: MAE {d["mae"]["v1_delta_t"]:.2f} s')

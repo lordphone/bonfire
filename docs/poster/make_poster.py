@@ -42,8 +42,11 @@ def flow():
     for i, (n, e, f) in enumerate(bx):
         x = 4 + i * 384
         b += [B(x, 92, 300, 112, f), T(x + 150, 142, n, 35, w=700), T(x + 150, 182, e, 28)]
-        if i < 3: b += [L(f"M{x+302} 148H{x+380}"), L(f"M{x+342} 72V224", "#c0392b", 4, "", "10 7"), T(x + 342, 62, f"F{i+1}", 32, w=700, fill="#c0392b")]
-    b += [T(4 + 342, 256, "generating", 28, st="italic", fill="#444"), T(388 + 342, 256, "before dispatch", 28, st="italic", fill="#444"), T(772 + 342, 256, "after tool commit · reply lost", 28, st="italic", fill="#444")]
+        if i < 3: b += [L(f"M{x+302} 148H{x+380}")]
+        fx = x + 262 if i == 0 else x - 42
+        if i >= 2: b += [L(f"M{fx} 72V224", "#c0392b", 4, "", "10 7"), T(fx, 62, f"F{i}", 32, w=700, fill="#c0392b")]
+        elif i == 0: b += [L(f"M{fx} 72V224", "#c0392b", 4, "", "10 7"), T(fx, 62, "F1", 32, w=700, fill="#c0392b")]
+    b += [T(4 + 262, 256, "generating", 28, st="italic", fill="#444"), T(388 + 342, 256, "before dispatch", 28, st="italic", fill="#444"), T(772 + 342, 256, "after tool commit · reply lost", 28, st="italic", fill="#444")]
     return svg(1500, 266, *b)
 
 def arch():
@@ -89,7 +92,7 @@ left = [
    + li("<b>When does recovery pay?</b> Primary saving, whole-task saving and failure-free overhead, at prefix <i>L</i> and progress <i>f</i>:")
    + '<div class="eq">Δ<i>T</i>(<i>L</i>, <i>f</i>) = <i>T</i><sub>restart</sub> − <i>T</i><sub>resume</sub> &nbsp;(crash → verified) <br> <i>S</i> = whole-task Δ with one crash, &nbsp; <i>H</i> = whole-task overhead with none<br>E[saving] = <i>qS</i> − (1 − <i>q</i>)<i>H</i> &nbsp; ⇒ &nbsp; <i>q</i>* = <i>H</i> / (<i>H</i> + <i>S</i>)</div>'
    + '<table class="bt sm"><tr><th></th><th>Correctness (RQ1)</th><th>Performance (RQ2, RQ3)</th></tr><tr><td><b>Runs</b></td><td>558: 62 fault cells × 3 lengths × 3 seeds</td><td>480 in 240 pairs: 360 killed, 120 crash-free</td></tr><tr><td><b>Platform</b></td><td>CPU, scripted traces</td><td>RTX 5090, vLLM 0.32.0, Qwen3-4B, prefix caching off</td></tr><tr><td><b>Judged by</b></td><td>business, protocol, decision oracles</td><td>verified completion, paired bootstrap CIs</td></tr></table>'),
- panel("RQ2: Recovery Cost on a Real GPU", li(f"<b>The later the crash, the bigger the win</b>: up to <b>22.9 s saved</b> and <b>{cut:.0%} less recovery time</b> (crash → verified; 23% over the whole task). Early crashes lose: little work to save.") + fig("rq2") + fig("anatomy") + gpu_table()
+ panel("RQ2: Recovery Cost on a Real GPU <span class=hint>(after RQ1 →)</span>", li(f"<b>The later the crash, the bigger the win</b>: up to <b>22.9 s saved</b> and <b>{cut:.0%} less recovery time</b> (crash → verified; 23% over the whole task). Early crashes lose: little work to save.") + fig("rq2") + fig("anatomy") + gpu_table()
    + li("Replaying up to <b>~18K tokens</b> takes <b>at most 1.5 s</b> to the next token once a worker is ready; both methods wait about 20 s for a cold worker. In a 5-run preliminary test (8K, medians), a runner crash with a live worker resumed in <b>81 ms</b> with prefix caching.")),
 ]
 right = [
@@ -100,12 +103,12 @@ right = [
  panel("RQ3: The Price of Durability", li("Durability slows crash-free tasks by <b>25–32%</b>, above our 5% target, so resuming pays off on average only if <b>29–37%</b> of tasks fail late or <b>55–65%</b> midway (at most one crash per task).") + fig("rq3") + li("<b>Correctness first:</b> today OutcomeServe buys safe outcomes at every crash point, and time only when crashes are frequent. Resume never pays off at 10% progress, where <i>S</i> &lt; 0.")),
 ]
 bottom = panel("Analysis and Takeaways", f'<div class="b3"><div>{fig("model")}</div><div>'
-   + li("<b>A post-hoc cost model.</b> Durability adds <b>0.07 s</b> (2K) to <b>0.38 s</b> (16K) to each step: 19 ms + 22 µs per committed token. Revised after v1 missed; fitted without crash runs, v2 predicts Δ<i>T</i> within <b>0.40 s on average</b> (max 0.78 s), right sign in all nine cells; whole-task <i>S</i> error 0.56 s.")
+   + li("<b>A post-hoc cost model.</b> Durability adds <b>0.07 s</b> (2K) to <b>0.38 s</b> (16K) per step at task start: 19 ms + 22 µs per committed token. Revised after v1 missed; no matrix crash timing in the fit; v2 predicts Δ<i>T</i> within <b>0.40 s on average</b> (max 0.78 s), right sign in all nine cells; whole-task <i>S</i> error 0.56 s.")
    + li("<b>Hypothesis:</b> rewriting the full prefix each step is a major cost. Logging only new tokens would cut <i>H</i> at 16K from <b>7.9 to ~0.4 s</b> (model, not measured).")
    + li("<b>Two oracles agree:</b> duplicates in tool state equal unsafe retries in the trace (270, 54, 36). All 497 GPU run directories rechecked; run plan fixed in advance.")
    + "</div><div>" + li("<b>Takeaway:</b> reconciling or abstaining left zero duplicates in every fault we tested. Next: incremental logging, component timing, a warm standby.")
    + li("<b>Limits:</b> one GPU and 4B model; on GPU, worker kills only, timed against restart only; one task at a time, no parallel tool calls; scripted, constrained requests; simple baselines; <i>H</i> at 8K less precise than planned. Not a general guarantee.")
-   + li("<b>Related:</b> Temporal, AWS durable functions, Stripe (durable execution, idempotency); NVIDIA Dynamo (token replay); DéjàVu (KV-cache replication). Abstention by the <i>agent</i>: Luo et al.; AgentAbstain (2026). No direct comparison.") + "</div></div>", "wide")
+   + li("<b>Related:</b> Temporal, AWS durable functions, Stripe (durable execution, idempotency); NVIDIA Dynamo (token replay); DéjàVu (KV-cache replication). Abstention by the <i>agent</i>: Luo et al.; Liu et al. (2026). No direct comparison.") + "</div></div>", "wide")
 html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>OutcomeServe poster</title><style>
 @page{{size:36in 42in;margin:0}}*{{box-sizing:border-box}}html,body{{margin:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 body{{width:36in;height:42in;font-family:"Times New Roman",Times,serif;color:{INK};font-size:38px;line-height:1.17;display:flex;flex-direction:column;overflow:hidden;padding:34px 70px 30px}}
@@ -118,7 +121,7 @@ section{{border:5px solid {NAVY};border-radius:18px;margin-top:32px;padding:0 26
 .kk{{display:flex;justify-content:center;gap:44px;font-size:33px;margin:4px 0}}.kk i{{display:inline-block;width:42px;height:42px;line-height:42px;text-align:center;font-style:normal;margin-right:12px;font-size:32px}}.cap{{font-size:32px;line-height:1.15;text-align:center;font-style:italic;margin:2px 0 6px}}.li{{margin:5px 0;padding-left:50px;position:relative}}.li span{{position:absolute;left:0;top:0}}
 .eq{{text-align:center;font-size:40px;line-height:1.36;margin:6px 0 10px}}sub{{font-size:.7em}}
 .bt{{border-collapse:collapse;width:100%;font-size:34px;line-height:1.14;border-top:4px solid #111;border-bottom:4px solid #111;margin:8px 0}}.bt th{{border-bottom:2.5px solid #111;padding:5px 8px;font-weight:700}}.bt td{{padding:3px 8px;text-align:center}}.bt td:first-child{{text-align:left}}.bt tr.t td{{border-top:1.5px solid #888}}.b,.b td{{font-weight:700}}.gp td,.gp td:first-child{{text-align:center}}.sm td{{text-align:left;padding:5px 8px}}.f td:first-child{{white-space:nowrap}}.g{{font-weight:700;text-align:center!important}}
-.b3{{display:grid;grid-template-columns:600px 1fr 1fr;gap:34px;align-items:center}}.wide{{margin-top:38px}}
+.hint{{font-size:32px;font-weight:400;font-style:italic}}.b3{{display:grid;grid-template-columns:640px 1fr 1fr;gap:34px;align-items:center}}.wide{{margin-top:38px}}
 </style></head><body><header><div class="qr"><img src="figs/qr.svg"><div>Paper &amp; code</div></div><div><h1>OutcomeServe</h1><div class="sub">Crash-Consistent Recovery for Long-Horizon Agentic LLM Serving</div><div class="by"><b>Shirley Li</b><b>Lordphone Wen</b><b>Victoria Zhu</b></div></div><div class="course"><b>Carnegie Mellon University</b><br>11-868 LLM Systems<br>Team 33</div></header>
 <div class="cols"><div class="col">{"".join(left)}</div><div class="col">{"".join(right)}</div></div>{bottom}</body></html>'''
 (HERE / "poster.html").write_text(html, encoding="utf-8")
