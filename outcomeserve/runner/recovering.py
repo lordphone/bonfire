@@ -36,7 +36,7 @@ from urllib.request import urlopen
 
 from outcomeserve.contracts import request_fingerprint
 from outcomeserve.log import DurableLog
-from outcomeserve.serving.client import CompletionBackend, InferenceError, InferenceUnavailable
+from outcomeserve.serving.client import CompletionBackend, InferenceError, InferenceUnavailable, MalformedCall
 from outcomeserve.storage import StateStore
 from outcomeserve.tools.client import AcknowledgmentLost, ToolClient
 
@@ -206,9 +206,7 @@ class RecoveringRunner:
         try:
             answer = self.model.generate_stream(prompt, first_token, max_tokens=self.config.max_tokens,
                                                 seed=self.config.seed, json_schema=call_schema(expected))
-        except InferenceUnavailable:
-            raise
-        except InferenceError as exc:
+        except MalformedCall as exc:  # serving errors (InferenceError) are not model errors
             raise ModelError(f"{step['step_id']}: {exc}") from exc
         if json.dumps(answer["call"], sort_keys=True) != json.dumps(expected, sort_keys=True):
             raise ModelError(f"generated call for {step['step_id']} does not match the business request")

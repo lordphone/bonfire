@@ -34,7 +34,7 @@ def answer_for(prompt_ids):
     return json.dumps(json.loads(text[start + len(STEP_PROMPT):]))
 
 
-def serve(port, model, chunk_chars, chunk_delay, wrong_answers=False):
+def serve(port, model, chunk_chars, chunk_delay, wrong_answers=False, garbled=False, no_token_ids=False):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
@@ -66,6 +66,8 @@ def serve(port, model, chunk_chars, chunk_delay, wrong_answers=False):
             text = answer_for(body["prompt"])
             if wrong_answers:  # a model error: a well-formed call for some other request
                 text = json.dumps({"tool_name": "read_inventory", "args": {"sku": "item-z"}})
+            if garbled:  # a model error: output that is not a call at all
+                text = "I will now decrement the inventory."
             if not body.get("stream"):
                 self.send_json({"choices": [{"text": text, "token_ids": tokenize(text), "finish_reason": "stop"}],
                                 "usage": {"prompt_tokens": len(body["prompt"]), "completion_tokens": len(text)}})
@@ -77,7 +79,10 @@ def serve(port, model, chunk_chars, chunk_delay, wrong_answers=False):
             pieces = [text[i:i + chunk_chars] for i in range(0, len(text), chunk_chars)]
             for index, piece in enumerate(pieces):
                 finish = "stop" if index == len(pieces) - 1 else None
-                self.write_chunk({"choices": [{"text": piece, "token_ids": tokenize(piece), "finish_reason": finish}]})
+                chunk = {"text": piece, "finish_reason": finish}
+                if not no_token_ids:  # a serving problem: the server hides generated token IDs
+                    chunk["token_ids"] = tokenize(piece)
+                self.write_chunk({"choices": [chunk]})
                 time.sleep(chunk_delay)
             self.write_chunk("[DONE]")
             self.wfile.write(b"0\r\n\r\n")
@@ -99,8 +104,10 @@ def main():
     parser.add_argument("--chunk-chars", type=int, default=4)
     parser.add_argument("--chunk-delay", type=float, default=0.002)
     parser.add_argument("--wrong-answers", action="store_true")
+    parser.add_argument("--garbled", action="store_true")
+    parser.add_argument("--no-token-ids", action="store_true")
     args = parser.parse_args()
-    serve(args.port, args.model, args.chunk_chars, args.chunk_delay, args.wrong_answers)
+    serve(args.port, args.model, args.chunk_chars, args.chunk_delay, args.wrong_answers, args.garbled, args.no_token_ids)
 
 
 if __name__ == "__main__":
