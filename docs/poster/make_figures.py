@@ -23,13 +23,13 @@ def save(fig, name):
 cell = lambda L, f: next(c for c in d["cells"] if c["L"] == L and c["f"] == f)
 
 CELL = {"ok": ("#e4eef8", "#2f7fb8"), "miss": ("#fdf1d2", "#c98a00"), "bad": ("#fbe1df", "#c9403a")}
-def mark(ax, v, x, y):
-    """Check, filled square or cross, drawn as vectors so no symbol font is needed."""
+def mark(ax, v, x, y, k=1.0):
+    """Check, exclamation or cross, drawn as vectors; k rescales x so the marks keep their shape in non-square data units."""
     c = CELL[v][1]
-    if v == "ok": ax.plot([x - .17, x - .05, x + .19], [y, y - .15, y + .17], color=c, lw=4, solid_capstyle="round", solid_joinstyle="round")
+    if v == "ok": ax.plot([x - .17 * k, x - .05 * k, x + .19 * k], [y, y - .15, y + .17], color=c, lw=4, solid_capstyle="round", solid_joinstyle="round")
     elif v == "miss": ax.text(x, y - .02, "!", ha="center", va="center", color=c, fontsize=30, fontweight="bold")
     else:
-        for s_ in (1, -1): ax.plot([x - .15, x + .15], [y - .15 * s_, y + .15 * s_], color=c, lw=4, solid_capstyle="round")
+        for s_ in (1, -1): ax.plot([x - .15 * k, x + .15 * k], [y - .15 * s_, y + .15 * s_], color=c, lw=4, solid_capstyle="round")
 
 def rq1():
     """Same encoding as the report's RQ1 figure: all 9 correct, duplicate effect, missed abstention; a bar marks cells that require abstention."""
@@ -37,8 +37,9 @@ def rq1():
     tools = [("decrement", "Decrement (non-idempotent)"), ("idempotent", "Reorder level (idempotent)"), ("external", "Supplier API (unqueryable)")]
     fl = [("DURING_GENERATION", "during gen."), ("PRE_DISPATCH", "before dispatch"), ("POST_TOOL_COMMIT_PRE_RESULT_LOG", "after commit"),
           ("POST_CONTEXT_COMMIT", "after context"), ("ACK_LOST", "ack lost"), ("DURING_RECOVERY", "crash in recovery")]
-    fig, ax = plt.subplots(figsize=(15.6, 4.6)); ax.grid(False)
-    x, ticks, lab, spans = 0.0, [], [], []
+    FW, FH, L_, R_, T_, B_ = 15.6, 5.2, .165, .995, .995, 1.93 / 5.2
+    fig, ax = plt.subplots(figsize=(FW, FH)); ax.grid(False)
+    x, ticks, lab, spans, cells, bars = 0.0, [], [], [], [], []
     for tk, tn in tools:
         s = x
         for fk, fn in fl:
@@ -46,18 +47,23 @@ def rq1():
             for i, (mk, _) in enumerate(meth):
                 m = d["matrix"].get(f"{mk}|{tk}|{fk}")
                 v = None if m is None else "ok" if m[0] == m[1] else "bad" if m[2] > 0 else "miss"
-                ax.add_patch(plt.Rectangle((x + .05, 3 - i + .05), .86, .82, color=CELL[v][0] if v else "#f6f6f6", lw=0))
-                if v is None: ax.text(x + .48, 3 - i + .46, "–", ha="center", va="center", color="#999999", fontsize=22)
-                else: mark(ax, v, x + .48, 3 - i + .46)
-            if d["verdict"].get(f"outcomeserve|{tk}|{fk}") == "stop": ax.plot([x + .1, x + .86], [-.12, -.12], color="#111", lw=6, solid_capstyle="butt")
+                cells.append((x, i, v))
+            if d["verdict"].get(f"outcomeserve|{tk}|{fk}") == "stop": bars.append(x)
             ticks.append(x + .48); lab.append(fn); x += 1
         spans.append((s, x, tn)); x += .28
+    # Square cells: convert the cell height (.82 y units) to x units from the axes' size in inches.
+    ux = FW * (R_ - L_) / (x - .2); uy = FH * (T_ - B_) / 5.05; k = uy / ux; w = .82 * k
+    for cx, i, v in cells:
+        ax.add_patch(plt.Rectangle((cx + .48 - w / 2, 3 - i + .05), w, .82, color=CELL[v][0] if v else "#f6f6f6", lw=0))
+        if v is None: ax.text(cx + .48, 3 - i + .46, "–", ha="center", va="center", color="#999999", fontsize=22)
+        else: mark(ax, v, cx + .48, 3 - i + .46, k)
     ax.set_xlim(-.05, x - .25); ax.set_ylim(-.3, 4.75); ax.set_xticks(ticks, lab, rotation=40, ha="right", rotation_mode="anchor", fontsize=22)
     ax.set_yticks([3.46, 2.46, 1.46, .46], [n for _, n in meth], fontsize=25); ax.get_yticklabels()[0].set_fontweight("bold")
     for s, e, n in spans: ax.text((s + e) / 2, 4.18, n, ha="center", fontsize=22, fontweight="bold")
     ax.tick_params(axis="x", length=0, pad=16); ax.tick_params(axis="y", length=0, pad=8)
     for s in ax.spines.values(): s.set_visible(False)
-    fig.subplots_adjust(left=.165, right=.995, top=.995, bottom=.42); save(fig, "rq1")
+    for bx in bars: ax.plot([bx + .48 - w / 2, bx + .48 + w / 2], [-.12, -.12], color="#111", lw=6, solid_capstyle="butt")
+    fig.subplots_adjust(left=L_, right=R_, top=T_, bottom=B_); save(fig, "rq1")
 
 def rq2():
     fig, axes = plt.subplots(1, 2, figsize=(15.6, 4.8), gridspec_kw={"width_ratios": [1, 1.45]})
@@ -95,7 +101,7 @@ def anatomy():
     fig.tight_layout(pad=.4); save(fig, "anatomy")
 
 def rq3():
-    fig, axes = plt.subplots(1, 2, figsize=(15.6, 4.6), gridspec_kw={"width_ratios": [1, 1.5]})
+    fig, axes = plt.subplots(1, 2, figsize=(15.6, 4.35), gridspec_kw={"width_ratios": [1, 1.5]})
     ax = axes[0]
     for i, (L, h) in enumerate(sorted(d["H"].items(), key=lambda kv: int(kv[0]))):
         r = h["restart"]
