@@ -62,7 +62,7 @@
 \mlsysauthor{Victoria Zhu}{course}
 \end{mlsysauthorlist}
 
-\mlsysaffiliation{course}{Team 33: Bonfire}
+\mlsysaffiliation{course}{Team 33: Bonfire. Code and data: \href{https://github.com/lordphone/bonfire}{github.com/lordphone/bonfire}}
 \mlsyscorrespondingauthor{Shirley Li}{shirley3@andrew.cmu.edu}
 \mlsyscorrespondingauthor{Lordphone Wen}{lordphow@andrew.cmu.edu}
 \mlsyscorrespondingauthor{Victoria Zhu}{qiyuez@andrew.cmu.edu}
@@ -162,7 +162,7 @@ A run is \emph{correct} if it shows the required behavior with no duplicate effe
 
 RQ1 outcomes are deterministic given the case, so we report counts per cell rather than intervals. Zero violations in these cells is an observation about the tested boundaries, not a probability bound for arbitrary interleavings.
 
-For RQ2/RQ3, each pair shares the seed, prefix target, fault progress, workload, model, template, GPU and worker policy. Methods run back to back, with order alternating by seed. Configuration mismatches reject the pair. For repeated runs we select the first attempt whose fault was established, regardless of timing or outcome, and retain superseded attempts. We report the mean paired difference and a 95\% percentile bootstrap interval (2{,}000 resamples, fixed seed), alongside the median; p95 is descriptive with 20 pairs. An invalid, failed or missing member suppresses the cell estimate. Incomplete resource sampling excludes a pair from resource metrics only, with exclusions listed. Break-even uses whole-task $H$ and $S$ and is a point estimate under an assumed one-fault probability, not an observed crash rate.
+For RQ2/RQ3, the two runs of a pair share seed, prefix target, fault progress, workload, model, template, GPU and worker policy and run back to back, with order alternating by seed; a configuration mismatch rejects the pair. For a repeated run we analyze the first attempt whose fault was established, regardless of timing or outcome, and keep superseded attempts. We report the mean paired difference with a 95\% percentile bootstrap interval (2{,}000 resamples, fixed seed) and the median; p95 is descriptive. An invalid, failed or missing member suppresses the cell estimate; incomplete resource sampling excludes a pair from resource metrics only. Break-even is a point estimate under an assumed one-fault probability, not an observed crash rate.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Implementation Details}
@@ -211,26 +211,7 @@ with self.store.transaction() as connection:
 \end{lstlisting}
 \end{minipage}
 
-\textbf{Tool service} (\path{outcomeserve/tools/}). \texttt{submit} and \texttt{query} share one transactional path (Listing~\ref{lst:tool}). Under the transaction it fences stale epochs, returns the stored result for a known operation ID, rejects a changed fingerprint, and answers a query for an unknown ID with an authoritative \path{NOT_COMMITTED}, which is sound because the business effect and the operation row are only ever written together. If the lock cannot be acquired, the answer is \texttt{UNKNOWN}, never a guess. A fault hook runs after the transaction commits and before the acknowledgment returns, which is how the lost-acknowledgment and commit-before-log faults are produced. Each tool publishes capability metadata (deduplication, outcome query, idempotence); the external supplier API declares none of them.
-
-\noindent\begin{minipage}{\columnwidth}
-\begin{lstlisting}[caption={Deduplicating submit/query, abridged from \texttt{ToolService.\_perform}; epoch fencing and lock-timeout handling omitted.},label={lst:tool}]
-with self.store.transaction() as connection:
-    operation = select_operation(
-        connection, task_id, op_id)
-    if operation is not None:
-        if operation["fingerprint"] != fingerprint:
-            return response("FINGERPRINT_MISMATCH")
-        return response("COMMITTED",
-                        result=operation["result"])
-    if request["kind"] == "query":
-        return response("NOT_COMMITTED")
-    result = self._execute_business(connection, request)
-    insert_operation(connection, op_id,
-                     fingerprint, result, receipt)
-
-\end{lstlisting}
-\end{minipage}
+\textbf{Tool service} (\path{outcomeserve/tools/}). \texttt{submit} and \texttt{query} share one transactional path. Under the transaction it fences stale epochs, returns the stored result for a known operation ID, rejects a changed fingerprint, and answers a query for an unknown ID with an authoritative \path{NOT_COMMITTED}, which is sound because the business effect and the operation row are only ever written together. If the lock cannot be acquired, the answer is \texttt{UNKNOWN}, never a guess. A fault hook runs after the transaction commits and before the acknowledgment returns, which is how the lost-acknowledgment and commit-before-log faults are produced. Each tool publishes capability metadata (deduplication, outcome query, idempotence); the external supplier API declares none of them.
 
 \subsection{Committed-prefix reconstruction}
 \label{sec:impl-prefix}
@@ -368,25 +349,23 @@ The mechanism baselines help explain which failure windows each design handles (
 \subsection{RQ2 and RQ3 findings}
 \label{sec:rq2-findings}
 
-\textbf{The replacement worker dominates recovery late in the task.} Both methods first wait for a cold worker, 19.5--19.9~s from its start request to ready (Figure~\ref{fig:rq2-trace}); counted from the kill, this wait is 78--93\% of \system{}'s fault-to-verified time at 90\% progress, and 37--73\% at 10\%. Re-prefilling the durable prefix is cheap by comparison. Resume removes the re-execution of completed steps, so the saving grows with progress and prefix length. The Week~1 spike attributes 5~s of the cold start to CUDA graph capture (\path{experiments/spike/report.md}); a warm standby worker would shrink this common term for both methods.
+\textbf{The replacement worker dominates recovery late in the task.} Both methods first wait for a cold worker, 19.5--19.9~s from its start request to ready (Figure~\ref{fig:rq2-trace}); counted from the kill, this wait is 78--93\% of \system{}'s fault-to-verified time at 90\% progress, and 37--73\% at 10\%. Resume removes the re-execution of completed steps, so the saving grows with progress and prefix length. The Week~1 spike attributes 5~s of the cold start to CUDA graph capture (\path{experiments/spike/report.md}); a warm standby worker would shrink this common term for both methods.
 
-\textbf{APC.} All matrix runs had APC off, and in this fault domain APC could not help: the cache dies with the worker. It matters when only the runner crashes. In the spike, runner-crash recovery to the next token took 633~ms with APC off and 81~ms with it on, against 21.7~s after an inference kill, so keeping the worker alive across runner failures gives near-free resume, with the durable prefix as the fallback.
+\textbf{APC.} All matrix runs had APC off; in this fault domain the cache dies with the worker anyway. In the spike, a runner crash with a live worker resumed to the next token in 633~ms with APC off and 81~ms with it on, against 21.7~s after an inference kill, so keeping the worker alive gives near-free resume, with the durable prefix as the fallback.
 
 \textbf{Cost-model revision.} A component model (\path{analysis/costmodel/}) calibrated on the spike's prefill, decode and startup cells predicted its recovery cells within 2.5\%. Version~1 assumed post-fault steps canceled and used a laptop logging cost of 25~ms per step. On the same selected runs as Table~\ref{tab:gpu-paired}, its mean absolute error in $\Delta T$ was 2.38~s and it incorrectly predicted savings at 10\% progress. Version~2 charges logging on every remaining step and fits a prefix-dependent cost to fault-free Tier~1H: about 19~ms plus 22~$\mu$s per committed token. No one-fault timing enters the fit, but this structure was chosen after observing version~1's errors, so the revision is post hoc.
 
-\textbf{Fit and limits.} Version~2 predicts $\Delta T$ with mean absolute error 0.40~s (maximum 0.78~s), including the early-fault losses, and predicts each prefix's $H$ from the other two within $+12.5\%$, $-2.6\%$ and $+3.4\%$. It is weaker on whole-task $S$ (mean error 0.56~s), overpredicting pre-fault logging by 0.50~s on average. Thus a good recovery-time fit does not establish the timing of individual costs.
-
-\textbf{Likely overhead sources.} The fit suggests logging costs grow with the prefix: each commit writes the complete prefix, while each append/commit also loads the task's stored records. We did not time these components separately. In the model, charging the per-token term only for each step's approximately 79 new tokens reduces $H$ to about 0.4~s and the 16K/90\% break-even from 0.32 to about 0.02. This is an extrapolation, not a measured optimization.
+\textbf{Fit and likely overhead sources.} Version~2 predicts $\Delta T$ within 0.40~s on average (maximum 0.78~s), including the early-fault losses, and each prefix's $H$ from the other two within $+12.5\%$, $-2.6\%$ and $+3.4\%$, but it overpredicts pre-fault logging by 0.50~s on average (whole-task $S$ error 0.56~s), so it does not establish the timing of individual costs. Two prefix-dependent costs fit: each commit writes the complete prefix, and each append or commit loads the task's stored records; we did not time them separately. In the model, charging the per-token term only for each step's approximately 79 new tokens cuts $H$ to about 0.4~s and the 16K/90\% break-even from 0.32 to about 0.02; this is an extrapolation, not a measurement.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion and Discussion}
 For the scripted tool workflows we tested, crash-consistent recovery is mostly a matter of identity and evidence: a stable operation ID lets a recovering runner ask what happened instead of guessing, and the committed token-ID prefix rebuilds the model's context on a fresh worker.
 
-\textbf{Takeaways.} (RQ1) Among the mechanisms we compared, retry and transcript logging each close part of the failure space; only reconciliation under a stable ID closed the window between an external commit and its acknowledgment, and only abstention handled the unqueryable tool, at the cost of 27 tasks halted rather than completed. (RQ2, RQ3) Resume saves 1.7--22.9~s at 50--90\% progress but loses at 10\%; both methods wait about 20~s for a cold worker; and with 25--32\% failure-free overhead the prototype pays off only if 29--37\% of tasks fail late, or 55--65\% midway, under a one-fault model. The model suggests prefix-dependent logging costs, but separating prefix writes from stored-record loading requires component timing.
+\textbf{Takeaways.} Among the mechanisms compared, only reconciliation under a stable ID closed the window between an external commit and its acknowledgment, and only abstention handled the unqueryable tool, at the cost of 27 halted tasks. Resume pays off only late in a task: with 25--32\% failure-free overhead it needs 29--37\% of tasks to fail late, or 55--65\% midway, under a one-fault model.
 
 \textbf{Future work.} Log only each step's new tokens and time each component; keep the worker alive across runner failures to benefit from APC; add a warm standby worker; extend reconciliation to separate log and tool services; give abstained tasks a resolution path; and test open-ended agents with unconstrained tool choice.
 
-\textbf{Limitations.} RQ1 uses scripted traces on one host and one SQLite database, with simplified baselines rather than existing frameworks: zero violations in these cells is not a guarantee under arbitrary interleavings, concurrent runners or storage loss, and all guarantees assume the tool contract (an API that lies about commits is at best unqueryable). The GPU study covers one GPU, one 4B model, one 20-step task shape and one fault domain, an inference kill with a cold replacement; generation is constrained to each step's call, so it measures recovery cost, not tool choice or branching trajectories. Time to the first new token is observed on the client and includes one decode step. With 20 pairs per cell, p95 values are descriptive.
+\textbf{Limitations.} RQ1 uses scripted traces on one host and one SQLite database, with simplified baselines rather than existing frameworks: zero violations in these cells is not a guarantee under arbitrary interleavings, concurrent runners or storage loss, and all guarantees assume the tool contract (an API that lies about commits is at best unqueryable). The GPU study covers one GPU, one 4B model, one 20-step task shape and one fault domain, an inference kill with a cold replacement; generation is constrained to each step's call, so it measures recovery cost, not tool choice or branching trajectories.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Team Member Contributions}
