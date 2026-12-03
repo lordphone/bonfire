@@ -43,10 +43,9 @@ def flow():
         x = 4 + i * 384
         b += [B(x, 92, 300, 112, f), T(x + 150, 142, n, 35, w=700), T(x + 150, 182, e, 28)]
         if i < 3: b += [L(f"M{x+302} 148H{x+380}")]
-        fx = x + 262 if i == 0 else x - 42
-        if i >= 2: b += [L(f"M{fx} 72V224", "#c0392b", 4, "", "10 7"), T(fx, 62, f"F{i}", 32, w=700, fill="#c0392b")]
-        elif i == 0: b += [L(f"M{fx} 72V224", "#c0392b", 4, "", "10 7"), T(fx, 62, "F1", 32, w=700, fill="#c0392b")]
-    b += [T(4 + 262, 256, "generating", 28, st="italic", fill="#444"), T(388 + 342, 256, "before dispatch", 28, st="italic", fill="#444"), T(772 + 342, 256, "after tool commit · reply lost", 28, st="italic", fill="#444")]
+    for k, fx in enumerate((276, 730, 1114, 1476)):
+        b += [L(f"M{fx} 72V224", "#c0392b", 4, "", "10 7"), T(fx, 62, f"F{k+1}", 32, w=700, fill="#c0392b")]
+    b += [T(276, 256, "no prepare", 28, st="italic", fill="#444"), T(730, 256, "prepared, unsent", 28, st="italic", fill="#444"), T(1114, 256, "tool committed", 28, st="italic", fill="#444"), T(1498, 256, "context committed", 28, "end", st="italic", fill="#444")]
     return svg(1500, 266, *b)
 
 def arch():
@@ -91,20 +90,20 @@ left = [
    + li("<b>Abstain</b> = halt durably, by fixed rule and not by model judgment, when a pending call’s outcome is unknown: safe, but the task is left unfinished.")
    + li("<b>When does recovery pay?</b> Primary saving, whole-task saving and failure-free overhead, at prefix <i>L</i> and progress <i>f</i>:")
    + '<div class="eq">Δ<i>T</i>(<i>L</i>, <i>f</i>) = <i>T</i><sub>restart</sub> − <i>T</i><sub>resume</sub> &nbsp;(crash → verified) <br> <i>S</i> = whole-task Δ with one crash, &nbsp; <i>H</i> = whole-task overhead with none<br>E[saving] = <i>qS</i> − (1 − <i>q</i>)<i>H</i> &nbsp; ⇒ &nbsp; <i>q</i>* = <i>H</i> / (<i>H</i> + <i>S</i>)</div>'
-   + '<table class="bt sm"><tr><th></th><th>Correctness (RQ1)</th><th>Performance (RQ2, RQ3)</th></tr><tr><td><b>Runs</b></td><td>558: 62 fault cells × 3 lengths × 3 seeds</td><td>480 in 240 pairs: 360 killed, 120 crash-free</td></tr><tr><td><b>Platform</b></td><td>CPU, scripted traces</td><td>RTX 5090, vLLM 0.32.0, Qwen3-4B, prefix caching off</td></tr><tr><td><b>Judged by</b></td><td>business, protocol, decision oracles</td><td>verified completion, paired bootstrap CIs</td></tr></table>'),
+   + '<table class="bt sm"><tr><th></th><th>Correctness (RQ1)</th><th>Performance (RQ2, RQ3)</th></tr><tr><td><b>Runs</b></td><td>558: 62 fault cells × 3 lengths × 3 seeds</td><td>480 runs in 240 pairs: 180 with a kill, 60 fault-free</td></tr><tr><td><b>Platform</b></td><td>CPU, scripted traces</td><td>RTX 5090, vLLM 0.32.0, Qwen3-4B, prefix caching off</td></tr><tr><td><b>Judged by</b></td><td>business, protocol, decision oracles</td><td>verified completion, paired bootstrap CIs</td></tr></table>'),
  panel("RQ2: Recovery Cost on a Real GPU <span class=hint>(after RQ1 →)</span>", li(f"<b>The later the crash, the bigger the win</b>: up to <b>22.9 s saved</b> and <b>{cut:.0%} less recovery time</b> (crash → verified; 23% over the whole task). Early crashes lose: little work to save.") + fig("rq2") + fig("anatomy") + gpu_table()
    + li("Replaying up to <b>~18K tokens</b> takes <b>at most 1.5 s</b> to the next token once a worker is ready; both methods wait about 20 s for a cold worker. In a 5-run preliminary test (8K, medians), a runner crash with a live worker resumed in <b>81 ms</b> with prefix caching.")),
 ]
 right = [
  panel("OutcomeServe: Prepare, Reconcile, Commit or Abstain", li("A call is <b>prepared under a stable operation ID</b> before dispatch, <b>reconciled by query</b> after a crash, and <b>committed atomically</b> with the exact model tokens.") + flow()
-   + '<table class="bt sm f"><tr><td><b>F1</b> or after commit</td><td>resume from the committed prefix; partial output is discarded</td></tr><tr><td><b>F2, F3</b>, lost reply</td><td>query: committed → reuse · not committed → submit once · unknown → abstain</td></tr></table>' + arch()),
+   + '<table class="bt sm f"><tr><td><b>F1</b></td><td>discard partial output; regenerate from the committed prefix</td></tr><tr><td><b>F2, F3</b></td><td>query the op ID: not committed → submit once · committed → reuse · unknown → abstain</td></tr><tr><td><b>F4</b></td><td>continue with the next step</td></tr></table>' + arch()),
  panel("RQ1: Correctness Across Fault Boundaries", li("<b>153 of 153</b> runs correct with <b>zero duplicate effects</b>; baselines are correct in 90, 72 and 9 of 135 and cause 36, 54 and 270 duplicates (checkpoint, retry, restart).") + rq1_key + fig("rq1") + '<p class="cap">62 fault cells, each run with 3 lengths × 3 seeds; all 9 runs in a cell gave the same verdict. A deterministic test of mechanisms, not a failure-rate estimate.</p>' + outcome_table()
-   + li("<b>An ablation of the protocol:</b> among the methods compared, only <b>reconciliation</b> resolves a pending call, and only <b>abstention</b> handles an unqueryable API. In 9 of the 27 abstentions the call had not been sent, which durable state cannot reveal.")),
- panel("RQ3: The Price of Durability", li("Durability slows crash-free tasks by <b>25–32%</b>, above our 5% target, so resuming pays off on average only if <b>29–37%</b> of tasks fail late or <b>55–65%</b> midway (at most one crash per task).") + fig("rq3") + li("<b>Correctness first:</b> today OutcomeServe buys safe outcomes at every crash point, and time only when crashes are frequent. Resume never pays off at 10% progress, where <i>S</i> &lt; 0.")),
+   + li("<b>Mechanisms, not an ablation:</b> only <b>reconciliation</b> resolves a pending call, and only <b>abstention</b> handles an unqueryable API. In 9 of 27 abstentions the call was never sent, which durable state cannot reveal.")),
+ panel("RQ3: The Price of Durability", li("Durability slows fault-free tasks by <b>25–32%</b>, above our 5% target, so resuming pays off on average only if <b>29–37%</b> of tasks fail late or <b>55–65%</b> midway (at most one crash per task).") + fig("rq3") + li("<b>Correctness first:</b> today OutcomeServe buys safe outcomes at every crash point, and time only when crashes are frequent. Resume never pays off at 10% progress, where <i>S</i> &lt; 0.")),
 ]
 bottom = panel("Analysis and Takeaways", f'<div class="b3"><div>{fig("model")}</div><div>'
    + li("<b>A post-hoc cost model.</b> Durability adds <b>0.07 s</b> (2K) to <b>0.38 s</b> (16K) per step at task start: 19 ms + 22 µs per committed token. Revised after v1 missed; no matrix crash timing in the fit; v2 predicts Δ<i>T</i> within <b>0.40 s on average</b> (max 0.78 s), right sign in all nine cells; whole-task <i>S</i> error 0.56 s.")
-   + li("<b>Hypothesis:</b> rewriting the full prefix each step is a major cost. Logging only new tokens would cut <i>H</i> at 16K from <b>7.9 to ~0.4 s</b> (model, not measured).")
+   + li("<b>Likely sources</b> (not timed): each commit writes the full prefix; each append reloads stored records. Logging only new tokens: <i>H</i> at 16K <b>7.9 → ~0.4 s</b> (model).")
    + li("<b>Two oracles agree:</b> duplicates in tool state equal unsafe retries in the trace (270, 54, 36). All 497 GPU run directories rechecked; run plan fixed in advance.")
    + "</div><div>" + li("<b>Takeaway:</b> reconciling or abstaining left zero duplicates in every fault we tested. Next: incremental logging, component timing, a warm standby.")
    + li("<b>Limits:</b> one GPU and 4B model; on GPU, worker kills only, timed against restart only; one task at a time, no parallel tool calls; scripted, constrained requests; simple baselines; <i>H</i> at 8K less precise than planned. Not a general guarantee.")

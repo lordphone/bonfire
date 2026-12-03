@@ -92,7 +92,7 @@ def anatomy():
     fig.tight_layout(pad=.4); save(fig, "anatomy")
 
 def rq3():
-    fig, axes = plt.subplots(1, 2, figsize=(15.6, 5.0), gridspec_kw={"width_ratios": [1, 1.5]})
+    fig, axes = plt.subplots(1, 2, figsize=(15.6, 4.8), gridspec_kw={"width_ratios": [1, 1.5]})
     ax = axes[0]
     for i, (L, h) in enumerate(sorted(d["H"].items(), key=lambda kv: int(kv[0]))):
         r = h["restart"]

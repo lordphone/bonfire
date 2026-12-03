@@ -84,4 +84,4 @@ emits 1.1.0 diagnostics; it is not the executor for the formal matrix handoff.
 
 Run `scripts/run_gpu_pilot.py --config <config-file> --output-dir <new-directory>`. Start from infra/gpu-pilot.example.json, replace the local model snapshot path and GPU UUID, and use the Linux/GPU environment pinned by infra/environment.lock.json. The pilot requires an exclusive GPU, NVML, the actual template hash, explicit thinking/APC settings, and exact token-ID and streaming interfaces. Unsupported serving capabilities cause failure.
 
-The experiment plan is in infra/experiment-plan.json. Real GPU measurements have not been collected. CPU data and HTTP mock tests do not establish GPU performance.
+The experiment plan is in infra/experiment-plan.json. The GPU results (480 paired runs on an RTX 5090) are in the final report and `experiments/gpu/analysis/20261122-rtx5090/`.
