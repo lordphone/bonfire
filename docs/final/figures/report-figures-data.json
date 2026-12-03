@@ -685,5 +685,34 @@
       "runs": 9,
       "tool": "external"
     }
-  ]
+  ],
+  "rq2_trace": {
+    "median_difference_seconds": 23.0990956945,
+    "prefix": 16384,
+    "progress": 0.9,
+    "runs": {
+      "outcomeserve": {
+        "run_dir": "tier-2/p16k-f90/rejected/s006-outcomeserve-1",
+        "seconds_from_fault": {
+          "first new token": 21.549273898,
+          "kill": 0.0,
+          "task start": -32.252486427,
+          "verified": 25.603589637,
+          "worker ready": 20.100995716
+        }
+      },
+      "restart": {
+        "run_dir": "tier-2/p16k-f90/s006-restart",
+        "seconds_from_fault": {
+          "first new token": 21.165991271,
+          "kill": 0.0,
+          "task start": -27.443872802,
+          "verified": 48.674800883,
+          "worker ready": 19.736595274
+        }
+      }
+    },
+    "seed": 6
+  },
+  "source": "Final selected first attempts; no new experiments."
 }

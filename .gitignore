@@ -5,3 +5,5 @@ __pycache__/
 .superpowers/
 run-data/
 *.egg-info/
+tmp/
+output/

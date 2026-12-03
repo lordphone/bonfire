@@ -24,15 +24,13 @@
 \usepackage{xurl}
 \usepackage{xcolor}
 \usepackage{listings}
-\usepackage{hyperref}
+\usepackage{balance}
 
 \newcommand{\system}{\textsc{OutcomeServe}}
 \newcommand{\placeholder}[1]{\textcolor{gray}{\emph{[#1]}}}
 
-% Figures: an Overleaf figures/ folder first, then the retained evidence in the repo.
-% Figures use the file names of the GPU analysis package (flat in the Overleaf project; in the repo under
-% experiments/gpu/analysis/20261122-rtx5090/{paper-figures,figures}). Every file name is unique.
-\graphicspath{{figures/}{../../experiments/gpu/analysis/20261122-rtx5090/paper-figures/}{../../experiments/gpu/analysis/20261122-rtx5090/figures/}}
+% Submission figures are self-contained and use unique report-specific names.
+\graphicspath{{figures/}}
 
 \lstset{language=Python, basicstyle=\ttfamily\scriptsize, columns=fullflexible,
   keepspaces=true, breaklines=true, frame=tb, framerule=0.4pt, aboveskip=4pt,
@@ -41,13 +39,19 @@
 
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 \usepackage[accepted]{mlsys2024}
+\usepackage{hyperref}
+\definecolor{reportlink}{rgb}{0,0.08,0.45}
+\hypersetup{colorlinks=true,linkcolor=reportlink,citecolor=reportlink,urlcolor=reportlink}
 \makeatletter
 \renewcommand{\Notice@String}{11-868 Large Language Model Systems Final Report.}
 \makeatother
+\fancyfoot[C]{\thepage}
 
 \mlsystitlerunning{OutcomeServe: Crash-Consistent Recovery}
 
 \begin{document}
+\setlength{\footskip}{18pt}
+\raggedbottom
 
 \twocolumn[
 \mlsystitle{OutcomeServe: Crash-Consistent Recovery for Long-Horizon Agentic LLM Serving}
@@ -58,7 +62,7 @@
 \mlsysauthor{Victoria Zhu}{course}
 \end{mlsysauthorlist}
 
-\mlsysaffiliation{course}{Team 33: Bonfire}
+\mlsysaffiliation{course}{Team 33: Bonfire. Code and data: \href{https://github.com/lordphone/bonfire}{github.com/lordphone/bonfire}}
 \mlsyscorrespondingauthor{Shirley Li}{shirley3@andrew.cmu.edu}
 \mlsyscorrespondingauthor{Lordphone Wen}{lordphow@andrew.cmu.edu}
 \mlsyscorrespondingauthor{Victoria Zhu}{qiyuez@andrew.cmu.edu}
@@ -69,9 +73,10 @@
 ]
 
 \printAffiliationsAndNotice{}
+\thispagestyle{plain}
 
 \begin{abstract}
-LLM agents interleave generation with tool calls that change external state. After a crash, a call whose outcome was never recorded is a hazard: retrying can apply it twice, restarting re-applies every earlier step, and both discard completed generation. \system{} recovers such tasks with a prepare--reconcile--commit-or-abstain protocol: each call is durably prepared under a stable operation ID, an uncertain call is reconciled with a transactional tool service under that ID, the result and the token-ID context are committed atomically, and the task halts durably when an outcome cannot be established. After an inference-process loss, the committed token prefix is replayed to a fresh vLLM worker. We evaluate it on scripted tool workflows; on the GPU the model generates every call, constrained to the scripted request. In 558 CPU fault runs, \system{} completed 126 runs and safely abstained in all 27 that required it, with zero duplicate effects; three simplified baselines had unsafe outcomes in 126, 63 and 45 of 135 runs. In 480 paired Qwen3-4B runs on an RTX~5090, resume finished 1.7--22.9~s sooner than restart after a kill at 50\% or 90\% progress and 0.9--5.1~s later at 10\%. Failure-free overhead was 25--32\%, far above our 5\% target; a fitted cost model attributes it to logging costs that grow with the committed prefix.
+LLM agents interleave generation with tools that change external state. After a crash, retrying an unrecorded call may duplicate its effect. \system{} durably prepares each call under a stable operation ID, reconciles uncertain outcomes, atomically commits results with token-ID context, and halts when an outcome cannot be established. A fresh vLLM worker rebuilds inference state from the committed prefix. We evaluate scripted workflows, with GPU generation constrained to each scripted request. Across 558 CPU fault runs, \system{} completed 126 and safely abstained in all 27 required cases, with zero duplicate effects; three simplified baselines had unsafe outcomes in 126, 63 and 45 of 135 runs. In 480 paired Qwen3-4B runs on an RTX~5090 (180 pairs with a kill, 60 fault-free), resume finished 1.7--22.9~s sooner after a kill at 50\% or 90\% progress, but 0.9--5.1~s later at 10\%. Failure-free overhead was 25--32\%, exceeding our 5\% target. A fitted model suggests prefix-dependent logging costs explain much of this overhead; the prototype requires frequent late failures to pay off in completion time.
 
 \end{abstract}
 
@@ -92,7 +97,7 @@ We ask \emph{when crash-consistent resume preserves tool outcomes and reduces co
 
 \textbf{Inference-state recovery.} D\'ej\`aVu streams and replicates KV caches to continue inference after a failure~\cite{dejavu}, and KevlarFlow replicates them in the background and reroutes traffic~\cite{kevlarflow}. NVIDIA Dynamo is closest to our replay: when enabled, it keeps a request's prompt and generated tokens and continues the request on another worker~\cite{dynamo}. It continues one in-flight request; we persist the context of a whole task with each tool result, discard unfinished generation and rebuild KV state by re-prefill. On one GPU with a cold replacement, replay takes 0.4--1.5~s against about 20~s to start the worker (Section~\ref{sec:rq2-findings}); systems with a healthy second worker avoid that start.
 
-\textbf{Durable execution and exactly-once effects.} Our protocol combines established mechanisms. Temporal may execute an activity more than once and advises idempotency keys enforced by the called service~\cite{temporal}; AWS durable functions offer at-least-once or at-most-once steps, neither of which runs a step exactly once~\cite{awsdurable}; Stripe returns the saved response for a repeated idempotency key and rejects changed parameters~\cite{stripe}; LangGraph checkpoints agent-graph state~\cite{langgraph}. Operation IDs, fingerprints and intent logging are therefore not new. We combine them with an authoritative outcome query and a durable abstention, store the exact model tokens with each committed result, and measure correctness and cost together. We did not evaluate these systems; our transcript-checkpoint baseline is a simplified design without operation identity or reconciliation. All runs use Qwen3-4B~\cite{qwen3}.
+\textbf{Durable execution and exactly-once effects.} Our protocol combines established mechanisms. Temporal may execute an activity more than once and advises idempotency keys enforced by the called service~\cite{temporal}; AWS durable functions offer at-least-once or at-most-once steps, neither of which runs a step exactly once~\cite{awsdurable}; Stripe returns the saved response for a repeated idempotency key and rejects changed parameters~\cite{stripe}; LangGraph checkpoints agent-graph state~\cite{langgraph}. Operation IDs, fingerprints and intent logging are therefore not new. We combine them with an authoritative outcome query and a durable abstention, store the exact model tokens with each committed result, and measure correctness and cost together. We did not evaluate these systems; our transcript-checkpoint baseline is a simplified design without operation identity or reconciliation. All GPU experiments use Qwen3-4B~\cite{qwen3}.
 
 \textbf{Agentic abstention.} Recent benchmarks ask whether LLM agents recognize when to stop acting~\cite{luo2026abstention} or withhold state-changing calls when a task should not be carried out~\cite{liu2026agentabstain}. There the model decides. In \system{}, abstention is a durable halt by fixed rule when a pending call's outcome is unknown, with no model judgment, so our counts are not comparable with those benchmarks' scores.
 
@@ -115,7 +120,14 @@ We ask \emph{when crash-consistent resume preserves tool outcomes and reduces co
 \end{enumerate}
 To resume, the runner submits the committed token IDs to the worker, a re-prefill if it has no cache; history is never re-tokenized from text, and later tokens need not match a fault-free run.
 
-\textbf{Invariant.} Every completed step appears exactly once in the committed context and matches one tool outcome; no non-idempotent effect is applied twice; a pending call is reconciled before generation continues; nothing takes effect after an abstention. Independent oracles check this from evidence (Section~\ref{sec:rq1-design}).
+\textbf{Invariant.} Every completed step appears exactly once in the committed context and matches one tool outcome; no non-idempotent effect is applied twice; a pending call is reconciled before generation continues; nothing takes effect after an abstention. Independent oracles check this from evidence (Section~\ref{sec:rq1-design}). Figure~\ref{fig:protocol} locates the recovery decisions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-protocol.pdf}
+\caption{One step and its recovery decisions. Blue boxes are durable log transitions. F1 discards unfinished generation; F2 and F3 reconcile the pending operation, or halt if its outcome is unknown; F4 resumes at the next step. The tool transaction and the log commit are separate.}
+\label{fig:protocol}
+\end{figure}
 
 \subsection{Research questions}
 \label{sec:rqs}
@@ -150,7 +162,7 @@ A run is \emph{correct} if it shows the required behavior with no duplicate effe
 
 RQ1 outcomes are deterministic given the case, so we report counts per cell rather than intervals. Zero violations in these cells is an observation about the tested boundaries, not a probability bound for arbitrary interleavings.
 
-For the GPU comparisons (RQ2, RQ3) the unit of analysis is a \emph{pair}: restart and \system{} on the same seed, prefix target, progress, fixture, model and template, GPU and worker-start policy, run back to back in positions 1 and 2. The analysis rejects a pair whose settings differ. When a run was repeated, the first attempt whose fault was established enters the analysis; the rule depends only on execution order, never on timing or outcome, so a rerun cannot replace a slow or failed original, and superseded attempts stay in the data. The primary endpoint is fault-to-verified-completion; the estimate is the mean paired difference $T_{\rm restart}-T_{\rm resume}$ with a 95\% percentile bootstrap interval (2{,}000 resamples, fixed seed), alongside the median. With 20 pairs per cell, p95 is reported as descriptive only. Any invalid, failed or missing member suppresses the whole cell estimate, and outcome counts are reported per method, so the comparison never uses successful runs only. For resource metrics alone, a pair with incomplete resource sampling is excluded from that metric and listed. $H$ and $S$ both come from whole-task completion times; the break-even $q=H/(H+S)$ is a point estimate under an assumed failure probability, not an interval or an observed crash rate. Results from different GPUs are never pooled.
+For RQ2/RQ3, the two runs of a pair share seed, prefix target, fault progress, workload, model, template, GPU and worker policy and run back to back, with order alternating by seed; a configuration mismatch rejects the pair. For a repeated run we analyze the first attempt whose fault was established, regardless of timing or outcome, and keep superseded attempts. We report the mean paired difference with a 95\% percentile bootstrap interval (2{,}000 resamples, fixed seed) and the median; p95 is descriptive. An invalid, failed or missing member suppresses the cell estimate; incomplete resource sampling excludes a pair from resource metrics only. Break-even is a point estimate under an assumed one-fault probability, not an observed crash rate.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Implementation Details}
@@ -159,16 +171,16 @@ For the GPU comparisons (RQ2, RQ3) the unit of analysis is a \emph{pair}: restar
 \subsection{Runner and vLLM integration}
 \label{sec:impl-runner}
 
-\textbf{Recovering runner} (\path{outcomeserve/runner/recovering.py}). On start the runner trusts only durable state: a halted task stays halted; at most one prepared-but-uncommitted step may exist, at the log's tail, and it is reconciled as in Section~\ref{sec:protocol}; the prompt is rebuilt from the committed context record. If the worker dies mid-generation, the runner survives, waits for the replacement, checks that the durable prefix equals its committed history and regenerates the step; the same wait guards result tokenization, so an inference loss after a tool commit never loses the commit. Distinct exit codes keep abstention, model errors and protocol failures apart in the analysis. In restart mode, used for RQ2, the runner keeps no log and exits after a fault so that the supervisor can reset the task. For RQ1, the CPU harness (\path{experiments/cpu/}) runs all four methods on scripted traces, with a fresh operation ID per baseline attempt so the tool cannot deduplicate for them.
+\textbf{Recovering runner} (\path{outcomeserve/runner/recovering.py}). On start, a halted task stays halted; a prepared but uncommitted tail step is reconciled; and context is rebuilt from the committed record. If inference dies during generation or result tokenization, the runner waits for a replacement and replays its durable prefix. Distinct exit codes separate completion, abstention, model errors and failures. For GPU restart, the runner keeps no log and exits after a fault so the supervisor can reset the task. The CPU harness separately implements the three mechanism baselines.
 
-\textbf{vLLM client} (\path{outcomeserve/serving/client.py}). Prompts go to the completions endpoint as token IDs with \texttt{return\_token\_ids}, temperature 0 and a fixed seed; a stream without per-chunk token IDs fails closed rather than falling back to re-tokenized text. A broken connection or a stream ending without a finish reason is lost inference and triggers prefix replay; output that is not a tool call is a model error; other serving errors fail the run. Each task binds a context specification (model and tokenizer revision, template hash) that is checked at start.
+\textbf{vLLM client} (\path{outcomeserve/serving/client.py}). Prompts and streamed output use token IDs, temperature~0 and a fixed seed. Missing token IDs fail closed; a broken or unfinished stream triggers prefix replay; a non-tool output is a model error. Model/tokenizer revisions and template hash are bound to the task and checked at start.
 
 \subsection{Worker lifecycle, fault injection and telemetry}
 \label{sec:impl-supervisor}
 
 The GPU supervisor (\path{experiments/gpu/matrix.py}) runs inside the pinned vLLM~0.32.0 image and starts, for each run, the tool service and a fresh worker it owns (Qwen3-4B, BF16, APC off); the initial prompt is padded with the live tokenizer to within 2 tokens of 2K, 8K or 16K. For progress $p$ the fault hits step $\lfloor 20p\rfloor+1$, so $20p$ steps are committed. The runner pauses at a \path{DURING_GENERATION} barrier after that step's first streamed token; the supervisor records \path{FAULT_APPLIED}, sends \texttt{SIGKILL} to the worker's process tree, releases the runner and starts a cold replacement. \system{} waits and replays its prefix. Restart exits; the supervisor advances the owner epoch, resets the isolated task (at most 5~ms) and restarts it from step~1 while the worker loads, so both methods pay the same worker start. Each step is generated under vLLM structured outputs restricted to that step's call, because unconstrained greedy decoding produced the right call but did not stop; tokens are still real model tokens, and a differing call would exit as a model error (none occurred).
 
-Supervisor and runner emit schema-validated events on one clock, and a sampler records CPU time, RSS and NVML GPU memory of every owned process every 200~ms. \path{scripts/run_gpu_matrix.py} runs the pilot gate and the tiers in order, resumes after an interruption, and reruns a failed run into a new directory while keeping the original, keeping every raw run (\path{docs/infrastructure/gpu-matrix.md}). The first pilot exposed a measurement artifact: the log re-validated every stored record on each append, which with full-prefix records doubled the fault-free \system{} task time at 8K (35 instead of 18~s). It now validates only the records it inserts; a trigger forbids updates, and the oracle still checks every record.
+Supervisor and runner emit schema-validated events on one clock, and a sampler records CPU time, RSS and NVML GPU memory of every owned process every 200~ms. \path{scripts/run_gpu_matrix.py} runs the pilot gate and the tiers in order, resumes after an interruption, and reruns into a new directory while retaining every original attempt (\path{docs/infrastructure/gpu-matrix.md}). The first pilot exposed a measurement artifact: the log re-validated every stored record on each append, which with full-prefix records doubled the fault-free \system{} task time at 8K (35 instead of 18~s). It now validates only the records it inserts; a trigger forbids updates, and the oracle still checks every record.
 
 \subsection{Durable log and transactional tool service}
 \label{sec:impl-state}
@@ -177,41 +189,29 @@ Supervisor and runner emit schema-validated events on one clock, and a sampler r
 
 \textbf{Durable log} (\path{outcomeserve/log/}). \texttt{append} rejects a stale epoch, a record whose context specification or model revision is not bound to the task, a sequence conflict, an illegal transition, or any record after a halt. Appending \path{RECOVERY_ABSTAIN} sets the halt flag in the same transaction. Listing~\ref{lst:commit} shows \path{commit_step}: the result record, the context record with its full token IDs, and the context pointer are written in one transaction, only with \texttt{COMMITTED} tool evidence whose identity, epoch and fingerprint match the prepared record. The tool is never called while the log transaction is held.
 
-\begin{lstlisting}[caption={Atomic result and context commit (abridged from \texttt{DurableLog.commit\_step}).},label={lst:commit}]
-if tool_response["status"] != "COMMITTED":
-    raise ContractError("commit_step requires COMMITTED C2 evidence")
-if (tool_response["owner_epoch"] != owner_epoch or
-    tool_response["request_fingerprint"] != prepared["payload"]["request_fingerprint"]):
-    raise ContractError("commit evidence epoch/fingerprint mismatch")
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={Atomic result/context commit, abridged from \texttt{DurableLog.commit\_step}; identity and fingerprint checks precede this transaction.},label={lst:commit}]
 with self.store.transaction() as connection:
-    task = self.store.task(connection, prepared["task_id"])
+    task = self.store.task(connection, task_id)
     if task["owner_epoch"] != owner_epoch:
         return {"status": "STALE_EPOCH"}
-    records = self._records(connection, prepared["task_id"])
+    records = self._records(connection, task_id)
     if len(records) != expected_sequence:
         return {"status": "SEQUENCE_CONFLICT"}
-    added = [{**result_body, "sequence": len(records) + 1},
-             {**context_body, "sequence": len(records) + 2}]
-    validate_log(records + added, persisted=len(records))
+    added = [result_record, context_record]
+    validate_log(records + added,
+                 persisted=len(records))
     for record in added:
-        connection.execute("INSERT INTO log_records VALUES (?,?,?,?)", ...)
-    connection.execute("UPDATE tasks SET context_record_id=? WHERE task_id=?",
-                       (context_body["record_id"], prepared["task_id"]))
-\end{lstlisting}
-
-\textbf{Tool service} (\path{outcomeserve/tools/}). \texttt{submit} and \texttt{query} share one transactional path (Listing~\ref{lst:tool}). Under the transaction it fences stale epochs, returns the stored result for a known operation ID, rejects a changed fingerprint, and answers a query for an unknown ID with an authoritative \path{NOT_COMMITTED}, which is sound because the business effect and the operation row are only ever written together. If the lock cannot be acquired, the answer is \texttt{UNKNOWN}, never a guess. A fault hook runs after the transaction commits and before the acknowledgment returns, which is how the lost-acknowledgment and commit-before-log faults are produced. Each tool publishes capability metadata (deduplication, outcome query, idempotence); the external supplier API declares none of them.
-
-\begin{lstlisting}[caption={Deduplicating submit and authoritative query (abridged from \texttt{ToolService.\_perform}).},label={lst:tool}]
-with self.store.transaction() as connection:     # epoch fence omitted
-    operation = select_operation(connection, task_id, op_id)
-    if operation is not None:                    # seen before: deduplicate
-        return response("COMMITTED", result=operation["result"])
-    if request["kind"] == "query":               # absence under the lock
-        return response("NOT_COMMITTED")
-    result = self._execute_business(connection, request)
-    insert_operation(connection, op_id, fingerprint, result, receipt)
+        connection.execute(
+            "INSERT INTO log_records VALUES (?,?,?,?)", ...)
+    connection.execute(
+        "UPDATE tasks SET context_record_id=? "
+        "WHERE task_id=?", (context_record_id, task_id))
 
 \end{lstlisting}
+\end{minipage}
+
+\textbf{Tool service} (\path{outcomeserve/tools/}). \texttt{submit} and \texttt{query} share one transactional path. Under the transaction it fences stale epochs, returns the stored result for a known operation ID, rejects a changed fingerprint, and answers a query for an unknown ID with an authoritative \path{NOT_COMMITTED}, which is sound because the business effect and the operation row are only ever written together. If the lock cannot be acquired, the answer is \texttt{UNKNOWN}, never a guess. A fault hook runs after the transaction commits and before the acknowledgment returns, which is how the lost-acknowledgment and commit-before-log faults are produced. Each tool publishes capability metadata (deduplication, outcome query, idempotence); the external supplier API declares none of them.
 
 \subsection{Committed-prefix reconstruction}
 \label{sec:impl-prefix}
@@ -221,20 +221,16 @@ Each \path{CONTEXT_COMMITTED} record stores the complete token IDs of the commit
 \subsection{Verifiers and the analysis pipeline}
 \label{sec:impl-analysis}
 
-The business and protocol oracles (\path{outcomeserve/verify/}) are read-only and reimplement the reference semantics and the request fingerprint themselves instead of calling runtime code. The decision oracle (\path{decisions.py}) is a short pass over the event trace (Listing~\ref{lst:unsafe}). Every run produces a versioned run-result record with its identity, validity, correctness outputs, timing and resources (\path{docs/run-result.md}). \path{scripts/analyze_runs.py} computes the paired statistics of Section~\ref{sec:stats}, and \path{scripts/make_paper_figures.py} draws every figure from retained results, never from hand-edited tables. The correctness sweep (\path{scripts/run_correctness_matrix.py}) fixes its case plan and source snapshot before the first run and fails unless every exit criterion holds.
-
-\begin{lstlisting}[caption={Unsafe-retry count from the event trace (abridged from \texttt{decisions.py}).},label={lst:unsafe}]
-for event in events:                 # non-idempotent steps only
-    step = event["step_id"]
-    if event["event_type"] == "RECONCILIATION_FINISHED" and event.get("outcome") == "NOT_COMMITTED":
-        cleared.add(step)
-    elif event["event_type"] == "TOOL_SUBMIT":
-        unsafe += step in submitted and step not in cleared
-        submitted.add(step); cleared.discard(step)
-
-\end{lstlisting}
+The business and protocol oracles (\path{outcomeserve/verify/}) are read-only and reimplement the reference semantics and the request fingerprint themselves instead of calling runtime code. The decision oracle counts, from the event trace, resubmissions of a non-idempotent step without an authoritative \path{NOT_COMMITTED} in between. Every run produces a versioned run-result record with its identity, validity, correctness outputs, timing and resources (\path{docs/run-result.md}). \path{scripts/analyze_runs.py} computes the paired statistics of Section~\ref{sec:stats}, and \path{scripts/make_paper_figures.py} draws every figure from retained results, never from hand-edited tables. The correctness sweep (\path{scripts/run_correctness_matrix.py}) fixes its case plan and source snapshot before the first run and fails unless every exit criterion holds.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{report-rq1-strip.pdf}
+\caption{RQ1 mechanism comparison. Each cell is the number of correct runs out of nine (three task lengths $\times$ three seeds). Green: all correct; red: duplicate effects; yellow: missed required abstention without a duplicate. Black bars mark cases requiring abstention; dashes mark untested combinations.}
+\label{fig:rq1}
+\end{figure*}
+
 \section{Experiments}
 
 \subsection{RQ1: correctness across fault boundaries}
@@ -248,7 +244,7 @@ for event in events:                 # non-idempotent steps only
 \vskip 0.05in
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.3pt}
 % From experiments/cpu/results/20261130-correctness/runs.csv (observed_behavior, correct, duplicate_effects,
 % unsafe_retry, missed_abstain).
 \begin{tabular}{@{}lrrrrr@{}}
@@ -265,14 +261,9 @@ Transcript ckpt. & 90 & 0 & 45 & 36 & 36 \\
 
 \end{table}
 
-\textbf{Results.} Table~\ref{tab:rq1} and Figure~\ref{fig:rq1} summarize the matrix. \system{} was correct in all 153 runs: it completed the 126 cases whose outcome could be established, abstained in all 27 where it could not, and recorded no duplicate effect, unsafe retry, false abstention or continuation after abstention, including after a second crash during recovery. By the tool at the faulted step, \system{} was 54/54 correct for the decrement, 54/54 for the idempotent write and 45/45 for the unqueryable call. The corresponding baseline results were 0/45, 9/45 and 0/45 for full restart; 18/45, 45/45 and 9/45 for naive retry; and 27/45, 45/45 and 18/45 for transcript checkpoint. No baseline abstained in any of the 27 required cases.
+\textbf{Results.} \system{} was correct in all 153 runs: 126 completed and 27 safely abstained, with no duplicate effect, unsafe retry, false abstention or continuation after a halt, including after a second recovery crash. Table~\ref{tab:rq1} separates completion from safety; Figure~\ref{fig:rq1} shows which boundaries each baseline handles. No baseline abstained when required.
 
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=0.86\columnwidth]{rq1-correctness-matrix.pdf}
-\caption{RQ1 correctness by faulted tool, fault case and method: correct runs out of 9 per cell (three task lengths $\times$ three seeds), with the duplicate effects or missed abstention behind each failure. The right column gives the behavior required in advance.}
-\label{fig:rq1}
-\end{figure}
+
 
 \textbf{Real-model path.} We also rechecked all 497 retained GPU run directories of Section~\ref{sec:rq2-results} (480 matrix runs, 3 pilot runs, 14 superseded attempts). Every run passed the business oracle with zero duplicate effects, and every \system{} run passed the model-mode protocol check, including that the prompt sent to the replacement worker extends the durable prefix exactly. This covers one fault domain, not the boundary sweep.
 
@@ -283,7 +274,7 @@ Transcript ckpt. & 90 & 0 & 45 & 36 & 36 \\
 \textbf{Setup.} One RTX~5090 (32~GB) ran vLLM~0.32.0 with Qwen3-4B (BF16, APC off) under the supervisor of Section~\ref{sec:impl-supervisor}; the fault kills the inference process during generation, and tools, log and runner survive. The integrated pilot gate passed on 2026-11-22 (8K, 50\%: zero duplicates, and the faulted run's committed prefix equal to the fault-free one), so all four preregistered tiers ran: Tier~1 (50\%), Tier~1H (no fault, extended once from 10 to 20 pairs), Tier~2 (90\%) and Tier~3 (10\%), each at 2K, 8K and 16K with 20 paired seeds, the two methods back to back with the first alternating by seed: 480 runs in about 8 GPU hours. Fourteen runs in 13 pairs were rerun only because resource sampling was incomplete; by the rule of Section~\ref{sec:stats}, the original attempts are analyzed and those pairs are dropped from resource comparisons only. All selected runs completed and were verified.
 
 \begin{table*}[t]
-\caption{Paired GPU results on one RTX~5090 (Qwen3-4B, inference-process kill, APC off). Restart minus \system{}; positive favors \system{}. Mean of 20 paired differences with 95\% bootstrap interval. $\Delta T$: fault to verified completion. $S$: whole task. $H$: \system{} overhead without a fault (Tier 1H). $q^\ast=H/(H+S)$, shown only where $S>0$. All 480 runs completed and passed verification.}
+\caption{Paired GPU results on one RTX~5090 (Qwen3-4B, inference-process kill, APC off). For $\Delta T$ and $S$, restart minus \system{}: positive favors \system{}. $H$ is \system{} minus restart: positive indicates overhead. Mean of 20 paired differences with 95\% bootstrap interval. $\Delta T$: fault to verified completion. $S$: whole task. $H$: \system{} overhead without a fault (Tier 1H). $q^\ast=H/(H+S)$, shown only where $S>0$. All 480 runs completed and passed verification.}
 \label{tab:gpu-paired}
 \vskip 0.05in
 \centering
@@ -312,8 +303,8 @@ Prefix & Progress & $\Delta T$ s & $S$ s & $H$ s & $q^\ast$ \\
 \begin{figure}[!htb]
 \centering
 % experiments/gpu/analysis/20261122-rtx5090/paper-figures/ (scripts/make_paper_figures.py)
-\includegraphics[width=\columnwidth]{rq2-recovery-trace.pdf}
-\caption{Example pair, not an average: GPU memory of the owned inference processes around the kill ($t=0$) at 16K and 90\%, seed~6, the analyzed (first-attempt) pair whose $\Delta T$ (23.1~s) is closest to the cell median, chosen by rule in \texttt{make\_paper\_figures.py} (ties go to the lower seed); the cell mean is 22.9~s. Both methods wait for the same cold worker; restart then reruns all 20 steps, \system{} only the remaining ones.}
+\includegraphics[width=\columnwidth]{report-recovery-trace.pdf}
+\caption{Example recovery at 16K/90\%, seed~6: the selected first-attempt pair closest to the median $\Delta T$ (ties use the lower seed). Its saving is 23.1~s; the cell mean is 22.9~s. Shading marks worker startup, prefill plus one decode step, and remaining execution. Both methods start a cold worker; restart repeats all 20 steps.}
 \label{fig:rq2-trace}
 \end{figure}
 
@@ -332,7 +323,7 @@ Prefix & Progress & $\Delta T$ s & $S$ s & $H$ s & $q^\ast$ \\
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\columnwidth]{rq3-break-even.pdf}
+\includegraphics[width=\columnwidth]{report-break-even.pdf}
 \caption{Expected saving per task, $qS-(1-q)H$, against an assumed probability $q$ of one fault per task at the given progress, from the measured whole-task $S$ and $H$. Dots mark the break-even $q^\ast$; at 10\% progress $S<0$ and there is none.}
 \label{fig:rq3-break-even}
 \end{figure}
@@ -343,7 +334,7 @@ Prefix & Progress & $\Delta T$ s & $S$ s & $H$ s & $q^\ast$ \\
 \subsection{RQ1: what each baseline is missing}
 \label{sec:rq1-analysis}
 
-The baselines differ from \system{} by successively fewer mechanisms, so the matrix also works as an ablation of the protocol (Figure~\ref{fig:rq1}).
+The mechanism baselines help explain which failure windows each design handles (Figure~\ref{fig:rq1}); they do not isolate every component in a controlled ablation.
 
 \textbf{No durable progress (full restart).} Restart replays every earlier step, so every runner crash re-applies the decrements already committed: 18 to 27 duplicate effects per cell of nine runs, whatever the faulted tool. Its only correct cell is a lost acknowledgment on the idempotent write, where the surviving runner simply resubmits a write that is safe to repeat.
 
@@ -358,49 +349,34 @@ The baselines differ from \system{} by successively fewer mechanisms, so the mat
 \subsection{RQ2 and RQ3 findings}
 \label{sec:rq2-findings}
 
-\textbf{The replacement worker dominates recovery late in the task.} Both methods first wait for a cold worker, 19.5--19.9~s from its start request to ready (Figure~\ref{fig:rq2-trace}); counted from the kill, this wait is 78--93\% of \system{}'s fault-to-verified time at 90\% progress, and 37--73\% at 10\%. Re-prefilling the durable prefix is cheap by comparison. Resume removes the re-execution of completed steps, so the saving grows with progress and prefix length. The Week~1 spike attributes 5~s of the cold start to CUDA graph capture (\path{experiments/spike/report.md}); a warm standby worker would shrink this common term for both methods.
+\textbf{The replacement worker dominates recovery late in the task.} Both methods first wait for a cold worker, 19.5--19.9~s from its start request to ready (Figure~\ref{fig:rq2-trace}); counted from the kill, this wait is 78--93\% of \system{}'s fault-to-verified time at 90\% progress, and 37--73\% at 10\%. Resume removes the re-execution of completed steps, so the saving grows with progress and prefix length. The Week~1 spike attributes 5~s of the cold start to CUDA graph capture (\path{experiments/spike/report.md}); a warm standby worker would shrink this common term for both methods.
 
-\textbf{APC.} All matrix runs had APC off, and in this fault domain APC could not help: the cache dies with the worker. It matters when only the runner crashes. In the spike, runner-crash recovery to the next token took 633~ms with APC off and 81~ms with it on, against 21.7~s after an inference kill, so keeping the worker alive across runner failures gives near-free resume, with the durable prefix as the fallback.
+\textbf{APC.} All matrix runs had APC off; in this fault domain the cache dies with the worker anyway. In the spike, a runner crash with a live worker resumed to the next token in 633~ms with APC off and 81~ms with it on, against 21.7~s after an inference kill, so keeping the worker alive gives near-free resume, with the durable prefix as the fallback.
 
-\textbf{Why resume loses early, and where the overhead comes from.} A component cost model (\path{analysis/costmodel/}), fitted to the spike's standalone prefill, decode and cold-start cells, predicted the spike's three recovery cells within 2.5\%. Its first version let the post-fault steps cancel between methods and used a 25~ms per-step logging cost measured on a laptop; on the same 480 selected runs as Table~\ref{tab:gpu-paired}, its mean absolute error in $\Delta T$ was 2.38~s, and it predicted savings at 10\% progress. The second version charges \system{} its logging on every step and lets the per-step cost grow with the committed prefix, fitted only to the fault-free Tier~1H runs: about 19~ms plus 22~$\mu$s per committed token, 0.07~s per step at 2K and 0.38~s at 16K. No one-fault timing enters the fit, but the structure was chosen after the first version missed these cells, so this is a post-hoc revision rather than a blind test. It predicts $\Delta T$ with a mean absolute error of 0.40~s (at most 0.78~s), including the losses at 10\% progress, where 18 remaining steps each pay logging that restart does not, and each prefix's $H$ from the other two within $+12.5\%$, $-2.6\%$ and $+3.4\%$. It is weaker on the whole-task saving $S$ (mean error 0.56~s) and overpredicts the logging paid before the fault in all nine cells (mean error 0.50~s): it matches total $H$ but places too much of it early in the task. Recovery itself is cheap apart from the worker start; the overhead is a logging cost that grows with the prefix. Two candidates fit this: writing the complete prefix into every \path{CONTEXT_COMMITTED} record, and loading every stored record of the task on each append and commit. We did not time them separately. In the model, paying the per-token cost only for each step's new tokens (about 79) would cut $H$ to about 0.4~s and the break-even at 16K and 90\% from 0.32 to about 0.02; this is an extrapolation, not a measurement.
+\textbf{Cost-model revision.} A component model (\path{analysis/costmodel/}) calibrated on the spike's prefill, decode and startup cells predicted its recovery cells within 2.5\%. Version~1 assumed post-fault steps canceled and used a laptop logging cost of 25~ms per step. On the same selected runs as Table~\ref{tab:gpu-paired}, its mean absolute error in $\Delta T$ was 2.38~s and it incorrectly predicted savings at 10\% progress. Version~2 charges logging on every remaining step and fits a prefix-dependent cost to fault-free Tier~1H: about 19~ms plus 22~$\mu$s per committed token. No one-fault timing enters the fit, but this structure was chosen after observing version~1's errors, so the revision is post hoc.
+
+\textbf{Fit and likely overhead sources.} Version~2 predicts $\Delta T$ within 0.40~s on average (maximum 0.78~s), including the early-fault losses, and each prefix's $H$ from the other two within $+12.5\%$, $-2.6\%$ and $+3.4\%$, but it overpredicts pre-fault logging by 0.50~s on average (whole-task $S$ error 0.56~s), so it does not establish the timing of individual costs. Two prefix-dependent costs fit: each commit writes the complete prefix, and each append or commit loads the task's stored records; we did not time them separately. In the model, charging the per-token term only for each step's approximately 79 new tokens cuts $H$ to about 0.4~s and the 16K/90\% break-even from 0.32 to about 0.02; this is an extrapolation, not a measurement.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion and Discussion}
 For the scripted tool workflows we tested, crash-consistent recovery is mostly a matter of identity and evidence: a stable operation ID lets a recovering runner ask what happened instead of guessing, and the committed token-ID prefix rebuilds the model's context on a fresh worker.
 
-\textbf{Takeaways.} (RQ1) Among the mechanisms we compared, retry and transcript logging each close part of the failure space; only reconciliation under a stable ID closed the window between an external commit and its acknowledgment, and only abstention handled the unqueryable tool, at the cost of 27 tasks halted rather than completed. (RQ2, RQ3) Resume saves 1.7--22.9~s at 50--90\% progress but loses at 10\%; both methods wait about 20~s for a cold worker; and with 25--32\% failure-free overhead the prototype pays off only if 29--37\% of tasks fail late, or 55--65\% midway, under a one-fault model. The fitted cost model attributes this overhead to logging costs that grow with the prefix, either writing the full prefix or reloading the task's stored records on each commit; separating them needs per-component timing.
+\textbf{Takeaways.} Among the mechanisms compared, only reconciliation under a stable ID closed the window between an external commit and its acknowledgment, and only abstention handled the unqueryable tool, at the cost of 27 halted tasks. Resume pays off only late in a task: with 25--32\% failure-free overhead it needs 29--37\% of tasks to fail late, or 55--65\% midway, under a one-fault model.
 
 \textbf{Future work.} Log only each step's new tokens and time each component; keep the worker alive across runner failures to benefit from APC; add a warm standby worker; extend reconciliation to separate log and tool services; give abstained tasks a resolution path; and test open-ended agents with unconstrained tool choice.
 
-\textbf{Limitations.} RQ1 uses scripted traces on one host and one SQLite database, with simplified baselines rather than existing frameworks: zero violations in these cells is not a guarantee under arbitrary interleavings, concurrent runners or storage loss, and all guarantees assume the tool contract (an API that lies about commits is at best unqueryable). The GPU study covers one GPU, one 4B model, one 20-step task shape and one fault domain, an inference kill with a cold replacement; generation is constrained to each step's call, so it measures recovery cost, not tool choice or branching trajectories. Time to the first new token is observed on the client and includes one decode step. With 20 pairs per cell, p95 values are descriptive.
+\textbf{Limitations.} RQ1 uses scripted traces on one host and one SQLite database, with simplified baselines rather than existing frameworks: zero violations in these cells is not a guarantee under arbitrary interleavings, concurrent runners or storage loss, and all guarantees assume the tool contract (an API that lies about commits is at best unqueryable). The GPU study covers one GPU, one 4B model, one 20-step task shape and one fault domain, an inference kill with a cold replacement; generation is constrained to each step's call, so it measures recovery cost, not tool choice or branching trajectories.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Team Member Contributions}
 
-Ownership followed the proposal: Shirley owned the runtime, tool contract, vLLM integration and recovery; Lordphone process lifecycle, fault injection, resource measurement and benchmarks; Victoria durable logging, prefix reconstruction, verifiers and statistical analysis. Victoria wrote and integrated this report, building on Lordphone's draft of the GPU supervisor and RQ2 text; Shirley made the poster.
+\textbf{Shirley Li.} Implemented runner reconciliation, prefix replay and abstention (\path{outcomeserve/runner/recovering.py}), lost-inference handling and recovery tests (\path{tests/test_vllm_recovery.py}); developed the RQ3 cost model (\path{analysis/costmodel/}), experiment tiers, environment schemas and CI; made the poster (\path{docs/poster/}).
 
-\textbf{Shirley Li.}
-\begin{itemize}
-\item Recovering runner: reconciliation, durable-prefix replay and abstention on real inference (\path{outcomeserve/runner/recovering.py}, \path{__main__.py}), lost-inference detection in \path{outcomeserve/serving/client.py}, and its tests with a fake vLLM server (\path{tests/test_vllm_recovery.py}, \path{tests/fake_vllm.py}).
-\item RQ3 cost model, v1 and v2 (\path{analysis/costmodel/}, \path{docs/reports/costmodel-v2.md}).
-\item Week~1 fault, telemetry and environment schemas (\path{schemas/}, \path{infra/environment.lock.json}); the preregistered GPU tiers and cut rule (\path{docs/decisions.md}); packaging and CI.
-\item The poster (\path{docs/poster/}): layout, figures, and checks of every number against the results.
-\end{itemize}
+\textbf{Lordphone Wen.} Implemented the RTX~5090 spike (\path{experiments/spike/}), GPU supervisor (\path{experiments/gpu/matrix.py}), matrix automation (\path{scripts/run_gpu_matrix.py}), constrained generation and log-validation optimization; ran the pilot and 480-run GPU matrix; drafted the supervisor and RQ2 text.
 
-\textbf{Lordphone Wen.}
-\begin{itemize}
-\item RTX~5090 spike: cold start, prefill, decode and crash recovery with APC off and on (\path{experiments/spike/}).
-\item GPU supervisor and matrix automation (\path{experiments/gpu/matrix.py}, \path{scripts/run_gpu_matrix.py}, \path{experiments/gpu/verify_logs.py}, \path{derive_identity.py}); constrained generation in the runner; removal of the log's re-validation cost.
-\item Ran the pilot gate and the 480-run GPU matrix; drafted the GPU supervisor and RQ2 text used in Sections~\ref{sec:impl-supervisor} and \ref{sec:rq2-results}.
-\end{itemize}
+\textbf{Victoria Zhu.} Implemented durable logging and transactional tools (\path{outcomeserve/log/}, \path{outcomeserve/tools/}), token-ID serving and the resource monitor; built the independent oracles (\path{outcomeserve/verify/}) and ran the 558-run CPU matrix; implemented paired analysis (\path{analysis/pipeline/}), re-verification and report figures; integrated the final analysis and wrote this report.
 
-\textbf{Victoria Zhu.}
-\begin{itemize}
-\item Durable log, shared store and transactional tool service (\path{outcomeserve/log/}, \path{storage.py}, \path{outcomeserve/tools/}); strict token-ID vLLM client, context binding and resource monitor (\path{outcomeserve/serving/}, \path{context.py}, \path{telemetry/resources.py}).
-\item Business, protocol and decision oracles (\path{outcomeserve/verify/}), the CPU fault harness (\path{experiments/cpu/}), and the 558-run RQ1 matrix.
-\item Run-result contract, re-verification and paired analysis (\path{analysis/runresult.py}, \path{analysis/pipeline/}, \path{scripts/analyze_runs.py}, \path{scripts/rebuild_gpu_results.py}); all report figures; the final GPU and cost-model analysis on one set of selected runs.
-\item This report.
-\end{itemize}
+\balance
 
 {\small
 \bibliography{references}
