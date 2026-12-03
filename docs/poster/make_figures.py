@@ -74,7 +74,7 @@ def rq2():
         ax.errorbar(xs, y, yerr=[[v["dt"] - v["ci"][0] for v in c], [v["ci"][1] - v["dt"] for v in c]], color=PFX[L], marker=MK[L], ms=13, lw=2.6, ls="--", capsize=7, capthick=2.2, elinewidth=2.2, label=f"$L$ = {K(L)}")
     ax.axhspan(0, 26, color="#eaf3fb", zorder=0); ax.axhspan(-8, 0, color="#fdeeee", zorder=0)
     ax.text(50, 21, "resume faster", color=OURS, style="italic", fontsize=24); ax.text(44, -6.6, "restart faster", color=BAD, style="italic", fontsize=24)
-    ax.set(xticks=xs, xlim=(2, 98), ylim=(-8, 26), xlabel="Progress at fault (%); dashed = interpolated", ylabel=r"$\Delta T$ saved (s)"); ax.legend(loc="upper left"); ax.set_title("(a) Time saved vs. restart")
+    ax.set(xticks=xs, xlim=(2, 98), ylim=(-8, 26), xlabel="Progress (%); lines connect measured means", ylabel=r"$\Delta T$ saved (s)"); ax.legend(loc="upper left"); ax.set_title("(a) Time saved vs. restart")
     ax = axes[1]; pos, tick = 0, []
     for L in PFX:
         for f in (10, 50, 90):
@@ -86,7 +86,7 @@ def rq2():
     ax.set_xticks([a for a, _ in tick], [b for _, b in tick]); ax.set_ylim(0, 84); ax.set_xlim(-.6, pos - .9); ax.grid(axis="x", visible=False)
     for k, L in enumerate(PFX): ax.text(k * 3.85 + 1.3, 61, f"$L$ = {K(L)}", ha="center", fontsize=25)
     h = [plt.Rectangle((0, 0), 1, 1, color=REST), plt.Rectangle((0, 0), 1, 1, color=OURS)]
-    ax.legend(h, ["Full restart", "OutcomeServe"], loc="upper center", ncol=2); ax.set(xlabel="Progress at fault", ylabel="Fault to verified (s)"); ax.set_title("(b) Recovery time (mean ± s.d., 20 runs)")
+    ax.legend(h, ["Full restart", "OutcomeServe"], loc="upper center", ncol=2); ax.set(xlabel="Progress at fault (descriptive; paired test is ΔT in (a))", ylabel="Fault to verified (s)"); ax.set_title("(b) Absolute recovery time (mean ± s.d., 20 runs)")
     fig.tight_layout(pad=.4, w_pad=1.2); save(fig, "rq2")
 
 def anatomy():
