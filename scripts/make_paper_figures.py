@@ -275,6 +275,10 @@ def recovery_trace(records, raw_root, output, prefix=16384, progress=0.9):
     fig, axes = plt.subplots(2, 1, figsize=(COLUMN, 2.9), sharex=True)
     data = {"prefix": prefix, "progress": progress, "seed": seed, "median_difference_seconds": target, "runs": {}}
     finish = {}
+    ours_dir = _attempt_dir(cell_dir, pairs[seed]["outcomeserve"])
+    ours_events = _events(ours_dir)
+    ours_fault = _first(ours_events, "FAULT_APPLIED")
+    finish_ours = (_first(ours_events, "VERIFIED_COMPLETE", ours_fault) - ours_fault) / 1e9
     for ax, (method, label, color) in zip(axes, (("restart", "Full restart", RESTART), ("outcomeserve", "OutcomeServe", OURS))):
         run_dir = _attempt_dir(cell_dir, pairs[seed][method])
         events = _events(run_dir)
@@ -288,17 +292,19 @@ def recovery_trace(records, raw_root, output, prefix=16384, progress=0.9):
         xs = [(s["monotonic_ns"] - fault) / 1e9 for s in samples]
         ys = [sum(g.get("memory_used_bytes") or 0 for g in s.get("gpus", [])) / 2**30 for s in samples]
         # Phases from the run's own events: worker startup, prefill of the replayed prompt, then decoding.
-        rest = "remaining steps" if method == "outcomeserve" else "all 20 steps again"
-        phases = (("kill", "worker ready", "new worker starts", "#ececea"),
+        phases = (("kill", "worker ready", "worker start", "#ececea"),
                   ("worker ready", "first new token", None, "#c9c6bf"),
-                  ("first new token", "verified", rest, "#f4f3f0"))
+                  ("first new token", "verified", None, "#f4f3f0"))
         for start, end, name, shade in phases:
             if start in t and end in t:
                 ax.axvspan(t[start], t[end], color=shade, linewidth=0, zorder=0)
-                if name and start == "kill":
-                    ax.text((t[start] + t[end]) / 2, 33.5, name, ha="center", va="top", fontsize=5.4, color=INK2)
-                elif name:
-                    ax.text(t[start] + 0.8, 4, name, ha="left", va="bottom", fontsize=5.4, color=INK)
+                if name:  # left-aligned inside the band, clear of the kill line
+                    ax.text(t[start] + 0.8, 33.5, name, ha="left", va="top", fontsize=5.4, color=INK2)
+        # Label the remaining work beside its band, never across a vertical line.
+        if method == "outcomeserve":
+            ax.text(t["verified"] + 0.8, 4, "\u2190 remaining steps", ha="left", va="bottom", fontsize=5.4, color=INK)
+        else:
+            ax.text(finish_ours + 0.8, 4, "redo 20 steps", ha="left", va="bottom", fontsize=5.4, color=INK)
         if "worker ready" in t:
             ax.annotate("prefill", xy=(t["worker ready"], 22), xytext=(t["worker ready"] - 9, 22), fontsize=5.4,
                         color=INK2, va="center", ha="right",
@@ -310,10 +316,10 @@ def recovery_trace(records, raw_root, output, prefix=16384, progress=0.9):
                        linestyle="-" if name == "kill" else "--")
         ax.set_ylim(0, 35)
         ax.set_ylabel("GPU mem (GiB)")
-        ax.text(0.01, 0.06, label, transform=ax.transAxes, fontsize=6.5, color=INK, fontweight="bold")
+        ax.text(0.01, 0.96, label, transform=ax.transAxes, va="top", fontsize=6.5, color=INK, fontweight="bold")
         ax.grid(axis="y", color=GRID, linewidth=0.4)
         finish[method] = t["verified"]
-        data["runs"][method] = {"run_dir": str(run_dir.relative_to(raw_root)), "seconds_from_fault": t}
+        data["runs"][method] = {"run_dir": run_dir.relative_to(raw_root).as_posix(), "seconds_from_fault": t}
     axes[0].annotate("", xy=(finish["outcomeserve"], 14), xytext=(finish["restart"], 14),
                      arrowprops={"arrowstyle": "<->", "color": INK, "linewidth": 0.8})
     axes[0].text((finish["outcomeserve"] + finish["restart"]) / 2, 15, f"{finish['restart'] - finish['outcomeserve']:.1f} s saved",
