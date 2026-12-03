@@ -38,24 +38,45 @@ def _metric(record, path):
     return value if type(value) in (int, float) and math.isfinite(value) else None
 
 
+def select_attempts(records):
+    """One run per (pair, method): the first attempt whose fault was established.
+
+    The rule depends only on execution order and fault establishment, never on a
+    run's timing or outcome, so a rerun cannot replace a slow or failed original.
+    Later attempts stay in the dataset and are returned as superseded.
+    """
+    groups = {}
+    for record in records:
+        if record.get("method") in {"restart", "outcomeserve"}:
+            groups.setdefault((record["pair_key"], record["method"]), []).append(record)
+    selected, superseded = {}, []
+    for key, runs in groups.items():
+        attempts = [run.get("attempt", 1) for run in runs]
+        if len(set(attempts)) != len(attempts):
+            raise ValueError(f"duplicate attempt for {key[0]} {key[1]}: record each execution's attempt number")
+        runs = sorted(runs, key=lambda run: run.get("attempt", 1))
+        chosen = next((run for run in runs if run.get("valid")), runs[0])
+        selected[key] = chosen
+        superseded += [{"pair_key": key[0], "method": key[1], "attempt": run.get("attempt", 1),
+                        "outcome": run.get("outcome")} for run in runs if run is not chosen]
+    return selected, superseded
+
+
 def paired_comparison(records, *, metric="fault_to_verified_seconds", bootstrap_samples=2000, seed=33):
     """Retain every input pair; invalid, failed or missing members suppress estimates.
 
     Complete-pair counts are diagnostic when estimate is null, not a success-only
     alternative estimate. Invalid runs are never silently filtered or replaced.
+    For resource metrics only, a pair with incomplete resource sampling is left out
+    and listed in ``excluded_pairs``: the sampling gap says nothing about either method.
     """
     if type(bootstrap_samples) is not int or bootstrap_samples < 1:
         raise ValueError("positive bootstrap sample count required")
+    selected, superseded = select_attempts(records)
     pairs = {}
-    for record in records:
-        if record.get("method") not in {"restart", "outcomeserve"}:
-            continue
-        key = record["pair_key"]
-        pair = pairs.setdefault(key, {})
-        if record["method"] in pair:
-            raise ValueError("duplicate method within a pair; repetition IDs must be unique")
-        pair[record["method"]] = record
-    differences, incomplete = [], []
+    for (key, method), record in selected.items():
+        pairs.setdefault(key, {})[method] = record
+    differences, incomplete, excluded = [], [], []
     for key, pair in sorted(pairs.items()):
         if set(pair) == {"restart", "outcomeserve"}:
             fields = PAIR_FIELDS + (GPU_PAIR_FIELDS if _is_gpu_matrix(pair["restart"]) or _is_gpu_matrix(pair["outcomeserve"]) else ())
@@ -80,7 +101,7 @@ def paired_comparison(records, *, metric="fault_to_verified_seconds", bootstrap_
                 incomplete.append({"pair_key": key, "method": method, "reason": "missing, invalid or failed task"})
                 break
             if metric.startswith("resources.") and not record.get("resources", {}).get("measurement_valid"):
-                incomplete.append({"pair_key": key, "method": method, "reason": "resource sampling incomplete"})
+                excluded.append({"pair_key": key, "method": method, "reason": "resource sampling incomplete"})
                 break
             value = _metric(record, metric)
             if value is None:
@@ -100,7 +121,8 @@ def paired_comparison(records, *, metric="fault_to_verified_seconds", bootstrap_
         estimate = {"mean_restart_minus_outcomeserve": mean(differences),
                     "median_restart_minus_outcomeserve": median(differences), "bootstrap_ci95": interval}
     return {"metric": metric, "total_pairs": len(pairs), "complete_pairs": len(differences),
-            "incomplete_pairs": incomplete, "estimate": estimate,
+            "incomplete_pairs": incomplete, "excluded_pairs": excluded, "superseded_attempts": superseded,
+            "estimate": estimate,
             "all_run_count": len(records), "failed_or_invalid_runs": sum(not r.get("valid") or not r.get("passed") for r in records),
             "invalid_runs": sum(not r.get("valid") for r in records),
             "valid_failed_runs": sum(bool(r.get("valid")) and not r.get("passed") for r in records),
@@ -171,6 +193,11 @@ def descriptive_p95(records, metric):
     return out
 
 
+def _selected_outcomes(records):
+    """Outcome counts of the runs that enter the analysis; superseded attempts are listed separately."""
+    return outcome_counts(list(select_attempts(records)[0].values()))
+
+
 def _gpu_cell(record):
     gpu = record["gpu_matrix"]
     return gpu["prefix_target_tokens"], record["requested_progress"]
@@ -183,8 +210,9 @@ def gpu_matrix_analysis(records, *, h_precision_fraction=0.25, bootstrap_samples
     * Crash-to-first-new-token difference (secondary) and reset time, reported separately.
     * H(L) from no-fault pairs and S(L, f) from one-fault pairs, both whole-task
       task_to_verified_seconds; break-even q = H / (H + S) with q an assumed probability.
-    * Tier 1H precision: extend 1H by 10 seeds when the full width of H's 95% CI
-      exceeds ``h_precision_fraction`` of the smallest Tier 1 (50%) saving S.
+    * Tier 1H precision, as a diagnostic only: H's 95% CI width against
+      ``h_precision_fraction`` of the smallest Tier 1 (50%) whole-task S. Whether to
+      run more seeds was decided at execution time and is recorded in docs/decisions.md.
 
     Cells are never pooled across platforms; a mixed GPU set is refused.
     """
@@ -222,7 +250,7 @@ def gpu_matrix_analysis(records, *, h_precision_fraction=0.25, bootstrap_samples
             "H_seconds": None if not estimate else -estimate["mean_restart_minus_outcomeserve"],
             "H_ci95": None if not interval else [-interval[1], -interval[0]],
             "complete_pairs": comparison["complete_pairs"], "incomplete_pairs": comparison["incomplete_pairs"],
-            "outcomes": outcome_counts(subset)}
+            "outcomes": _selected_outcomes(subset), "superseded_attempts": comparison["superseded_attempts"]}
 
     cells = []
     for (prefix, progress), subset in sorted(fault_cells.items()):
@@ -244,7 +272,7 @@ def gpu_matrix_analysis(records, *, h_precision_fraction=0.25, bootstrap_samples
             "resources": {metric: compare(subset, metric) for metric in (
                 "resources.process_cpu_seconds", "resources.gpu_allocation_seconds",
                 "resources.peak_summed_rss_bytes", "resources.peak_gpu_memory_bytes")},
-            "outcomes": outcome_counts(subset),
+            "outcomes": _selected_outcomes(subset), "superseded_attempts": primary["superseded_attempts"],
             "break_even": break_even})
 
     tier1_cells = [c for c in cells if "1" in c["tiers"]]
@@ -257,11 +285,15 @@ def gpu_matrix_analysis(records, *, h_precision_fraction=0.25, bootstrap_samples
             and {c["prefix_target_tokens"] for c in tier1_cells} == required_prefixes
             and set(widths) == required_prefixes):
         threshold = h_precision_fraction * min(tier1)
-        precision = {"rule": f"extend Tier 1H by 10 seeds if full 95% CI width of H > {h_precision_fraction} x smallest Tier 1 S",
+        precision = {"diagnostic": f"full 95% CI width of H against {h_precision_fraction} x smallest Tier 1 whole-task S",
                      "smallest_tier1_S_seconds": min(tier1), "threshold_seconds": threshold,
                      "H_ci95_width_seconds": widths,
-                     "extend_tier_1H": any(width > threshold for width in widths.values())}
+                     "H_pairs": {prefix: overhead[prefix]["complete_pairs"] for prefix in sorted(widths)},
+                     "width_exceeds_threshold": any(width > threshold for width in widths.values()),
+                     "note": "not a run recommendation: the execution-time rule and its one extension "
+                             "are recorded in docs/decisions.md"}
     return {"platform": None if not platforms else dict(zip(("gpu_name", "driver_version"), next(iter(platforms)))),
             "run_count": len(rows), "overhead_H": overhead, "cells": cells, "tier_1H_precision": precision,
-            "outcomes_all_runs": outcome_counts(rows), "pilot_runs_excluded": outcome_counts(pilot),
+            "outcomes_all_runs": _selected_outcomes(rows), "pilot_runs_excluded": outcome_counts(pilot),
+            "superseded_attempts": select_attempts(rows)[1],
             "note": "positive Delta T and S favor OutcomeServe; unmeasured cells are absent, never filled with predictions"}

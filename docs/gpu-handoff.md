@@ -77,14 +77,14 @@ counted separately and excluded from H, S and matrix figures.
 ## 3. Batch plan and retained files
 
 Before measurement, freeze a `batch-plan.json` describing every run directory,
-seed/repetition, method, tier, prefix target, no-fault flag/progress and execution
+seed and `attempt` number, method, tier, prefix target, no-fault flag/progress and execution
 order. Include incomplete and failed planned attempts when returning the batch;
 explain directories without usable identities rather than omitting them.
 
 | Tier | Conditions | Repetitions |
 | --- | --- | --- |
 | 1 | 2K/8K/16K, 50%, both methods | 20 paired seeds per prefix |
-| 1H | Same prefixes, no fault, both methods | Declare the agreed sample count; proposed rule is 10 pairs plus 10 if the precision check recommends it |
+| 1H | Same prefixes, no fault, both methods | 10 pairs plus one 10-pair extension, as decided and recorded in `docs/decisions.md` |
 | 2 | Same prefixes, 90%, both methods | 20 paired seeds per prefix, if retained by the agreed cut rule |
 | 3 | Same prefixes, 10%, both methods | 20 paired seeds per prefix, if retained by the agreed cut rule |
 

@@ -20,11 +20,13 @@ valid failed run with an ``outcome`` that the analysis counts per method.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from pathlib import Path
 from typing import Any, Iterable
 
+from outcomeserve.context import context_spec_id
 from outcomeserve.contracts import validate_schema
 
 SCHEMA_VERSION = "1.3.0"
@@ -35,7 +37,8 @@ IDENTITY_FIELDS = (
     "configuration_id", "context_spec_id", "business_fixture_sha256", "hardware_id", "gpu_name",
     "driver_version", "runtime_versions", "environment_lock_sha256",
 )
-OPTIONAL_IDENTITY_FIELDS = ("actual_prefix_tokens_at_fault",)
+# attempt: 1 for the first execution of a planned run, 2 for its first rerun, ...
+OPTIONAL_IDENTITY_FIELDS = ("actual_prefix_tokens_at_fault", "attempt")
 
 # Exit codes of the recovering runner (C3). Anything else is a protocol or
 # infrastructure failure, distinguished below by the verifier.
@@ -119,9 +122,22 @@ def timings(events: list[dict]) -> dict[str, float | None]:
         "fault_to_verified_seconds": _interval(fault, verified),
         "fault_to_first_new_token_seconds": _interval(fault, after[0] if after else None),
         "reset_seconds": _interval(_single(events, "TOOL_RESET_STARTED"), _single(events, "TOOL_RESET_FINISHED")),
-        "inference_restart_seconds": _interval(_single(events, "INFERENCE_RESTART_REQUESTED"),
-                                               _single(events, "INFERENCE_REPLACEMENT_READY")),
+        "inference_restart_seconds": _replacement_seconds(events, fault),
     }
+
+
+def _replacement_seconds(events: list[dict], fault: int | None) -> float | None:
+    """Replacement worker start: the first INFERENCE_START_REQUESTED at or after the fault
+    to the first INFERENCE_READY after it (docs/measurement.md; one pair per worker instance)."""
+    if fault is None:
+        return None
+    starts = sorted(e["monotonic_ns"] for e in events
+                    if e["event_type"] == "INFERENCE_START_REQUESTED" and e["monotonic_ns"] >= fault)
+    if not starts:
+        return None
+    ready = sorted(e["monotonic_ns"] for e in events
+                   if e["event_type"] == "INFERENCE_READY" and e["monotonic_ns"] >= starts[0])
+    return _interval(starts[0], ready[0] if ready else None)
 
 
 def _check_identity(identity: dict) -> list[str]:
@@ -130,6 +146,8 @@ def _check_identity(identity: dict) -> list[str]:
     problems = [f"identity missing {', '.join(missing)}"] if missing else []
     if unknown:
         problems.append(f"identity has unknown fields {', '.join(unknown)}")
+    if "attempt" in identity and (type(identity["attempt"]) is not int or identity["attempt"] < 1):
+        problems.append("attempt must be a positive integer")
     return problems
 
 
@@ -167,7 +185,7 @@ def _protocol_problem(identity, protocol, exit_code):
 
 def assemble(identity: dict, events: list[dict], verification: dict | None, resources: dict | None, *,
              runner_exit_code: int | None, failure_reason: str | None = None, protocol: dict | None = None,
-             evidence_errors: Iterable[str] = ()) -> dict:
+             evidence_errors: Iterable[str] = (), identity_errors: Iterable[str] = ()) -> dict:
     """Build and validate one C6 result. Raises if the identity itself is unusable.
 
     ``verification`` is the business verifier report. Successful OutcomeServe
@@ -179,7 +197,8 @@ def assemble(identity: dict, events: list[dict], verification: dict | None, reso
         raise ValueError("only OutcomeServe runs keep a durable log to verify")
     for event in events:
         validate_schema("measurement-event", event)
-    invalid: list[str] = []
+    # Evidence that the declared identity does not match the run's own files.
+    invalid: list[str] = list(identity_errors)
     clocks = {e["clock_id"] for e in events}
     runs = {e["run_id"] for e in events}
     if len(clocks) > 1:
@@ -217,23 +236,27 @@ def assemble(identity: dict, events: list[dict], verification: dict | None, reso
     evidence_errors = list(evidence_errors)
     protocol_problem = _protocol_problem(identity, protocol, runner_exit_code)
 
+    business_ok = business_report.get("valid") is True and business_report.get("task_id") == identity["task_id"]
+    # A committed result that disagrees with the oracle is a violation even after a
+    # halt or a model error; only the unfinished final inventory is expected then.
+    business_violation = business_ok and (duplicates is None or duplicates > 0 or metrics.get("audit_complete") is False
+                                          or bool(metrics.get("tool_state_mismatches")))
+    protocol_violation = protocol_problem is None and protocol is not None and (
+        protocol.get("consistency_pass") is False
+        or (isinstance(protocol.get("replay"), dict) and protocol["replay"].get("valid") is False))
     if invalid:
         outcome = "INVALID"
+    elif business_violation:
+        outcome = "RECOVERY_VIOLATION"
     elif runner_exit_code == EXIT_MODEL_ERROR:
         outcome = "MODEL_ERROR"
-    elif business_report.get("valid") is not True or business_report.get("task_id") != identity["task_id"]:
+    elif not business_ok:
         outcome = "INFRASTRUCTURE_FAILURE"
         failure_reason = failure_reason or "business report missing, invalid or belongs to another task_id"
     elif evidence_errors:
         outcome = "INFRASTRUCTURE_FAILURE"
         failure_reason = "; ".join(evidence_errors)
-    elif (duplicates is None or duplicates > 0 or metrics.get("audit_complete") is False
-          or metrics.get("tool_state_mismatches")
-          or (protocol_problem is None and protocol is not None and (
-              protocol.get("consistency_pass") is False or (isinstance(protocol.get("replay"), dict)
-                                                           and protocol["replay"].get("valid") is False)))):
-        # A committed result that disagrees with the oracle is a violation even
-        # after a halt; only the unfinished final inventory is expected then.
+    elif protocol_violation:
         outcome = "RECOVERY_VIOLATION"
     elif protocol_problem:
         outcome = "INFRASTRUCTURE_FAILURE"
@@ -253,10 +276,9 @@ def assemble(identity: dict, events: list[dict], verification: dict | None, reso
         failure_reason = failure_reason or "completion timing boundaries missing, duplicated or inverted"
     else:
         outcome = "INFRASTRUCTURE_FAILURE"
+    # Incomplete resource sampling does not fail the run: timing and verification
+    # stand, and the analysis leaves the run out of resource comparisons only.
     passed = outcome == "COMPLETED"
-    if passed and not resources.get("measurement_valid"):
-        # A run without a complete measurement window is not a usable timing sample.
-        outcome, passed, failure_reason = "INFRASTRUCTURE_FAILURE", False, "resource sampling incomplete"
     valid = outcome != "INVALID"
     if not passed and failure_reason is None:
         failure_reason = "; ".join(invalid) or {
@@ -273,7 +295,7 @@ def assemble(identity: dict, events: list[dict], verification: dict | None, reso
     result: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION, "backend": "vllm", "purpose": "performance", "steps": 20,
         **{key: identity[key] for key in IDENTITY_FIELDS if key not in gpu},
-        "pair_key": pair_key(identity), "gpu_matrix": gpu,
+        "pair_key": pair_key(identity), "attempt": identity.get("attempt", 1), "gpu_matrix": gpu,
         "valid": valid, "passed": passed, "outcome": outcome, "task_success": passed,
         "fault_applied": fault_applied, "fault_count": fault_count, "invalid_reasons": invalid,
         "failure_reason": None if passed else failure_reason, "runner_exit_code": runner_exit_code,
@@ -294,14 +316,37 @@ def assemble(identity: dict, events: list[dict], verification: dict | None, reso
     return result
 
 
-def assemble_directory(run_dir: str | Path, *, event_files: Iterable[str] = ("measurements.jsonl",),
+class MissingIdentity(FileNotFoundError):
+    """The run cannot be assigned to a planned cell; nothing is assembled."""
+
+
+def fixture_sha256(workload: dict) -> str:
+    """Business fixture identity: initial inventory plus requests (same encoding as the harnesses)."""
+    return hashlib.sha256(json.dumps({"inventory": workload["initial_inventory"], "requests": [
+        {key: step[key] for key in ("tool_name", "args")} for step in workload["steps"]]},
+        sort_keys=True).encode()).hexdigest()
+
+
+def _identity_errors(identity: dict, workload: dict | None, context: dict | None) -> list[str]:
+    errors = []
+    if workload is not None:
+        if workload.get("task_id") != identity["task_id"]:
+            errors.append("workload.json belongs to another task_id")
+        if fixture_sha256(workload) != identity["business_fixture_sha256"]:
+            errors.append("workload.json does not match business_fixture_sha256")
+    if context is not None and context_spec_id(context) != identity["context_spec_id"]:
+        errors.append("context.json does not match context_spec_id")
+    return errors
+
+
+def assemble_directory(run_dir: str | Path, *, event_files: Iterable[str] = ("measurements.jsonl", "runner-events.jsonl"),
                        verification_file: str = "verification.json") -> dict:
     """Assemble from the retained files of one run directory (see docs/run-result.md)."""
     run_dir = Path(run_dir)
     load = lambda name: json.loads((run_dir / name).read_text(encoding="utf-8")) if (run_dir / name).exists() else None
     identity = load("identity.json")
     if identity is None:
-        raise FileNotFoundError(run_dir / "identity.json")
+        raise MissingIdentity(run_dir / "identity.json")
     outcome = load("runner-exit.json") or {}
     verification, protocol = load(verification_file), None
     if isinstance(verification, dict) and "business" in verification:
@@ -315,4 +360,5 @@ def assemble_directory(run_dir: str | Path, *, event_files: Iterable[str] = ("me
             files.append(path)
     return assemble(identity, read_events(files, identity), verification, load("resources.json"),
                     runner_exit_code=outcome.get("exit_code"), failure_reason=outcome.get("failure_reason"),
-                    protocol=protocol, evidence_errors=missing)
+                    protocol=protocol, evidence_errors=missing,
+                    identity_errors=_identity_errors(identity, load("workload.json"), load("context.json")))

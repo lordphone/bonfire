@@ -1,0 +1,3247 @@
+{
+  "platform": {
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "driver_version": "580.178.04"
+  },
+  "run_count": 494,
+  "overhead_H": {
+    "2048": {
+      "H_seconds": 1.5993484356,
+      "H_ci95": [
+        1.5504180482999999,
+        1.65317623865
+      ],
+      "complete_pairs": 20,
+      "incomplete_pairs": [],
+      "outcomes": {
+        "outcomeserve": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        },
+        "restart": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        }
+      },
+      "superseded_attempts": []
+    },
+    "8192": {
+      "H_seconds": 4.4116508842,
+      "H_ci95": [
+        4.1992077209500005,
+        4.63746789005
+      ],
+      "complete_pairs": 20,
+      "incomplete_pairs": [],
+      "outcomes": {
+        "outcomeserve": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        },
+        "restart": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        }
+      },
+      "superseded_attempts": []
+    },
+    "16384": {
+      "H_seconds": 7.8949761678999995,
+      "H_ci95": [
+        7.75574999975,
+        8.0589371643
+      ],
+      "complete_pairs": 20,
+      "incomplete_pairs": [],
+      "outcomes": {
+        "outcomeserve": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        },
+        "restart": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        }
+      },
+      "superseded_attempts": []
+    }
+  },
+  "cells": [
+    {
+      "prefix_target_tokens": 2048,
+      "requested_progress": 0.1,
+      "tiers": [
+        "3"
+      ],
+      "delta_T_fault_to_verified": {
+        "metric": "fault_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": -0.9325535761000001,
+          "median_restart_minus_outcomeserve": -0.9733861820000005,
+          "bootstrap_ci95": [
+            -1.0775925233499999,
+            -0.7962430820500004
+          ]
+        },
+        "all_run_count": 41,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "whole_task_saving_S": {
+        "metric": "task_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": -1.0438576421999999,
+          "median_restart_minus_outcomeserve": -1.0390607239999987,
+          "bootstrap_ci95": [
+            -1.1788947078999996,
+            -0.9186118099000001
+          ]
+        },
+        "all_run_count": 41,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "secondary_first_new_token": {
+        "metric": "fault_to_first_new_token_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": -0.0226810421999998,
+          "median_restart_minus_outcomeserve": -0.09307431849999936,
+          "bootstrap_ci95": [
+            -0.1241671740000001,
+            0.0779527577000005
+          ]
+        },
+        "all_run_count": 41,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "reset_seconds_restart": {
+        "restart": {
+          "n": 21,
+          "p95": 0.002792216
+        }
+      },
+      "p95_fault_to_verified": {
+        "outcomeserve": {
+          "n": 20,
+          "p95": 27.486095561
+        },
+        "restart": {
+          "n": 21,
+          "p95": 26.575816037
+        }
+      },
+      "resources": {
+        "resources.process_cpu_seconds": {
+          "metric": "resources.process_cpu_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 19,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -0.8963157894736843,
+            "median_restart_minus_outcomeserve": -0.9000000000000057,
+            "bootstrap_ci95": [
+              -0.9568421052631586,
+              -0.8305263157894744
+            ]
+          },
+          "all_run_count": 41,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.gpu_allocation_seconds": {
+          "metric": "resources.gpu_allocation_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 19,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -1.1442826591052628,
+            "median_restart_minus_outcomeserve": -1.1424202990000012,
+            "bootstrap_ci95": [
+              -1.3373343422105273,
+              -0.962869073578946
+            ]
+          },
+          "all_run_count": 41,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_summed_rss_bytes": {
+          "metric": "resources.peak_summed_rss_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 19,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -683168606.3157895,
+            "median_restart_minus_outcomeserve": -12996608,
+            "bootstrap_ci95": [
+              -1268726514.5263157,
+              -126855275.78947368
+            ]
+          },
+          "all_run_count": 41,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_gpu_memory_bytes": {
+          "metric": "resources.peak_gpu_memory_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 19,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -551882.1052631579,
+            "median_restart_minus_outcomeserve": 0,
+            "bootstrap_ci95": [
+              -1986775.5789473683,
+              331129.2631578947
+            ]
+          },
+          "all_run_count": 41,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        }
+      },
+      "outcomes": {
+        "restart": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        },
+        "outcomeserve": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        }
+      },
+      "superseded_attempts": [
+        {
+          "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+          "method": "restart",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        }
+      ],
+      "break_even": {
+        "H": 1.5993484356,
+        "S": -1.0438576421999999,
+        "break_even_q": null,
+        "assumptions": "at most one fault per task, same fault-position distribution; q is not an observed or hourly rate",
+        "source_metric": "whole-task task_to_verified_seconds, not fault_to_verified_seconds",
+        "curve": [
+          {
+            "q": 0,
+            "expected_saving": -1.5993484356
+          },
+          {
+            "q": 0.01,
+            "expected_saving": -1.593793527666
+          },
+          {
+            "q": 0.1,
+            "expected_saving": -1.54379935626
+          },
+          {
+            "q": 0.5,
+            "expected_saving": -1.3216030389
+          },
+          {
+            "q": 1,
+            "expected_saving": -1.0438576421999999
+          }
+        ]
+      }
+    },
+    {
+      "prefix_target_tokens": 2048,
+      "requested_progress": 0.5,
+      "tiers": [
+        "1"
+      ],
+      "delta_T_fault_to_verified": {
+        "metric": "fault_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 3,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 1.7136682894499997,
+          "median_restart_minus_outcomeserve": 1.7807255164999987,
+          "bootstrap_ci95": [
+            1.5551006915999999,
+            1.86714559535
+          ]
+        },
+        "all_run_count": 43,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "whole_task_saving_S": {
+        "metric": "task_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 3,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 1.2350859727999999,
+          "median_restart_minus_outcomeserve": 1.2026024225,
+          "bootstrap_ci95": [
+            1.0861624920500002,
+            1.3869641905999999
+          ]
+        },
+        "all_run_count": 43,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "secondary_first_new_token": {
+        "metric": "fault_to_first_new_token_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 3,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": -0.048015009300000244,
+          "median_restart_minus_outcomeserve": -0.10479688850000102,
+          "bootstrap_ci95": [
+            -0.15894630255000058,
+            0.06292128919999981
+          ]
+        },
+        "all_run_count": 43,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "reset_seconds_restart": {
+        "restart": {
+          "n": 20,
+          "p95": 0.003869302
+        }
+      },
+      "p95_fault_to_verified": {
+        "outcomeserve": {
+          "n": 23,
+          "p95": 24.467457222
+        },
+        "restart": {
+          "n": 20,
+          "p95": 26.122545811
+        }
+      },
+      "resources": {
+        "resources.process_cpu_seconds": {
+          "metric": "resources.process_cpu_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 18,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 3,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -0.39333333333333165,
+            "median_restart_minus_outcomeserve": -0.44499999999999673,
+            "bootstrap_ci95": [
+              -0.520555555555553,
+              -0.2688888888888879
+            ]
+          },
+          "all_run_count": 43,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.gpu_allocation_seconds": {
+          "metric": "resources.gpu_allocation_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 18,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 3,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": 1.2559264614444448,
+            "median_restart_minus_outcomeserve": 1.3014797489999985,
+            "bootstrap_ci95": [
+              1.0250948833888909,
+              1.4856007912222229
+            ]
+          },
+          "all_run_count": 43,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_summed_rss_bytes": {
+          "metric": "resources.peak_summed_rss_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 18,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 3,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -1584073386.6666667,
+            "median_restart_minus_outcomeserve": -1468991488.0,
+            "bootstrap_ci95": [
+              -2012433976.8888888,
+              -1148051911.1111112
+            ]
+          },
+          "all_run_count": 43,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_gpu_memory_bytes": {
+          "metric": "resources.peak_gpu_memory_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 18,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 3,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -1252465.7777777778,
+            "median_restart_minus_outcomeserve": 0.0,
+            "bootstrap_ci95": [
+              -4620288,
+              666282.6666666666
+            ]
+          },
+          "all_run_count": 43,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        }
+      },
+      "outcomes": {
+        "outcomeserve": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        },
+        "restart": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        }
+      },
+      "superseded_attempts": [
+        {
+          "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+          "method": "outcomeserve",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        },
+        {
+          "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+          "method": "outcomeserve",
+          "attempt": 3,
+          "outcome": "COMPLETED"
+        },
+        {
+          "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+          "method": "outcomeserve",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        }
+      ],
+      "break_even": {
+        "H": 1.5993484356,
+        "S": 1.2350859727999999,
+        "break_even_q": 0.5642566400055843,
+        "assumptions": "at most one fault per task, same fault-position distribution; q is not an observed or hourly rate",
+        "source_metric": "whole-task task_to_verified_seconds, not fault_to_verified_seconds",
+        "curve": [
+          {
+            "q": 0,
+            "expected_saving": -1.5993484356
+          },
+          {
+            "q": 0.01,
+            "expected_saving": -1.571004091516
+          },
+          {
+            "q": 0.1,
+            "expected_saving": -1.3159049947600001
+          },
+          {
+            "q": 0.5,
+            "expected_saving": -0.1821312314000001
+          },
+          {
+            "q": 1,
+            "expected_saving": 1.2350859727999999
+          }
+        ]
+      }
+    },
+    {
+      "prefix_target_tokens": 2048,
+      "requested_progress": 0.9,
+      "tiers": [
+        "2"
+      ],
+      "delta_T_fault_to_verified": {
+        "metric": "fault_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 5.01388944995,
+          "median_restart_minus_outcomeserve": 5.0008064050000005,
+          "bootstrap_ci95": [
+            4.9114104541,
+            5.1208237180000005
+          ]
+        },
+        "all_run_count": 44,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "whole_task_saving_S": {
+        "metric": "task_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 3.8278176137499997,
+          "median_restart_minus_outcomeserve": 3.768019853,
+          "bootstrap_ci95": [
+            3.6997054351500007,
+            3.9692292344499984
+          ]
+        },
+        "all_run_count": 44,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "secondary_first_new_token": {
+        "metric": "fault_to_first_new_token_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": -0.07203443785000072,
+          "median_restart_minus_outcomeserve": -0.04565346649999924,
+          "bootstrap_ci95": [
+            -0.16097254745000084,
+            0.01399743640000004
+          ]
+        },
+        "all_run_count": 44,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "reset_seconds_restart": {
+        "restart": {
+          "n": 22,
+          "p95": 0.003115128
+        }
+      },
+      "p95_fault_to_verified": {
+        "outcomeserve": {
+          "n": 22,
+          "p95": 21.46398357
+        },
+        "restart": {
+          "n": 22,
+          "p95": 26.620724126
+        }
+      },
+      "resources": {
+        "resources.process_cpu_seconds": {
+          "metric": "resources.process_cpu_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 16,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": 0.171875,
+            "median_restart_minus_outcomeserve": 0.18999999999999773,
+            "bootstrap_ci95": [
+              0.04124999999999934,
+              0.29062500000000036
+            ]
+          },
+          "all_run_count": 44,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.gpu_allocation_seconds": {
+          "metric": "resources.gpu_allocation_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 16,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": 3.8189573473750005,
+            "median_restart_minus_outcomeserve": 3.697530536500004,
+            "bootstrap_ci95": [
+              3.6123286378749997,
+              4.054251616
+            ]
+          },
+          "all_run_count": 44,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_summed_rss_bytes": {
+          "metric": "resources.peak_summed_rss_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 16,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -273787136,
+            "median_restart_minus_outcomeserve": -81633280.0,
+            "bootstrap_ci95": [
+              -1138160384,
+              608518912
+            ]
+          },
+          "all_run_count": 44,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_gpu_memory_bytes": {
+          "metric": "resources.peak_gpu_memory_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 16,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": 655360,
+            "median_restart_minus_outcomeserve": 0.0,
+            "bootstrap_ci95": [
+              -262144,
+              1966080
+            ]
+          },
+          "all_run_count": 44,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        }
+      },
+      "outcomes": {
+        "restart": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        },
+        "outcomeserve": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        }
+      },
+      "superseded_attempts": [
+        {
+          "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+          "method": "restart",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        },
+        {
+          "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+          "method": "outcomeserve",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        },
+        {
+          "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+          "method": "restart",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        },
+        {
+          "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+          "method": "outcomeserve",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        }
+      ],
+      "break_even": {
+        "H": 1.5993484356,
+        "S": 3.8278176137499997,
+        "break_even_q": 0.2946931089000954,
+        "assumptions": "at most one fault per task, same fault-position distribution; q is not an observed or hourly rate",
+        "source_metric": "whole-task task_to_verified_seconds, not fault_to_verified_seconds",
+        "curve": [
+          {
+            "q": 0,
+            "expected_saving": -1.5993484356
+          },
+          {
+            "q": 0.01,
+            "expected_saving": -1.5450767751065
+          },
+          {
+            "q": 0.1,
+            "expected_saving": -1.0566318306650002
+          },
+          {
+            "q": 0.5,
+            "expected_saving": 1.1142345890749998
+          },
+          {
+            "q": 1,
+            "expected_saving": 3.8278176137499997
+          }
+        ]
+      }
+    },
+    {
+      "prefix_target_tokens": 8192,
+      "requested_progress": 0.1,
+      "tiers": [
+        "3"
+      ],
+      "delta_T_fault_to_verified": {
+        "metric": "fault_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": -2.76845674325,
+          "median_restart_minus_outcomeserve": -2.780849611499999,
+          "bootstrap_ci95": [
+            -2.8932465507,
+            -2.6304479269999996
+          ]
+        },
+        "all_run_count": 40,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "whole_task_saving_S": {
+        "metric": "task_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": -3.061064852749999,
+          "median_restart_minus_outcomeserve": -3.085242341499999,
+          "bootstrap_ci95": [
+            -3.1982573230999987,
+            -2.8987698796999997
+          ]
+        },
+        "all_run_count": 40,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "secondary_first_new_token": {
+        "metric": "fault_to_first_new_token_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 0.0010362850000003477,
+          "median_restart_minus_outcomeserve": -0.05908155649999891,
+          "bootstrap_ci95": [
+            -0.07429998499999932,
+            0.07745257895000054
+          ]
+        },
+        "all_run_count": 40,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "reset_seconds_restart": {
+        "restart": {
+          "n": 20,
+          "p95": 0.002895626
+        }
+      },
+      "p95_fault_to_verified": {
+        "outcomeserve": {
+          "n": 20,
+          "p95": 36.910861209
+        },
+        "restart": {
+          "n": 20,
+          "p95": 34.113102562
+        }
+      },
+      "resources": {
+        "resources.process_cpu_seconds": {
+          "metric": "resources.process_cpu_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 20,
+          "incomplete_pairs": [],
+          "excluded_pairs": [],
+          "superseded_attempts": [],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -2.6914999999999996,
+            "median_restart_minus_outcomeserve": -2.7449999999999974,
+            "bootstrap_ci95": [
+              -2.775999999999998,
+              -2.6020000000000008
+            ]
+          },
+          "all_run_count": 40,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.gpu_allocation_seconds": {
+          "metric": "resources.gpu_allocation_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 20,
+          "incomplete_pairs": [],
+          "excluded_pairs": [],
+          "superseded_attempts": [],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -3.15155856845,
+            "median_restart_minus_outcomeserve": -3.2115987849999996,
+            "bootstrap_ci95": [
+              -3.322652176299999,
+              -2.9516792617
+            ]
+          },
+          "all_run_count": 40,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_summed_rss_bytes": {
+          "metric": "resources.peak_summed_rss_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 20,
+          "incomplete_pairs": [],
+          "excluded_pairs": [],
+          "superseded_attempts": [],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -278056960,
+            "median_restart_minus_outcomeserve": -22630400.0,
+            "bootstrap_ci95": [
+              -862337024,
+              237095936
+            ]
+          },
+          "all_run_count": 40,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_gpu_memory_bytes": {
+          "metric": "resources.peak_gpu_memory_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 20,
+          "incomplete_pairs": [],
+          "excluded_pairs": [],
+          "superseded_attempts": [],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -209715.2,
+            "median_restart_minus_outcomeserve": 0.0,
+            "bootstrap_ci95": [
+              -629145.6,
+              0
+            ]
+          },
+          "all_run_count": 40,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        }
+      },
+      "outcomes": {
+        "outcomeserve": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        },
+        "restart": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        }
+      },
+      "superseded_attempts": [],
+      "break_even": {
+        "H": 4.4116508842,
+        "S": -3.061064852749999,
+        "break_even_q": null,
+        "assumptions": "at most one fault per task, same fault-position distribution; q is not an observed or hourly rate",
+        "source_metric": "whole-task task_to_verified_seconds, not fault_to_verified_seconds",
+        "curve": [
+          {
+            "q": 0,
+            "expected_saving": -4.4116508842
+          },
+          {
+            "q": 0.01,
+            "expected_saving": -4.3981450238855
+          },
+          {
+            "q": 0.1,
+            "expected_saving": -4.2765922810550006
+          },
+          {
+            "q": 0.5,
+            "expected_saving": -3.7363578684749994
+          },
+          {
+            "q": 1,
+            "expected_saving": -3.061064852749999
+          }
+        ]
+      }
+    },
+    {
+      "prefix_target_tokens": 8192,
+      "requested_progress": 0.5,
+      "tiers": [
+        "1"
+      ],
+      "delta_T_fault_to_verified": {
+        "metric": "fault_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 3.6661863874000002,
+          "median_restart_minus_outcomeserve": 3.6770182850000026,
+          "bootstrap_ci95": [
+            3.4884731148500006,
+            3.8342819957
+          ]
+        },
+        "all_run_count": 42,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "whole_task_saving_S": {
+        "metric": "task_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 2.3347659413499993,
+          "median_restart_minus_outcomeserve": 2.291914863499997,
+          "bootstrap_ci95": [
+            2.095590185199999,
+            2.629827475649999
+          ]
+        },
+        "all_run_count": 42,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "secondary_first_new_token": {
+        "metric": "fault_to_first_new_token_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": -0.09109875380000006,
+          "median_restart_minus_outcomeserve": -0.013842693500000891,
+          "bootstrap_ci95": [
+            -0.23208099229999987,
+            0.04182692379999971
+          ]
+        },
+        "all_run_count": 42,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "reset_seconds_restart": {
+        "restart": {
+          "n": 22,
+          "p95": 0.003036026
+        }
+      },
+      "p95_fault_to_verified": {
+        "outcomeserve": {
+          "n": 20,
+          "p95": 29.725098219
+        },
+        "restart": {
+          "n": 22,
+          "p95": 33.444463754
+        }
+      },
+      "resources": {
+        "resources.process_cpu_seconds": {
+          "metric": "resources.process_cpu_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 18,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -1.8594444444444431,
+            "median_restart_minus_outcomeserve": -1.9249999999999972,
+            "bootstrap_ci95": [
+              -2.0166666666666653,
+              -1.6688888888888864
+            ]
+          },
+          "all_run_count": 42,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.gpu_allocation_seconds": {
+          "metric": "resources.gpu_allocation_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 18,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": 2.3953243089444443,
+            "median_restart_minus_outcomeserve": 2.4017474530000023,
+            "bootstrap_ci95": [
+              2.0985246119444447,
+              2.744447662333333
+            ]
+          },
+          "all_run_count": 42,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_summed_rss_bytes": {
+          "metric": "resources.peak_summed_rss_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 18,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -437661468.4444444,
+            "median_restart_minus_outcomeserve": -448208896.0,
+            "bootstrap_ci95": [
+              -1006188999.1111112,
+              144388096
+            ]
+          },
+          "all_run_count": 42,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_gpu_memory_bytes": {
+          "metric": "resources.peak_gpu_memory_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 18,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -3626325.3333333335,
+            "median_restart_minus_outcomeserve": 0.0,
+            "bootstrap_ci95": [
+              -8337635.555555556,
+              -291271.1111111111
+            ]
+          },
+          "all_run_count": 42,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        }
+      },
+      "outcomes": {
+        "restart": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        },
+        "outcomeserve": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        }
+      },
+      "superseded_attempts": [
+        {
+          "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+          "method": "restart",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        },
+        {
+          "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+          "method": "restart",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        }
+      ],
+      "break_even": {
+        "H": 4.4116508842,
+        "S": 2.3347659413499993,
+        "break_even_q": 0.6539250387690567,
+        "assumptions": "at most one fault per task, same fault-position distribution; q is not an observed or hourly rate",
+        "source_metric": "whole-task task_to_verified_seconds, not fault_to_verified_seconds",
+        "curve": [
+          {
+            "q": 0,
+            "expected_saving": -4.4116508842
+          },
+          {
+            "q": 0.01,
+            "expected_saving": -4.3441867159445
+          },
+          {
+            "q": 0.1,
+            "expected_saving": -3.7370092016450003
+          },
+          {
+            "q": 0.5,
+            "expected_saving": -1.0384424714250005
+          },
+          {
+            "q": 1,
+            "expected_saving": 2.3347659413499993
+          }
+        ]
+      }
+    },
+    {
+      "prefix_target_tokens": 8192,
+      "requested_progress": 0.9,
+      "tiers": [
+        "2"
+      ],
+      "delta_T_fault_to_verified": {
+        "metric": "fault_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 11.0119140357,
+          "median_restart_minus_outcomeserve": 10.943514566999998,
+          "bootstrap_ci95": [
+            10.91205299735,
+            11.1197802499
+          ]
+        },
+        "all_run_count": 41,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "whole_task_saving_S": {
+        "metric": "task_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 7.6364224255,
+          "median_restart_minus_outcomeserve": 7.6693406039999985,
+          "bootstrap_ci95": [
+            7.3520905512,
+            7.9027446248
+          ]
+        },
+        "all_run_count": 41,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "secondary_first_new_token": {
+        "metric": "fault_to_first_new_token_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 0.03394199754999967,
+          "median_restart_minus_outcomeserve": 0.04400059999999861,
+          "bootstrap_ci95": [
+            -0.049409299400000425,
+            0.12059825194999955
+          ]
+        },
+        "all_run_count": 41,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "reset_seconds_restart": {
+        "restart": {
+          "n": 21,
+          "p95": 0.002937607
+        }
+      },
+      "p95_fault_to_verified": {
+        "outcomeserve": {
+          "n": 20,
+          "p95": 23.071179289
+        },
+        "restart": {
+          "n": 21,
+          "p95": 34.10399816
+        }
+      },
+      "resources": {
+        "resources.process_cpu_seconds": {
+          "metric": "resources.process_cpu_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 19,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -1.0399999999999998,
+            "median_restart_minus_outcomeserve": -1.0,
+            "bootstrap_ci95": [
+              -1.125789473684211,
+              -0.9584210526315778
+            ]
+          },
+          "all_run_count": 41,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.gpu_allocation_seconds": {
+          "metric": "resources.gpu_allocation_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 19,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": 7.73373974868421,
+            "median_restart_minus_outcomeserve": 7.797947161000003,
+            "bootstrap_ci95": [
+              7.427612573526314,
+              8.028015553842105
+            ]
+          },
+          "all_run_count": 41,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_summed_rss_bytes": {
+          "metric": "resources.peak_summed_rss_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 19,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -10757820.631578946,
+            "median_restart_minus_outcomeserve": 45604864,
+            "bootstrap_ci95": [
+              -739180975.1578947,
+              698286511.1578947
+            ]
+          },
+          "all_run_count": 41,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_gpu_memory_bytes": {
+          "metric": "resources.peak_gpu_memory_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 19,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -786432,
+            "median_restart_minus_outcomeserve": 0,
+            "bootstrap_ci95": [
+              -1800515.3684210526,
+              0
+            ]
+          },
+          "all_run_count": 41,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        }
+      },
+      "outcomes": {
+        "restart": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        },
+        "outcomeserve": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        }
+      },
+      "superseded_attempts": [
+        {
+          "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+          "method": "restart",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        }
+      ],
+      "break_even": {
+        "H": 4.4116508842,
+        "S": 7.6364224255,
+        "break_even_q": 0.3661706540786189,
+        "assumptions": "at most one fault per task, same fault-position distribution; q is not an observed or hourly rate",
+        "source_metric": "whole-task task_to_verified_seconds, not fault_to_verified_seconds",
+        "curve": [
+          {
+            "q": 0,
+            "expected_saving": -4.4116508842
+          },
+          {
+            "q": 0.01,
+            "expected_saving": -4.291170151103
+          },
+          {
+            "q": 0.1,
+            "expected_saving": -3.20684355323
+          },
+          {
+            "q": 0.5,
+            "expected_saving": 1.61238577065
+          },
+          {
+            "q": 1,
+            "expected_saving": 7.6364224255
+          }
+        ]
+      }
+    },
+    {
+      "prefix_target_tokens": 16384,
+      "requested_progress": 0.1,
+      "tiers": [
+        "3"
+      ],
+      "delta_T_fault_to_verified": {
+        "metric": "fault_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": -5.049156649899999,
+          "median_restart_minus_outcomeserve": -5.032736172500002,
+          "bootstrap_ci95": [
+            -5.2507354726,
+            -4.848041047899998
+          ]
+        },
+        "all_run_count": 40,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "whole_task_saving_S": {
+        "metric": "task_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": -5.604635201850001,
+          "median_restart_minus_outcomeserve": -5.637810523499997,
+          "bootstrap_ci95": [
+            -5.8213318887500005,
+            -5.3741012636
+          ]
+        },
+        "all_run_count": 40,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "secondary_first_new_token": {
+        "metric": "fault_to_first_new_token_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 0.027152384299999888,
+          "median_restart_minus_outcomeserve": 0.046522614500000614,
+          "bootstrap_ci95": [
+            -0.09254996514999991,
+            0.14837978099999968
+          ]
+        },
+        "all_run_count": 40,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "reset_seconds_restart": {
+        "restart": {
+          "n": 20,
+          "p95": 0.003102131
+        }
+      },
+      "p95_fault_to_verified": {
+        "outcomeserve": {
+          "n": 20,
+          "p95": 53.855346247
+        },
+        "restart": {
+          "n": 20,
+          "p95": 48.936358154
+        }
+      },
+      "resources": {
+        "resources.process_cpu_seconds": {
+          "metric": "resources.process_cpu_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 20,
+          "incomplete_pairs": [],
+          "excluded_pairs": [],
+          "superseded_attempts": [],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -5.2735,
+            "median_restart_minus_outcomeserve": -5.219999999999999,
+            "bootstrap_ci95": [
+              -5.385,
+              -5.180000000000001
+            ]
+          },
+          "all_run_count": 40,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.gpu_allocation_seconds": {
+          "metric": "resources.gpu_allocation_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 20,
+          "incomplete_pairs": [],
+          "excluded_pairs": [],
+          "superseded_attempts": [],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -5.5805805843,
+            "median_restart_minus_outcomeserve": -5.692525189500003,
+            "bootstrap_ci95": [
+              -5.797613377000001,
+              -5.316076152799997
+            ]
+          },
+          "all_run_count": 40,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_summed_rss_bytes": {
+          "metric": "resources.peak_summed_rss_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 20,
+          "incomplete_pairs": [],
+          "excluded_pairs": [],
+          "superseded_attempts": [],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -710026240,
+            "median_restart_minus_outcomeserve": -227926016.0,
+            "bootstrap_ci95": [
+              -1359292211.2,
+              -51966771.2
+            ]
+          },
+          "all_run_count": 40,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_gpu_memory_bytes": {
+          "metric": "resources.peak_gpu_memory_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 20,
+          "incomplete_pairs": [],
+          "excluded_pairs": [],
+          "superseded_attempts": [],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -734003.2,
+            "median_restart_minus_outcomeserve": 0.0,
+            "bootstrap_ci95": [
+              -2831155.2,
+              629145.6
+            ]
+          },
+          "all_run_count": 40,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        }
+      },
+      "outcomes": {
+        "outcomeserve": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        },
+        "restart": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        }
+      },
+      "superseded_attempts": [],
+      "break_even": {
+        "H": 7.8949761678999995,
+        "S": -5.604635201850001,
+        "break_even_q": null,
+        "assumptions": "at most one fault per task, same fault-position distribution; q is not an observed or hourly rate",
+        "source_metric": "whole-task task_to_verified_seconds, not fault_to_verified_seconds",
+        "curve": [
+          {
+            "q": 0,
+            "expected_saving": -7.8949761678999995
+          },
+          {
+            "q": 0.01,
+            "expected_saving": -7.872072758239499
+          },
+          {
+            "q": 0.1,
+            "expected_saving": -7.665942071295
+          },
+          {
+            "q": 0.5,
+            "expected_saving": -6.749805684875
+          },
+          {
+            "q": 1,
+            "expected_saving": -5.604635201850001
+          }
+        ]
+      }
+    },
+    {
+      "prefix_target_tokens": 16384,
+      "requested_progress": 0.5,
+      "tiers": [
+        "1"
+      ],
+      "delta_T_fault_to_verified": {
+        "metric": "fault_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 9.2098810797,
+          "median_restart_minus_outcomeserve": 9.264497696500001,
+          "bootstrap_ci95": [
+            8.98817241025,
+            9.437655301200001
+          ]
+        },
+        "all_run_count": 40,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "whole_task_saving_S": {
+        "metric": "task_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 6.523417285250001,
+          "median_restart_minus_outcomeserve": 6.5303381075,
+          "bootstrap_ci95": [
+            6.292107506450001,
+            6.7420019035
+          ]
+        },
+        "all_run_count": 40,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "secondary_first_new_token": {
+        "metric": "fault_to_first_new_token_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 0.08207213414999952,
+          "median_restart_minus_outcomeserve": 0.07742722699999938,
+          "bootstrap_ci95": [
+            -0.09088571745000067,
+            0.2621777332999997
+          ]
+        },
+        "all_run_count": 40,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "reset_seconds_restart": {
+        "restart": {
+          "n": 20,
+          "p95": 0.003049139
+        }
+      },
+      "p95_fault_to_verified": {
+        "outcomeserve": {
+          "n": 20,
+          "p95": 39.581381281
+        },
+        "restart": {
+          "n": 20,
+          "p95": 49.007354049
+        }
+      },
+      "resources": {
+        "resources.process_cpu_seconds": {
+          "metric": "resources.process_cpu_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 20,
+          "incomplete_pairs": [],
+          "excluded_pairs": [],
+          "superseded_attempts": [],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -4.022500000000002,
+            "median_restart_minus_outcomeserve": -3.995000000000001,
+            "bootstrap_ci95": [
+              -4.130500000000002,
+              -3.9120000000000017
+            ]
+          },
+          "all_run_count": 40,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.gpu_allocation_seconds": {
+          "metric": "resources.gpu_allocation_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 20,
+          "incomplete_pairs": [],
+          "excluded_pairs": [],
+          "superseded_attempts": [],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": 6.461485717150002,
+            "median_restart_minus_outcomeserve": 6.486777272000005,
+            "bootstrap_ci95": [
+              6.24080513995,
+              6.687754212300002
+            ]
+          },
+          "all_run_count": 40,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_summed_rss_bytes": {
+          "metric": "resources.peak_summed_rss_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 20,
+          "incomplete_pairs": [],
+          "excluded_pairs": [],
+          "superseded_attempts": [],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": 104868044.8,
+            "median_restart_minus_outcomeserve": 19537920.0,
+            "bootstrap_ci95": [
+              -579588300.8,
+              774387712
+            ]
+          },
+          "all_run_count": 40,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_gpu_memory_bytes": {
+          "metric": "resources.peak_gpu_memory_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 20,
+          "incomplete_pairs": [],
+          "excluded_pairs": [],
+          "superseded_attempts": [],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": 0,
+            "median_restart_minus_outcomeserve": 0.0,
+            "bootstrap_ci95": [
+              0,
+              0
+            ]
+          },
+          "all_run_count": 40,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        }
+      },
+      "outcomes": {
+        "outcomeserve": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        },
+        "restart": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        }
+      },
+      "superseded_attempts": [],
+      "break_even": {
+        "H": 7.8949761678999995,
+        "S": 6.523417285250001,
+        "break_even_q": 0.5475628192248545,
+        "assumptions": "at most one fault per task, same fault-position distribution; q is not an observed or hourly rate",
+        "source_metric": "whole-task task_to_verified_seconds, not fault_to_verified_seconds",
+        "curve": [
+          {
+            "q": 0,
+            "expected_saving": -7.8949761678999995
+          },
+          {
+            "q": 0.01,
+            "expected_saving": -7.750792233368499
+          },
+          {
+            "q": 0.1,
+            "expected_saving": -6.453136822585
+          },
+          {
+            "q": 0.5,
+            "expected_saving": -0.6857794413249994
+          },
+          {
+            "q": 1,
+            "expected_saving": 6.523417285250001
+          }
+        ]
+      }
+    },
+    {
+      "prefix_target_tokens": 16384,
+      "requested_progress": 0.9,
+      "tiers": [
+        "2"
+      ],
+      "delta_T_fault_to_verified": {
+        "metric": "fault_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 22.92993790335,
+          "median_restart_minus_outcomeserve": 23.0990956945,
+          "bootstrap_ci95": [
+            22.67408360785,
+            23.155672702
+          ]
+        },
+        "all_run_count": 43,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "whole_task_saving_S": {
+        "metric": "task_to_verified_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": 17.007491198900002,
+          "median_restart_minus_outcomeserve": 17.0535528285,
+          "bootstrap_ci95": [
+            16.647931870700003,
+            17.3799292192
+          ]
+        },
+        "all_run_count": 43,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "secondary_first_new_token": {
+        "metric": "fault_to_first_new_token_seconds",
+        "total_pairs": 20,
+        "complete_pairs": 20,
+        "incomplete_pairs": [],
+        "excluded_pairs": [],
+        "superseded_attempts": [
+          {
+            "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "restart",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          },
+          {
+            "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+            "method": "outcomeserve",
+            "attempt": 2,
+            "outcome": "COMPLETED"
+          }
+        ],
+        "estimate": {
+          "mean_restart_minus_outcomeserve": -0.19731350259999925,
+          "median_restart_minus_outcomeserve": -0.17512444599999988,
+          "bootstrap_ci95": [
+            -0.2973644582,
+            -0.10650965504999874
+          ]
+        },
+        "all_run_count": 43,
+        "failed_or_invalid_runs": 0,
+        "invalid_runs": 0,
+        "valid_failed_runs": 0,
+        "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+      },
+      "reset_seconds_restart": {
+        "restart": {
+          "n": 21,
+          "p95": 0.003055417
+        }
+      },
+      "p95_fault_to_verified": {
+        "outcomeserve": {
+          "n": 22,
+          "p95": 26.01531185
+        },
+        "restart": {
+          "n": 21,
+          "p95": 48.92860815
+        }
+      },
+      "resources": {
+        "resources.process_cpu_seconds": {
+          "metric": "resources.process_cpu_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 17,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -2.6952941176470575,
+            "median_restart_minus_outcomeserve": -2.75,
+            "bootstrap_ci95": [
+              -2.7935294117647054,
+              -2.5841176470588216
+            ]
+          },
+          "all_run_count": 43,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.gpu_allocation_seconds": {
+          "metric": "resources.gpu_allocation_seconds",
+          "total_pairs": 20,
+          "complete_pairs": 17,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": 16.906963705764703,
+            "median_restart_minus_outcomeserve": 17.061919853999996,
+            "bootstrap_ci95": [
+              16.47804584070588,
+              17.307096343
+            ]
+          },
+          "all_run_count": 43,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_summed_rss_bytes": {
+          "metric": "resources.peak_summed_rss_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 17,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": -682368060.2352941,
+            "median_restart_minus_outcomeserve": -239923200,
+            "bootstrap_ci95": [
+              -1247975544.4705882,
+              -131984203.29411764
+            ]
+          },
+          "all_run_count": 43,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        },
+        "resources.peak_gpu_memory_bytes": {
+          "metric": "resources.peak_gpu_memory_bytes",
+          "total_pairs": 20,
+          "complete_pairs": 17,
+          "incomplete_pairs": [],
+          "excluded_pairs": [
+            {
+              "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            },
+            {
+              "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "reason": "resource sampling incomplete"
+            }
+          ],
+          "superseded_attempts": [
+            {
+              "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "restart",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            },
+            {
+              "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+              "method": "outcomeserve",
+              "attempt": 2,
+              "outcome": "COMPLETED"
+            }
+          ],
+          "estimate": {
+            "mean_restart_minus_outcomeserve": 493447.5294117647,
+            "median_restart_minus_outcomeserve": 0,
+            "bootstrap_ci95": [
+              -1842718.1176470588,
+              2937554.8235294116
+            ]
+          },
+          "all_run_count": 43,
+          "failed_or_invalid_runs": 0,
+          "invalid_runs": 0,
+          "valid_failed_runs": 0,
+          "note": "invalid, failed or missing pairs suppress the estimate; positive difference favors OutcomeServe; no CI for a single pair; p95 is not a primary claim"
+        }
+      },
+      "outcomes": {
+        "outcomeserve": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        },
+        "restart": {
+          "COMPLETED": 20,
+          "ABSTAINED": 0,
+          "MODEL_ERROR": 0,
+          "RECOVERY_VIOLATION": 0,
+          "INFRASTRUCTURE_FAILURE": 0,
+          "INVALID": 0,
+          "reasons": {}
+        }
+      },
+      "superseded_attempts": [
+        {
+          "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+          "method": "outcomeserve",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        },
+        {
+          "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+          "method": "restart",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        },
+        {
+          "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+          "method": "outcomeserve",
+          "attempt": 2,
+          "outcome": "COMPLETED"
+        }
+      ],
+      "break_even": {
+        "H": 7.8949761678999995,
+        "S": 17.007491198900002,
+        "break_even_q": 0.3170359005640377,
+        "assumptions": "at most one fault per task, same fault-position distribution; q is not an observed or hourly rate",
+        "source_metric": "whole-task task_to_verified_seconds, not fault_to_verified_seconds",
+        "curve": [
+          {
+            "q": 0,
+            "expected_saving": -7.8949761678999995
+          },
+          {
+            "q": 0.01,
+            "expected_saving": -7.645951494231999
+          },
+          {
+            "q": 0.1,
+            "expected_saving": -5.40472943122
+          },
+          {
+            "q": 0.5,
+            "expected_saving": 4.556257515500001
+          },
+          {
+            "q": 1,
+            "expected_saving": 17.007491198900002
+          }
+        ]
+      }
+    }
+  ],
+  "tier_1H_precision": {
+    "diagnostic": "full 95% CI width of H against 0.25 x smallest Tier 1 whole-task S",
+    "smallest_tier1_S_seconds": 1.2350859727999999,
+    "threshold_seconds": 0.30877149319999997,
+    "H_ci95_width_seconds": {
+      "2048": 0.10275819035000011,
+      "8192": 0.43826016909999943,
+      "16384": 0.3031871645499997
+    },
+    "H_pairs": {
+      "2048": 20,
+      "8192": 20,
+      "16384": 20
+    },
+    "width_exceeds_threshold": true,
+    "note": "not a run recommendation: the execution-time rule and its one extension are recorded in docs/decisions.md"
+  },
+  "outcomes_all_runs": {
+    "outcomeserve": {
+      "COMPLETED": 240,
+      "ABSTAINED": 0,
+      "MODEL_ERROR": 0,
+      "RECOVERY_VIOLATION": 0,
+      "INFRASTRUCTURE_FAILURE": 0,
+      "INVALID": 0,
+      "reasons": {}
+    },
+    "restart": {
+      "COMPLETED": 240,
+      "ABSTAINED": 0,
+      "MODEL_ERROR": 0,
+      "RECOVERY_VIOLATION": 0,
+      "INFRASTRUCTURE_FAILURE": 0,
+      "INVALID": 0,
+      "reasons": {}
+    }
+  },
+  "pilot_runs_excluded": {
+    "outcomeserve": {
+      "COMPLETED": 2,
+      "ABSTAINED": 0,
+      "MODEL_ERROR": 0,
+      "RECOVERY_VIOLATION": 0,
+      "INFRASTRUCTURE_FAILURE": 0,
+      "INVALID": 0,
+      "reasons": {}
+    },
+    "restart": {
+      "COMPLETED": 1,
+      "ABSTAINED": 0,
+      "MODEL_ERROR": 0,
+      "RECOVERY_VIOLATION": 0,
+      "INFRASTRUCTURE_FAILURE": 0,
+      "INVALID": 0,
+      "reasons": {}
+    }
+  },
+  "superseded_attempts": [
+    {
+      "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+      "method": "outcomeserve",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s10:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+      "method": "outcomeserve",
+      "attempt": 3,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s17:gpu:L2048:p0.5:inference:DURING_GENERATION:apc-false:False",
+      "method": "outcomeserve",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s9:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+      "method": "restart",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s11:gpu:L8192:p0.5:inference:DURING_GENERATION:apc-false:False",
+      "method": "restart",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s6:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+      "method": "outcomeserve",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s10:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+      "method": "restart",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s16:gpu:L16384:p0.9:inference:DURING_GENERATION:apc-false:False",
+      "method": "outcomeserve",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s2:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+      "method": "restart",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s6:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+      "method": "outcomeserve",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s12:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+      "method": "restart",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s16:gpu:L2048:p0.9:inference:DURING_GENERATION:apc-false:False",
+      "method": "outcomeserve",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s9:gpu:L8192:p0.9:inference:DURING_GENERATION:apc-false:False",
+      "method": "restart",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    },
+    {
+      "pair_key": "s3:gpu:L2048:p0.1:inference:DURING_GENERATION:apc-false:False",
+      "method": "restart",
+      "attempt": 2,
+      "outcome": "COMPLETED"
+    }
+  ],
+  "note": "positive Delta T and S favor OutcomeServe; unmeasured cells are absent, never filled with predictions"
+}

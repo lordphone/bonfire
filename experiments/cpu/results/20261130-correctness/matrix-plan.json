@@ -1,0 +1,5114 @@
+{
+  "schema_version": "1.0.0",
+  "config": {
+    "steps": [
+      5,
+      10,
+      20
+    ],
+    "seeds": [
+      33,
+      34,
+      35
+    ],
+    "progress": 0.5
+  },
+  "cases": [
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 5,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 10,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 33,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 34,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "decrement",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "idempotent",
+      "fault_domain": "runner",
+      "boundary": "DURING_RECOVERY",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "DURING_GENERATION",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "PRE_DISPATCH",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "runner",
+      "boundary": "POST_CONTEXT_COMMIT",
+      "method": "transcript_checkpoint"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "outcomeserve"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "restart"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "naive_retry"
+    },
+    {
+      "steps": 20,
+      "seed": 35,
+      "progress": 0.5,
+      "fault_tool": "external",
+      "fault_domain": "tool_response",
+      "boundary": "POST_TOOL_COMMIT_PRE_RESULT_LOG",
+      "method": "transcript_checkpoint"
+    }
+  ],
+  "source_sha256": {
+    "analysis/__init__.py": "bad9d7e238febd69cd5047bcfae6c12e9aaf485a7cada2fe1dc57dc052a989fe",
+    "analysis/correctness.py": "9ab3ef920153f7422f9d4736ba73db7112587574f1124a9aafa90d2f191b9e48",
+    "analysis/costmodel/__init__.py": "2de8e933597378b7d7b168e14cac267168c5e2cdb36fd031f26c1fca6692293a",
+    "analysis/costmodel/__main__.py": "567073c0407c88f2c791a92fabe36cbcc2afc1f889dcaa81f7a8518d29293dce",
+    "analysis/pipeline/__init__.py": "2cd2eac7e3c2ece2d3a5a97aed891df5d1962422ba3fac857198f4e34e80c06c",
+    "analysis/report_data.py": "ffd11290444324405627115e373b27b174fbb2f61115a3262d63785fb0ecc069",
+    "analysis/runresult.py": "108a6d6ad45ccdf7700247e03f76748f7d3575a4b868708560bfc667fc57b550",
+    "experiments/cpu/__init__.py": "4c3bfe2a19bd028fa86b0347a73bf7a7229186f6c75f45f7103cb40ba821f83b",
+    "experiments/cpu/harness.py": "78f7006383fcdf12c20c2ea7b2c0c431ba10274cee3bb3423b085130d007c294",
+    "experiments/cpu/worker.py": "d4f9eafe0c4d2196c3cd785a655a1b8951a01f1157de661842b38ff99fdab5e3",
+    "outcomeserve/__init__.py": "4446184e80bdd175b6bfbc8ab680a4d916b717f0a50938f75e1502d15c0dc6f8",
+    "outcomeserve/context.py": "90d9076f4607b50635a2b34762554644b15e504a4d990da04313750ea21ed502",
+    "outcomeserve/contracts.py": "15c5bacaa225651961c3d0d427a1e5a0a54d6fb216079179246e1d9db0726a3b",
+    "outcomeserve/log/__init__.py": "cd95b7d8675ac527e11c53cfe0339360ccdf0b66dcd85f19205a3b69020f70a2",
+    "outcomeserve/measurement.py": "969ff88d956401cf7226fa6d62c9c13bb07edd5a2136dc253a7f7c34f09d5d8b",
+    "outcomeserve/processes.py": "7798b24e044b4df3437e636ba84b3694567b7e7985575bb911b92e419ae54a06",
+    "outcomeserve/runner/__init__.py": "681c32229880f4dbd9ea7efb48166712ef850c014b3e651727003d3d798bfcda",
+    "outcomeserve/runner/__main__.py": "89e5aec109cf11ae0962c68b6541eac4d3e3ef8d7b9899cfbe8fac06287429a3",
+    "outcomeserve/runner/recovering.py": "fff9099a9c06d0c6bfcc8a7e708aae833534893a76d12198c2004aef5a8fdb58",
+    "outcomeserve/serving/__init__.py": "aceb8c608bf14d6de0f1ff4035eab5dcd5bc8ee0faaf8bf61dd8ecf933af1fad",
+    "outcomeserve/serving/client.py": "92af4fb1406f2471ca83d88dbefa947caa6ed1316ffd6d1c8143bde8ce0c33a7",
+    "outcomeserve/serving/process.py": "3ef2f16ca152bd374e4f29a1aa386fd56c5e893e92dda796c22eef2b34f6ec34",
+    "outcomeserve/storage.py": "1181c3a047d7e0535c6e132e92928d35a1ffa1a540006daff18e703ccd3f8b46",
+    "outcomeserve/telemetry/__init__.py": "16983bfc88b95f866a82936af2d6d03246ceb6226ee2e1569a7331b8b76ec396",
+    "outcomeserve/telemetry/resources.py": "be7b3839587c90683ef5a14a5a31ba21dce4302828622093e86e85c34d2a0247",
+    "outcomeserve/tools/__init__.py": "8d9642209ceec6a4de4ff72fa71e1ea7382c9b0b93815c56c6fbba8d069b50b4",
+    "outcomeserve/tools/baselines.py": "0b9ec1777dee90f8dad843f7b3ee690b9829276e0dffa96cb6960e714895451f",
+    "outcomeserve/tools/client.py": "b2565fbbdd715d0dbb637a05337332a6e2f58a2e85a80771549daaf31765537d",
+    "outcomeserve/tools/server.py": "334c29209f5fc06327b9bf28306c8ede8aa18c730ebc5000f33171816de0f0bf",
+    "outcomeserve/verify/__init__.py": "cf8702af49b5e82417c4e9c66436e5980e1630da9c1b1b8cc7ca4bc3c7bb25bd",
+    "outcomeserve/verify/business.py": "98e2d6d471d21c38001363c807beb62dd42670639bc7968deafc1cbee00372c6",
+    "outcomeserve/verify/decisions.py": "0651e17ce58050e5eb525180b509ab4008e35abe57dfba0d9ad4e327e4a92b93",
+    "workloads/__init__.py": "1d733c8190f3c66146519891c8c63657126531fb9a7e73ce90ecc9acc24ff33f",
+    "workloads/exercise.py": "2c65623b3abd9e0357157a9bb00b493332bdc1c3f311d1d3223b32ebee6375d1",
+    "workloads/reset.py": "904c0e84cbb1cbc70389cf2e9d891c1ad808455fe2cc15f86948e5028f016a87",
+    "schemas/durable-log.schema.json": "a11150bc0de07cfb895bf09a72dc720c459f53156f9326312277f4954b1dcaff",
+    "schemas/environment-lock.schema.json": "b0070fc8ad2f73f344a911b45fdf467053374e0544577732ae013a63963b2215",
+    "schemas/fault-injection.schema.json": "0d63adb0f7c2841f5811dbe4f753441e7b4661b28898d349efb0f0dde9257e4f",
+    "schemas/inventory-workload.schema.json": "41492892d19a41d63f94ae3c65d15b2c6a67deb988cf811eb091ee2b1a2be05c",
+    "schemas/measurement-event.schema.json": "9d12fd80d0978e343f472c8270a39b0093f4140981c045a06937135a53e4b511",
+    "schemas/run-result.schema.json": "13f03018c04a1bec34afe6d5e260f9b40c5a937288326dc16bcefd7c2c92a868",
+    "schemas/telemetry-event.schema.json": "31f4540e1600d239f1b43e551e4986ce4ea6af02d11fbe7b0a914e55bba5adf5",
+    "schemas/tool-service.schema.json": "ef11ce64293992372a00c6f6889ce4467e2d47512860da6839826570b05e91a6",
+    "scripts/analyze_runs.py": "4882560450ed24ad230abab9ea2ebbaf4ecc694c6031844e77fadd15796fa0fb",
+    "scripts/build_run_result.py": "a13d8aa2d3056a40f3fb9837016fb42b0dafc3487a1176292f17c8fcc10d54b2",
+    "scripts/make_figures.py": "227fea3601638c7ebd5c96af23115dae204a1e663c41284d4c095047eba7fbfd",
+    "scripts/run_correctness_matrix.py": "4cd095165867271785e50abf637d1104f5523256fd93e1dc864cdb1a262933df",
+    "scripts/run_cpu_experiment.py": "fceaeb655c99a2364b2af90c80c386764dc4b31012a4fd4c4c047131fbf8e844",
+    "scripts/run_experiment_matrix.py": "0583fae1142633172be4c87e8c993eb5fbbb82166df3aea848c4807397db04e5",
+    "scripts/run_gpu_matrix.py": "bc8ee5871899c61a59949b2b48cd5c3b8f41bae86e3ee7ba6885f7fb20599b9c",
+    "scripts/run_gpu_pilot.py": "58b1817f8e511ac459d434e5c5a49434d6827c840463c75b7735fd569f8ad2b3",
+    "scripts/validate_infrastructure_contracts.py": "ec2da9b03687396795649e12568b6be98ee7854dd7b0885bb8c473dec928d6ca",
+    "scripts/validate_recovery_contracts.py": "480a806bf1d84407df0b7d7ac8b7d2fffe642d169e1480d4d5a95c105033c70e",
+    "scripts/verify_run.py": "171504d59ff9557900df571966a15a0618a7780977895310aef4892b7f600085",
+    "tests/fake_vllm.py": "0ee220cf239b252a7f835d7f09818a3740cd9bcd6674317537da5a19c207d57a",
+    "tests/test_correctness_cases.py": "545ea6e6b3766d5f5728334e766902a9ef5a2005fccdb073950c26f7356c2fa9",
+    "tests/test_costmodel.py": "cff31890a13a60862c882aeb19cf6aa5dafcd87caf8c714ccf51bc45a26978cb",
+    "tests/test_experiments.py": "921ea022304426ba13112bb06c58b0e668b9ab86922f64f7ea16816543e5576c",
+    "tests/test_gpu_handoff.py": "b624c2129c2b36ca595cb84d20918a5395784921a14c5fc202d3df618740a9df",
+    "tests/test_gpu_review_fixes.py": "1951141ee8651c493d21d1d867370cf289a3306509a52a28ae2d50575c4439e1",
+    "tests/test_infrastructure_contracts.py": "43e2c589636e91acf399da277913e350781b4d803800eae13dd45a5eb48ee0e4",
+    "tests/test_model_token_verification.py": "654d22d47091973a7d25462b3a5d66f88e3a7caf4b5ee0cac081a1476c57ef38",
+    "tests/test_recovery_contracts.py": "e926b925180d252d83bffe9e4b5e02d88063cf69133c0f7278c4ec20865d95ff",
+    "tests/test_report_data.py": "e541517ab176269f809472dd5016f8c7b4b3b9b829349eaa95f843c7e4992f55",
+    "tests/test_run_results.py": "69dce42511270277002bc8b6e4798aa439b3bdb750fbb96ef55192a840982c69",
+    "tests/test_transactional_runtime.py": "f4271743b3e2cdc3715259c78bdde07a14488c7a053a51a5aaeec0fa507e8aa7",
+    "tests/test_vllm_recovery.py": "49c36b5dadabe5251c02f2db6a0e5d5ce43f2060121762b2aa82d6b65eadad44",
+    "tests/test_workloads_and_verifier.py": "cbfc2ab6ecc0407c10baae295d1f3134439a360abd68f3b2d8fadb00307ba6d7",
+    "pyproject.toml": "7192c478283ff175beaee5788c86b6c4ad01bf9a241831a4ab299ca413657e88"
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "executable": "D:\\A\\bonfire\\.venv\\Scripts\\python.exe"
+}

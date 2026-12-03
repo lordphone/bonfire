@@ -94,7 +94,7 @@ def heatmap_figure(grid, output):
     ax.set_yticks(range(3), [f"{p // 1024}K" for p in PREFIXES])
     ax.set_xlabel("Completed fraction at fault")
     ax.set_ylabel("Prefix length")
-    ax.set_title("ΔT = restart − OutcomeServe, fault → verified completion (+ favors resume)", fontsize=6, color=INK2)
+    ax.set_title("ΔT = restart − OutcomeServe, fault → verified\n(positive favors resume)", fontsize=6, color=INK2)
     for side in ("left", "bottom"):
         ax.spines[side].set_visible(False)
     save(fig, output, "rq2-delta-t-heatmap")
@@ -102,15 +102,18 @@ def heatmap_figure(grid, output):
 
 def break_even_figure(lines, output):
     fig, ax = plt.subplots(figsize=(COLUMN, 2.2))
-    qs = [10 ** (-4 + 4 * i / 200) for i in range(201)]
-    for index, line in enumerate(sorted(lines, key=lambda l: (l["prefix"], l["progress"]))):
-        color = SERIES[index % len(SERIES)]
+    qs = [i / 200 for i in range(201)]
+    # Colour encodes prefix length, line style the completed fraction: nine distinct lines.
+    styles = {0.1: ":", 0.5: "--", 0.9: "-"}
+    for line in sorted(lines, key=lambda l: (l["prefix"], l["progress"])):
+        color = SERIES[PREFIXES.index(line["prefix"])] if line["prefix"] in PREFIXES else OTHER
         ax.plot(qs, [q * line["S"] - (1 - q) * line["H"] for q in qs], color=color, linewidth=1,
+                linestyle=styles.get(line["progress"], "-."),
                 label=f"{line['prefix'] // 1024}K, {int(line['progress'] * 100)}%")
-        if line["break_even_q"] is not None and line["break_even_q"] > 0:
-            ax.axvline(line["break_even_q"], color=color, linewidth=0.5, linestyle=":")
+        if line["break_even_q"] is not None and 0 < line["break_even_q"] <= 1:
+            ax.plot([line["break_even_q"]], [0], marker="o", markersize=2.5, color=color)
     ax.axhline(0, color=INK2, linewidth=0.5)
-    ax.set_xscale("log")
+    ax.set_xlim(0, 1)
     ax.set_xlabel("Assumed task-failure probability q (not a measured rate)")
     ax.set_ylabel("Expected saving per task (s)")
     ax.grid(color=GRID, linewidth=0.4)
@@ -156,6 +159,7 @@ def main(argv=None):
         heatmap_figure(data["gpu"]["heatmap"], args.output)
         break_even_figure(data["gpu"]["break_even"], args.output)
         (args.output / "rq2-resource-table.tex").write_text(data["gpu"].pop("resource_table"), encoding="utf-8")
+        (args.output / "rq2-latency-table.tex").write_text(data["gpu"].pop("latency_table"), encoding="utf-8")
     (args.output / "figures-data.json").write_text(json.dumps(finite(data), indent=2, sort_keys=True) + "\n",
                                                    encoding="utf-8")
     print(json.dumps({"output": str(args.output), "files": sorted(p.name for p in args.output.iterdir())}))

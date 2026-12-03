@@ -173,6 +173,10 @@
         "object",
         "null"
       ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
     }
   },
   "allOf": [
