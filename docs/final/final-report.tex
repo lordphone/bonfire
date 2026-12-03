@@ -377,13 +377,14 @@ For the scripted tool workflows we tested, crash-consistent recovery is mostly a
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Team Member Contributions}
 
-Ownership followed the proposal: Shirley owned the runtime, tool contract, vLLM integration and recovery; Lordphone process lifecycle, fault injection, resource measurement and benchmarks; Victoria durable logging, prefix reconstruction, verifiers and statistical analysis. Victoria wrote and integrated this report, building on Lordphone's draft of the GPU supervisor and RQ2 text; Shirley is responsible for the poster.
+Ownership followed the proposal: Shirley owned the runtime, tool contract, vLLM integration and recovery; Lordphone process lifecycle, fault injection, resource measurement and benchmarks; Victoria durable logging, prefix reconstruction, verifiers and statistical analysis. Victoria wrote and integrated this report, building on Lordphone's draft of the GPU supervisor and RQ2 text; Shirley made the poster.
 
 \textbf{Shirley Li.}
 \begin{itemize}
 \item Recovering runner: reconciliation, durable-prefix replay and abstention on real inference (\path{outcomeserve/runner/recovering.py}, \path{__main__.py}), lost-inference detection in \path{outcomeserve/serving/client.py}, and its tests with a fake vLLM server (\path{tests/test_vllm_recovery.py}, \path{tests/fake_vllm.py}).
 \item RQ3 cost model, v1 and v2 (\path{analysis/costmodel/}, \path{docs/reports/costmodel-v2.md}).
 \item Week~1 fault, telemetry and environment schemas (\path{schemas/}, \path{infra/environment.lock.json}); the preregistered GPU tiers and cut rule (\path{docs/decisions.md}); packaging and CI.
+\item The poster (\path{docs/poster/}): layout, figures, and checks of every number against the results.
 \end{itemize}
 
 \textbf{Lordphone Wen.}
@@ -397,7 +398,7 @@ Ownership followed the proposal: Shirley owned the runtime, tool contract, vLLM 
 \begin{itemize}
 \item Durable log, shared store and transactional tool service (\path{outcomeserve/log/}, \path{storage.py}, \path{outcomeserve/tools/}); strict token-ID vLLM client, context binding and resource monitor (\path{outcomeserve/serving/}, \path{context.py}, \path{telemetry/resources.py}).
 \item Business, protocol and decision oracles (\path{outcomeserve/verify/}), the CPU fault harness (\path{experiments/cpu/}), and the 558-run RQ1 matrix.
-\item Run-result contract, re-verification and paired analysis (\path{analysis/runresult.py}, \path{analysis/pipeline/}, \path{scripts/analyze_runs.py}, \path{scripts/rebuild_gpu_results.py}); all figures; the final GPU and cost-model analysis on one set of selected runs.
+\item Run-result contract, re-verification and paired analysis (\path{analysis/runresult.py}, \path{analysis/pipeline/}, \path{scripts/analyze_runs.py}, \path{scripts/rebuild_gpu_results.py}); all report figures; the final GPU and cost-model analysis on one set of selected runs.
 \item This report.
 \end{itemize}
 
