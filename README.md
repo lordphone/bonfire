@@ -1,6 +1,8 @@
 # OutcomeServe
 
-[Proposal](proposal/proposal.tex): persist tool intents, reconcile committed outcomes, and atomically advance context. Rebuild lost inference state from saved token IDs.
+[Final report](docs/final/final-report.tex) | [Poster](docs/poster/poster.pdf) | [Proposal](proposal/proposal.tex)
+
+OutcomeServe: persist tool intents, reconcile committed outcomes, and atomically advance context. Rebuild lost inference state from saved token IDs.
 
 | Directory | Purpose |
 | --- | --- |
