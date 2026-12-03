@@ -1,1 +1,1084 @@
-{"cells": [{"L": 2048, "f": 0.1, "dt": -0.9325535761000001, "ci": [-1.0775925233499999, -0.7962430820500004], "S": -1.0438576421999999, "q": null, "n": 20}, {"L": 2048, "f": 0.5, "dt": 1.7136682894499997, "ci": [1.5551006915999999, 1.86714559535], "S": 1.2350859727999999, "q": 0.5642566400055843, "n": 20}, {"L": 2048, "f": 0.9, "dt": 5.01388944995, "ci": [4.9114104541, 5.1208237180000005], "S": 3.8278176137499997, "q": 0.2946931089000954, "n": 20}, {"L": 8192, "f": 0.1, "dt": -2.76845674325, "ci": [-2.8932465507, -2.6304479269999996], "S": -3.061064852749999, "q": null, "n": 20}, {"L": 8192, "f": 0.5, "dt": 3.6661863874000002, "ci": [3.4884731148500006, 3.8342819957], "S": 2.3347659413499993, "q": 0.6539250387690567, "n": 20}, {"L": 8192, "f": 0.9, "dt": 11.0119140357, "ci": [10.91205299735, 11.1197802499], "S": 7.6364224255, "q": 0.3661706540786189, "n": 20}, {"L": 16384, "f": 0.1, "dt": -5.049156649899999, "ci": [-5.2507354726, -4.848041047899998], "S": -5.604635201850001, "q": null, "n": 20}, {"L": 16384, "f": 0.5, "dt": 9.2098810797, "ci": [8.98817241025, 9.437655301200001], "S": 6.523417285250001, "q": 0.5475628192248545, "n": 20}, {"L": 16384, "f": 0.9, "dt": 22.92993790335, "ci": [22.67408360785, 23.155672702], "S": 17.007491198900002, "q": 0.3170359005640377, "n": 20}], "H": {"2048": {"H": 1.5993484356, "ci": [1.5504180482999999, 1.65317623865], "restart": 6.38114284835, "pct": 25.06366764714491}, "8192": {"H": 4.4116508842, "ci": [4.1992077209500005, 4.63746789005], "restart": 13.8664106004, "pct": 31.81537754314544}, "16384": {"H": 7.8949761678999995, "ci": [7.75574999975, 8.0589371643], "restart": 28.6310281075, "pct": 27.574895802752824}}, "rq1": {"outcomeserve": {"completed": 126, "dup": 0, "n": 153, "abstained": 27}, "restart": {"unsafe": 126, "dup": 270, "n": 135, "completed": 9}, "naive_retry": {"completed": 72, "dup": 54, "n": 135, "unsafe": 63}, "transcript_checkpoint": {"completed": 90, "dup": 36, "n": 135, "unsafe": 45}}, "anatomy": {"restart": [19.8568181892, 21.1917514284, 48.48011107895], "outcomeserve": [19.93830698725, 21.389064931, 25.5501731756]}, "tools": {"outcomeserve|decrement": [54, 54], "restart|decrement": [0, 45], "naive_retry|decrement": [18, 45], "transcript_checkpoint|decrement": [27, 45], "outcomeserve|idempotent": [54, 54], "restart|idempotent": [9, 45], "naive_retry|idempotent": [45, 45], "transcript_checkpoint|idempotent": [45, 45], "outcomeserve|external": [45, 45], "restart|external": [0, 45], "naive_retry|external": [9, 45], "transcript_checkpoint|external": [18, 45]}, "model": [{"cell": "p2k-f10", "measured_delta_t": -0.9325535761000001, "v1_delta_t": 0.46841439978541605, "v2_delta_t": -1.0410507109577274, "measured_S": -1.0438576421999999, "v2_S": -1.1741358705875582}, {"cell": "p2k-f50", "measured_delta_t": 1.7136682894499997, "v1_delta_t": 2.8903927841192956, "v2_delta_t": 1.982534683912068, "measured_S": 1.2350859727999999, "v2_S": 1.2478425137463214}, {"cell": "p2k-f90", "measured_delta_t": 5.01388944995, "v1_delta_t": 5.584104760724621, "v2_delta_t": 5.388679866279857, "measured_S": 3.8278176137499997, "v2_S": 3.9415544903516473}, {"cell": "p8k-f10", "measured_delta_t": -2.76845674325, "v1_delta_t": 0.8592309177849411, "v2_delta_t": -3.0743818556350933, "measured_S": -3.061064852749999, "v2_S": -3.4768167555623566}, {"cell": "p8k-f50", "measured_delta_t": 3.6661863874000002, "v1_delta_t": 6.32566537163401, "v2_delta_t": 4.07105856993962, "measured_S": 2.3347659413499993, "v2_S": 1.989617698286711}, {"cell": "p8k-f90", "measured_delta_t": 11.0119140357, "v1_delta_t": 12.15633819677936, "v2_delta_t": 11.691563562037164, "measured_S": 7.6364224255, "v2_S": 7.820290523432062}, {"cell": "p16k-f10", "measured_delta_t": -5.049156649899999, "v1_delta_t": 1.5613860302345846, "v2_delta_t": -5.604423626754638, "measured_S": -5.604635201850001, "v2_S": -6.365991513745144}, {"cell": "p16k-f50", "measured_delta_t": 9.2098810797, "v1_delta_t": 12.478009382453601, "v2_delta_t": 8.427737645442996, "measured_S": 6.523417285250001, "v2_S": 4.550631838473872}, {"cell": "p16k-f90", "measured_delta_t": 22.92993790335, "v1_delta_t": 23.86232661311269, "v2_delta_t": 23.03841899130725, "measured_S": 17.007491198900002, "v2_S": 15.93494906913296}], "mae": {"v1_delta_t": 2.3767286978142796, "v2_delta_t": 0.3987213628867136, "v2_S": 0.5564693086868389, "v2_logging_before_fault": 0.49692529961033105}, "matrix": {"outcomeserve|decrement|DURING_GENERATION": [9, 9, 0], "restart|decrement|DURING_GENERATION": [0, 9, 18], "naive_retry|decrement|DURING_GENERATION": [9, 9, 0], "transcript_checkpoint|decrement|DURING_GENERATION": [9, 9, 0], "outcomeserve|decrement|PRE_DISPATCH": [9, 9, 0], "restart|decrement|PRE_DISPATCH": [0, 9, 18], "naive_retry|decrement|PRE_DISPATCH": [9, 9, 0], "transcript_checkpoint|decrement|PRE_DISPATCH": [9, 9, 0], "outcomeserve|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": [9, 9, 0], "restart|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": [0, 9, 27], "naive_retry|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": [0, 9, 9], "transcript_checkpoint|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": [0, 9, 9], "outcomeserve|decrement|POST_CONTEXT_COMMIT": [9, 9, 0], "restart|decrement|POST_CONTEXT_COMMIT": [0, 9, 21], "naive_retry|decrement|POST_CONTEXT_COMMIT": [0, 9, 9], "transcript_checkpoint|decrement|POST_CONTEXT_COMMIT": [9, 9, 0], "outcomeserve|decrement|ACK_LOST": [9, 9, 0], "restart|decrement|ACK_LOST": [0, 9, 9], "naive_retry|decrement|ACK_LOST": [0, 9, 9], "transcript_checkpoint|decrement|ACK_LOST": [0, 9, 9], "outcomeserve|decrement|DURING_RECOVERY": [9, 9, 0], "outcomeserve|idempotent|DURING_GENERATION": [9, 9, 0], "restart|idempotent|DURING_GENERATION": [0, 9, 21], "naive_retry|idempotent|DURING_GENERATION": [9, 9, 0], "transcript_checkpoint|idempotent|DURING_GENERATION": [9, 9, 0], "outcomeserve|idempotent|PRE_DISPATCH": [9, 9, 0], "restart|idempotent|PRE_DISPATCH": [0, 9, 21], "naive_retry|idempotent|PRE_DISPATCH": [9, 9, 0], "transcript_checkpoint|idempotent|PRE_DISPATCH": [9, 9, 0], "outcomeserve|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": [9, 9, 0], "restart|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": [0, 9, 21], "naive_retry|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": [9, 9, 0], "transcript_checkpoint|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": [9, 9, 0], "outcomeserve|idempotent|POST_CONTEXT_COMMIT": [9, 9, 0], "restart|idempotent|POST_CONTEXT_COMMIT": [0, 9, 21], "naive_retry|idempotent|POST_CONTEXT_COMMIT": [9, 9, 0], "transcript_checkpoint|idempotent|POST_CONTEXT_COMMIT": [9, 9, 0], "outcomeserve|idempotent|ACK_LOST": [9, 9, 0], "restart|idempotent|ACK_LOST": [9, 9, 0], "naive_retry|idempotent|ACK_LOST": [9, 9, 0], "transcript_checkpoint|idempotent|ACK_LOST": [9, 9, 0], "outcomeserve|idempotent|DURING_RECOVERY": [9, 9, 0], "outcomeserve|external|DURING_GENERATION": [9, 9, 0], "restart|external|DURING_GENERATION": [0, 9, 18], "naive_retry|external|DURING_GENERATION": [9, 9, 0], "transcript_checkpoint|external|DURING_GENERATION": [9, 9, 0], "outcomeserve|external|PRE_DISPATCH": [9, 9, 0], "restart|external|PRE_DISPATCH": [0, 9, 18], "naive_retry|external|PRE_DISPATCH": [0, 9, 0], "transcript_checkpoint|external|PRE_DISPATCH": [0, 9, 0], "outcomeserve|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": [9, 9, 0], "restart|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": [0, 9, 27], "naive_retry|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": [0, 9, 9], "transcript_checkpoint|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": [0, 9, 9], "outcomeserve|external|POST_CONTEXT_COMMIT": [9, 9, 0], "restart|external|POST_CONTEXT_COMMIT": [0, 9, 21], "naive_retry|external|POST_CONTEXT_COMMIT": [0, 9, 9], "transcript_checkpoint|external|POST_CONTEXT_COMMIT": [9, 9, 0], "outcomeserve|external|ACK_LOST": [9, 9, 0], "restart|external|ACK_LOST": [0, 9, 9], "naive_retry|external|ACK_LOST": [0, 9, 9], "transcript_checkpoint|external|ACK_LOST": [0, 9, 9]}, "box": {"p16k-f50|outcomeserve": [38.540117222, 39.153363571, 38.553605392, 39.192697341, 39.141113127, 38.420742379, 38.69228073, 39.581381281, 38.687528467, 38.639464634, 38.512150955, 39.836805153, 38.757997079, 38.640458419, 38.527298803, 38.555968711, 38.594388808, 38.494390084, 38.938791018, 38.49446723], "p16k-f50|restart": [47.851956629, 49.007354049, 47.657078627, 47.807954477, 47.708845317, 48.20305168, 47.457615621, 48.204140672, 48.158215556, 49.160093543, 47.752050395, 47.706566961, 48.209591401, 48.012949926, 47.794131656, 47.994214621, 47.7080449, 48.000894179, 48.001252018, 47.75662977], "p2k-f50|outcomeserve": [24.1740284, 24.063989397, 23.863984736, 24.322570379, 24.10916384, 23.912153312, 23.711257755, 24.161941551, 23.86356111, 23.711132139, 23.959419698, 23.910749981, 24.01576766, 23.717994703, 24.311235003, 24.467457222, 24.512163693, 24.267683232, 23.913628779, 23.910641476], "p2k-f50|restart": [26.122545811, 25.969191522, 25.966269535, 25.953668132, 25.568316399, 25.668174198, 26.168438576, 25.520348787, 25.820049464, 25.516562286, 25.968695114, 25.570506322, 25.76742285, 25.664082914, 25.567742248, 25.517896896, 25.715268255, 25.469757971, 25.921365885, 25.71758669], "p8k-f50|outcomeserve": [29.281772013, 30.939880297, 29.024720456, 29.025936744, 29.21551268, 29.456458428, 29.288067534, 29.620547025, 29.265567329, 29.020706117, 29.725098219, 29.664327461, 29.473206075, 29.255385731, 29.517707745, 29.476147499, 29.518620486, 29.670307088, 29.482601048, 29.265043993], "p8k-f50|restart": [33.778874862, 33.29911047, 32.947400766, 33.048957187, 33.145994978, 33.045777629, 33.145544137, 33.195890987, 32.943949207, 32.798076427, 33.097752815, 33.444463754, 33.148860767, 32.890415405, 33.124976786, 33.297637305, 32.867429704, 33.146993285, 32.899791635, 33.24344361], "p16k-f90|outcomeserve": [25.604190467, 25.412008365, 25.41103268, 25.216154841, 25.206776889, 25.603589637, 25.643458388, 25.812432372, 25.407780964, 26.036652643, 25.186939743, 25.192608169, 25.806148152, 25.582034066, 25.393948432, 25.830147074, 26.01531185, 25.215642173, 25.577379416, 25.849227191], "p16k-f90|restart": [49.082107048, 48.771539968, 48.877381854, 48.66332815, 48.596701335, 48.674800883, 48.526638206, 47.626502871, 48.720851698, 47.917833665, 48.166870156, 47.650811504, 48.675755659, 48.717939154, 48.520928575, 48.171953637, 48.812038169, 48.774232782, 48.92860815, 47.725398115], "p2k-f90|outcomeserve": [21.272887847, 21.258673645, 21.261726663, 21.053829934, 21.454159478, 21.46398357, 21.253374199, 21.263293297, 21.258645445, 21.25658394, 21.255912026, 21.361404717, 21.061786899, 21.654509067, 21.060493278, 21.317542058, 21.056261211, 21.255256182, 21.354614841, 21.359490215], "p2k-f90|restart": [26.621476672, 26.423964407, 26.017140403, 26.286549575, 26.174003331, 26.402082904, 26.218972471, 26.370943709, 26.427579758, 26.172931566, 26.318838187, 26.173535895, 26.620724126, 26.421202517, 26.119332386, 26.353556596, 26.419132601, 26.176085111, 26.123067231, 25.971098065], "p8k-f90|outcomeserve": [22.662326591, 22.86383287, 22.697065918, 22.85789942, 22.754751806, 22.701878114, 22.649407201, 22.857119372, 22.897698529, 22.977308943, 22.708457156, 22.844022579, 22.72463484, 23.113419205, 22.666873078, 22.653593895, 22.846300887, 23.071179289, 22.880208189, 22.862768604], "p8k-f90|restart": [33.584146439, 33.702524577, 34.062720279, 34.160678866, 33.707325288, 33.700578086, 34.057518488, 33.492235773, 33.708097537, 33.732632545, 33.954320677, 33.554861656, 34.005453773, 34.047874857, 33.757853508, 33.949742833, 34.10399816, 34.003251427, 33.634905451, 33.60830698], "p16k-f10|outcomeserve": [53.28540428, 53.676870882, 53.813992809, 52.899578735, 53.536022376, 53.772559923, 53.727500803, 52.814363795, 53.774158013, 53.583046438, 53.816447534, 53.543610136, 52.603277038, 53.769403624, 53.578061778, 53.609690347, 53.612672103, 53.999102031, 53.855346247, 53.606174847], "p16k-f10|restart": [48.818633721, 48.415996894, 47.700628444, 47.865134403, 48.565646155, 48.47869915, 48.684713289, 48.936358154, 48.683423792, 48.983186979, 48.641990325, 47.663373961, 47.572249025, 48.383276082, 48.686840124, 48.882813321, 48.692914193, 48.619897975, 48.830869934, 48.78750482], "p2k-f10|outcomeserve": [27.486095561, 27.072284854, 27.018808741, 27.064746302, 27.27308759, 27.02352398, 26.966045052, 27.268840399, 27.226338069, 27.427716875, 27.270525546, 27.476575872, 27.228127841, 27.222204821, 27.217874144, 27.621046793, 27.266372707, 27.172169272, 27.178339839, 27.27397638], "p2k-f10|restart": [26.570248973, 26.624070119, 26.376014834, 26.572430667, 26.575042442, 26.575816037, 26.426066835, 26.172100988, 26.071710125, 25.920997604, 25.920524669, 26.471709729, 26.175415116, 26.172486102, 25.970555657, 26.321884988, 26.324466486, 26.521325915, 26.319558493, 26.021203337], "p8k-f10|outcomeserve": [36.641130759, 36.422156754, 36.707952858, 36.343567215, 36.450477806, 36.393420047, 36.850086143, 36.553249001, 36.597812145, 36.346814814, 36.889917643, 36.406698511, 37.103468462, 36.910861209, 36.410100682, 36.656192115, 36.652174972, 36.444659145, 36.894707752, 36.588170203], "p8k-f10|restart": [34.113102562, 33.787139011, 33.656460811, 33.609723776, 33.508413657, 33.805340974, 33.754634708, 33.708959854, 33.807378857, 33.646519729, 34.061826092, 33.976113636, 33.757359183, 33.811773373, 33.756284513, 34.821776914, 33.87778418, 33.769621162, 34.107399321, 33.556871058]}, "verdict": {"outcomeserve|decrement|DURING_GENERATION": "ok", "restart|decrement|DURING_GENERATION": "bad", "naive_retry|decrement|DURING_GENERATION": "ok", "transcript_checkpoint|decrement|DURING_GENERATION": "ok", "outcomeserve|decrement|PRE_DISPATCH": "ok", "restart|decrement|PRE_DISPATCH": "bad", "naive_retry|decrement|PRE_DISPATCH": "ok", "transcript_checkpoint|decrement|PRE_DISPATCH": "ok", "outcomeserve|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": "ok", "restart|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad", "naive_retry|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad", "transcript_checkpoint|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad", "outcomeserve|decrement|POST_CONTEXT_COMMIT": "ok", "restart|decrement|POST_CONTEXT_COMMIT": "bad", "naive_retry|decrement|POST_CONTEXT_COMMIT": "bad", "transcript_checkpoint|decrement|POST_CONTEXT_COMMIT": "ok", "outcomeserve|decrement|ACK_LOST": "ok", "restart|decrement|ACK_LOST": "bad", "naive_retry|decrement|ACK_LOST": "bad", "transcript_checkpoint|decrement|ACK_LOST": "bad", "outcomeserve|decrement|DURING_RECOVERY": "ok", "outcomeserve|idempotent|DURING_GENERATION": "ok", "restart|idempotent|DURING_GENERATION": "bad", "naive_retry|idempotent|DURING_GENERATION": "ok", "transcript_checkpoint|idempotent|DURING_GENERATION": "ok", "outcomeserve|idempotent|PRE_DISPATCH": "ok", "restart|idempotent|PRE_DISPATCH": "bad", "naive_retry|idempotent|PRE_DISPATCH": "ok", "transcript_checkpoint|idempotent|PRE_DISPATCH": "ok", "outcomeserve|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": "ok", "restart|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad", "naive_retry|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": "ok", "transcript_checkpoint|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": "ok", "outcomeserve|idempotent|POST_CONTEXT_COMMIT": "ok", "restart|idempotent|POST_CONTEXT_COMMIT": "bad", "naive_retry|idempotent|POST_CONTEXT_COMMIT": "ok", "transcript_checkpoint|idempotent|POST_CONTEXT_COMMIT": "ok", "outcomeserve|idempotent|ACK_LOST": "ok", "restart|idempotent|ACK_LOST": "ok", "naive_retry|idempotent|ACK_LOST": "ok", "transcript_checkpoint|idempotent|ACK_LOST": "ok", "outcomeserve|idempotent|DURING_RECOVERY": "ok", "outcomeserve|external|DURING_GENERATION": "ok", "restart|external|DURING_GENERATION": "bad", "naive_retry|external|DURING_GENERATION": "ok", "transcript_checkpoint|external|DURING_GENERATION": "ok", "outcomeserve|external|PRE_DISPATCH": "stop", "restart|external|PRE_DISPATCH": "bad", "naive_retry|external|PRE_DISPATCH": "bad", "transcript_checkpoint|external|PRE_DISPATCH": "bad", "outcomeserve|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": "stop", "restart|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad", "naive_retry|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad", "transcript_checkpoint|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad", "outcomeserve|external|POST_CONTEXT_COMMIT": "ok", "restart|external|POST_CONTEXT_COMMIT": "bad", "naive_retry|external|POST_CONTEXT_COMMIT": "bad", "transcript_checkpoint|external|POST_CONTEXT_COMMIT": "ok", "outcomeserve|external|ACK_LOST": "stop", "restart|external|ACK_LOST": "bad", "naive_retry|external|ACK_LOST": "bad", "transcript_checkpoint|external|ACK_LOST": "bad"}}
+{
+ "H": {
+  "16384": {
+   "H": 7.8949761678999995,
+   "ci": [
+    7.75574999975,
+    8.0589371643
+   ],
+   "pct": 27.574895802752824,
+   "restart": 28.6310281075
+  },
+  "2048": {
+   "H": 1.5993484356,
+   "ci": [
+    1.5504180482999999,
+    1.65317623865
+   ],
+   "pct": 25.06366764714491,
+   "restart": 6.38114284835
+  },
+  "8192": {
+   "H": 4.4116508842,
+   "ci": [
+    4.1992077209500005,
+    4.63746789005
+   ],
+   "pct": 31.81537754314544,
+   "restart": 13.8664106004
+  }
+ },
+ "anatomy": {
+  "outcomeserve": [
+   20.101,
+   21.549,
+   25.604
+  ],
+  "restart": [
+   19.737,
+   21.166,
+   48.675
+  ]
+ },
+ "anatomy_note": "16K/90% seed 6, the selected pair closest to the median; docs/final/figures/report-figures-data.json rq2_trace",
+ "box": {
+  "p16k-f10|outcomeserve": [
+   53.28540428,
+   53.676870882,
+   53.813992809,
+   52.899578735,
+   53.536022376,
+   53.772559923,
+   53.727500803,
+   52.814363795,
+   53.774158013,
+   53.583046438,
+   53.816447534,
+   53.543610136,
+   52.603277038,
+   53.769403624,
+   53.578061778,
+   53.609690347,
+   53.612672103,
+   53.999102031,
+   53.855346247,
+   53.606174847
+  ],
+  "p16k-f10|restart": [
+   48.818633721,
+   48.415996894,
+   47.700628444,
+   47.865134403,
+   48.565646155,
+   48.47869915,
+   48.684713289,
+   48.936358154,
+   48.683423792,
+   48.983186979,
+   48.641990325,
+   47.663373961,
+   47.572249025,
+   48.383276082,
+   48.686840124,
+   48.882813321,
+   48.692914193,
+   48.619897975,
+   48.830869934,
+   48.78750482
+  ],
+  "p16k-f50|outcomeserve": [
+   38.540117222,
+   39.153363571,
+   38.553605392,
+   39.192697341,
+   39.141113127,
+   38.420742379,
+   38.69228073,
+   39.581381281,
+   38.687528467,
+   38.639464634,
+   38.512150955,
+   39.836805153,
+   38.757997079,
+   38.640458419,
+   38.527298803,
+   38.555968711,
+   38.594388808,
+   38.494390084,
+   38.938791018,
+   38.49446723
+  ],
+  "p16k-f50|restart": [
+   47.851956629,
+   49.007354049,
+   47.657078627,
+   47.807954477,
+   47.708845317,
+   48.20305168,
+   47.457615621,
+   48.204140672,
+   48.158215556,
+   49.160093543,
+   47.752050395,
+   47.706566961,
+   48.209591401,
+   48.012949926,
+   47.794131656,
+   47.994214621,
+   47.7080449,
+   48.000894179,
+   48.001252018,
+   47.75662977
+  ],
+  "p16k-f90|outcomeserve": [
+   25.604190467,
+   25.412008365,
+   25.41103268,
+   25.216154841,
+   25.206776889,
+   25.603589637,
+   25.643458388,
+   25.812432372,
+   25.407780964,
+   26.036652643,
+   25.186939743,
+   25.192608169,
+   25.806148152,
+   25.582034066,
+   25.393948432,
+   25.830147074,
+   26.01531185,
+   25.215642173,
+   25.577379416,
+   25.849227191
+  ],
+  "p16k-f90|restart": [
+   49.082107048,
+   48.771539968,
+   48.877381854,
+   48.66332815,
+   48.596701335,
+   48.674800883,
+   48.526638206,
+   47.626502871,
+   48.720851698,
+   47.917833665,
+   48.166870156,
+   47.650811504,
+   48.675755659,
+   48.717939154,
+   48.520928575,
+   48.171953637,
+   48.812038169,
+   48.774232782,
+   48.92860815,
+   47.725398115
+  ],
+  "p2k-f10|outcomeserve": [
+   27.486095561,
+   27.072284854,
+   27.018808741,
+   27.064746302,
+   27.27308759,
+   27.02352398,
+   26.966045052,
+   27.268840399,
+   27.226338069,
+   27.427716875,
+   27.270525546,
+   27.476575872,
+   27.228127841,
+   27.222204821,
+   27.217874144,
+   27.621046793,
+   27.266372707,
+   27.172169272,
+   27.178339839,
+   27.27397638
+  ],
+  "p2k-f10|restart": [
+   26.570248973,
+   26.624070119,
+   26.376014834,
+   26.572430667,
+   26.575042442,
+   26.575816037,
+   26.426066835,
+   26.172100988,
+   26.071710125,
+   25.920997604,
+   25.920524669,
+   26.471709729,
+   26.175415116,
+   26.172486102,
+   25.970555657,
+   26.321884988,
+   26.324466486,
+   26.521325915,
+   26.319558493,
+   26.021203337
+  ],
+  "p2k-f50|outcomeserve": [
+   24.1740284,
+   24.063989397,
+   23.863984736,
+   24.322570379,
+   24.10916384,
+   23.912153312,
+   23.711257755,
+   24.161941551,
+   23.86356111,
+   23.711132139,
+   23.959419698,
+   23.910749981,
+   24.01576766,
+   23.717994703,
+   24.311235003,
+   24.467457222,
+   24.512163693,
+   24.267683232,
+   23.913628779,
+   23.910641476
+  ],
+  "p2k-f50|restart": [
+   26.122545811,
+   25.969191522,
+   25.966269535,
+   25.953668132,
+   25.568316399,
+   25.668174198,
+   26.168438576,
+   25.520348787,
+   25.820049464,
+   25.516562286,
+   25.968695114,
+   25.570506322,
+   25.76742285,
+   25.664082914,
+   25.567742248,
+   25.517896896,
+   25.715268255,
+   25.469757971,
+   25.921365885,
+   25.71758669
+  ],
+  "p2k-f90|outcomeserve": [
+   21.272887847,
+   21.258673645,
+   21.261726663,
+   21.053829934,
+   21.454159478,
+   21.46398357,
+   21.253374199,
+   21.263293297,
+   21.258645445,
+   21.25658394,
+   21.255912026,
+   21.361404717,
+   21.061786899,
+   21.654509067,
+   21.060493278,
+   21.317542058,
+   21.056261211,
+   21.255256182,
+   21.354614841,
+   21.359490215
+  ],
+  "p2k-f90|restart": [
+   26.621476672,
+   26.423964407,
+   26.017140403,
+   26.286549575,
+   26.174003331,
+   26.402082904,
+   26.218972471,
+   26.370943709,
+   26.427579758,
+   26.172931566,
+   26.318838187,
+   26.173535895,
+   26.620724126,
+   26.421202517,
+   26.119332386,
+   26.353556596,
+   26.419132601,
+   26.176085111,
+   26.123067231,
+   25.971098065
+  ],
+  "p8k-f10|outcomeserve": [
+   36.641130759,
+   36.422156754,
+   36.707952858,
+   36.343567215,
+   36.450477806,
+   36.393420047,
+   36.850086143,
+   36.553249001,
+   36.597812145,
+   36.346814814,
+   36.889917643,
+   36.406698511,
+   37.103468462,
+   36.910861209,
+   36.410100682,
+   36.656192115,
+   36.652174972,
+   36.444659145,
+   36.894707752,
+   36.588170203
+  ],
+  "p8k-f10|restart": [
+   34.113102562,
+   33.787139011,
+   33.656460811,
+   33.609723776,
+   33.508413657,
+   33.805340974,
+   33.754634708,
+   33.708959854,
+   33.807378857,
+   33.646519729,
+   34.061826092,
+   33.976113636,
+   33.757359183,
+   33.811773373,
+   33.756284513,
+   34.821776914,
+   33.87778418,
+   33.769621162,
+   34.107399321,
+   33.556871058
+  ],
+  "p8k-f50|outcomeserve": [
+   29.281772013,
+   30.939880297,
+   29.024720456,
+   29.025936744,
+   29.21551268,
+   29.456458428,
+   29.288067534,
+   29.620547025,
+   29.265567329,
+   29.020706117,
+   29.725098219,
+   29.664327461,
+   29.473206075,
+   29.255385731,
+   29.517707745,
+   29.476147499,
+   29.518620486,
+   29.670307088,
+   29.482601048,
+   29.265043993
+  ],
+  "p8k-f50|restart": [
+   33.778874862,
+   33.29911047,
+   32.947400766,
+   33.048957187,
+   33.145994978,
+   33.045777629,
+   33.145544137,
+   33.195890987,
+   32.943949207,
+   32.798076427,
+   33.097752815,
+   33.444463754,
+   33.148860767,
+   32.890415405,
+   33.124976786,
+   33.297637305,
+   32.867429704,
+   33.146993285,
+   32.899791635,
+   33.24344361
+  ],
+  "p8k-f90|outcomeserve": [
+   22.662326591,
+   22.86383287,
+   22.697065918,
+   22.85789942,
+   22.754751806,
+   22.701878114,
+   22.649407201,
+   22.857119372,
+   22.897698529,
+   22.977308943,
+   22.708457156,
+   22.844022579,
+   22.72463484,
+   23.113419205,
+   22.666873078,
+   22.653593895,
+   22.846300887,
+   23.071179289,
+   22.880208189,
+   22.862768604
+  ],
+  "p8k-f90|restart": [
+   33.584146439,
+   33.702524577,
+   34.062720279,
+   34.160678866,
+   33.707325288,
+   33.700578086,
+   34.057518488,
+   33.492235773,
+   33.708097537,
+   33.732632545,
+   33.954320677,
+   33.554861656,
+   34.005453773,
+   34.047874857,
+   33.757853508,
+   33.949742833,
+   34.10399816,
+   34.003251427,
+   33.634905451,
+   33.60830698
+  ]
+ },
+ "cells": [
+  {
+   "L": 2048,
+   "S": -1.0438576421999999,
+   "ci": [
+    -1.0775925233499999,
+    -0.7962430820500004
+   ],
+   "dt": -0.9325535761000001,
+   "f": 0.1,
+   "n": 20,
+   "q": null
+  },
+  {
+   "L": 2048,
+   "S": 1.2350859727999999,
+   "ci": [
+    1.5551006915999999,
+    1.86714559535
+   ],
+   "dt": 1.7136682894499997,
+   "f": 0.5,
+   "n": 20,
+   "q": 0.5642566400055843
+  },
+  {
+   "L": 2048,
+   "S": 3.8278176137499997,
+   "ci": [
+    4.9114104541,
+    5.1208237180000005
+   ],
+   "dt": 5.01388944995,
+   "f": 0.9,
+   "n": 20,
+   "q": 0.2946931089000954
+  },
+  {
+   "L": 8192,
+   "S": -3.061064852749999,
+   "ci": [
+    -2.8932465507,
+    -2.6304479269999996
+   ],
+   "dt": -2.76845674325,
+   "f": 0.1,
+   "n": 20,
+   "q": null
+  },
+  {
+   "L": 8192,
+   "S": 2.3347659413499993,
+   "ci": [
+    3.4884731148500006,
+    3.8342819957
+   ],
+   "dt": 3.6661863874000002,
+   "f": 0.5,
+   "n": 20,
+   "q": 0.6539250387690567
+  },
+  {
+   "L": 8192,
+   "S": 7.6364224255,
+   "ci": [
+    10.91205299735,
+    11.1197802499
+   ],
+   "dt": 11.0119140357,
+   "f": 0.9,
+   "n": 20,
+   "q": 0.3661706540786189
+  },
+  {
+   "L": 16384,
+   "S": -5.604635201850001,
+   "ci": [
+    -5.2507354726,
+    -4.848041047899998
+   ],
+   "dt": -5.049156649899999,
+   "f": 0.1,
+   "n": 20,
+   "q": null
+  },
+  {
+   "L": 16384,
+   "S": 6.523417285250001,
+   "ci": [
+    8.98817241025,
+    9.437655301200001
+   ],
+   "dt": 9.2098810797,
+   "f": 0.5,
+   "n": 20,
+   "q": 0.5475628192248545
+  },
+  {
+   "L": 16384,
+   "S": 17.007491198900002,
+   "ci": [
+    22.67408360785,
+    23.155672702
+   ],
+   "dt": 22.92993790335,
+   "f": 0.9,
+   "n": 20,
+   "q": 0.3170359005640377
+  }
+ ],
+ "mae": {
+  "v1_delta_t": 2.3767286978142796,
+  "v2_S": 0.5564693086868389,
+  "v2_delta_t": 0.3987213628867136,
+  "v2_logging_before_fault": 0.49692529961033105
+ },
+ "matrix": {
+  "naive_retry|decrement|ACK_LOST": [
+   0,
+   9,
+   9
+  ],
+  "naive_retry|decrement|DURING_GENERATION": [
+   9,
+   9,
+   0
+  ],
+  "naive_retry|decrement|POST_CONTEXT_COMMIT": [
+   0,
+   9,
+   9
+  ],
+  "naive_retry|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": [
+   0,
+   9,
+   9
+  ],
+  "naive_retry|decrement|PRE_DISPATCH": [
+   9,
+   9,
+   0
+  ],
+  "naive_retry|external|ACK_LOST": [
+   0,
+   9,
+   9
+  ],
+  "naive_retry|external|DURING_GENERATION": [
+   9,
+   9,
+   0
+  ],
+  "naive_retry|external|POST_CONTEXT_COMMIT": [
+   0,
+   9,
+   9
+  ],
+  "naive_retry|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": [
+   0,
+   9,
+   9
+  ],
+  "naive_retry|external|PRE_DISPATCH": [
+   0,
+   9,
+   0
+  ],
+  "naive_retry|idempotent|ACK_LOST": [
+   9,
+   9,
+   0
+  ],
+  "naive_retry|idempotent|DURING_GENERATION": [
+   9,
+   9,
+   0
+  ],
+  "naive_retry|idempotent|POST_CONTEXT_COMMIT": [
+   9,
+   9,
+   0
+  ],
+  "naive_retry|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": [
+   9,
+   9,
+   0
+  ],
+  "naive_retry|idempotent|PRE_DISPATCH": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|decrement|ACK_LOST": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|decrement|DURING_GENERATION": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|decrement|DURING_RECOVERY": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|decrement|POST_CONTEXT_COMMIT": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|decrement|PRE_DISPATCH": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|external|ACK_LOST": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|external|DURING_GENERATION": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|external|POST_CONTEXT_COMMIT": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|external|PRE_DISPATCH": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|idempotent|ACK_LOST": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|idempotent|DURING_GENERATION": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|idempotent|DURING_RECOVERY": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|idempotent|POST_CONTEXT_COMMIT": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": [
+   9,
+   9,
+   0
+  ],
+  "outcomeserve|idempotent|PRE_DISPATCH": [
+   9,
+   9,
+   0
+  ],
+  "restart|decrement|ACK_LOST": [
+   0,
+   9,
+   9
+  ],
+  "restart|decrement|DURING_GENERATION": [
+   0,
+   9,
+   18
+  ],
+  "restart|decrement|POST_CONTEXT_COMMIT": [
+   0,
+   9,
+   21
+  ],
+  "restart|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": [
+   0,
+   9,
+   27
+  ],
+  "restart|decrement|PRE_DISPATCH": [
+   0,
+   9,
+   18
+  ],
+  "restart|external|ACK_LOST": [
+   0,
+   9,
+   9
+  ],
+  "restart|external|DURING_GENERATION": [
+   0,
+   9,
+   18
+  ],
+  "restart|external|POST_CONTEXT_COMMIT": [
+   0,
+   9,
+   21
+  ],
+  "restart|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": [
+   0,
+   9,
+   27
+  ],
+  "restart|external|PRE_DISPATCH": [
+   0,
+   9,
+   18
+  ],
+  "restart|idempotent|ACK_LOST": [
+   9,
+   9,
+   0
+  ],
+  "restart|idempotent|DURING_GENERATION": [
+   0,
+   9,
+   21
+  ],
+  "restart|idempotent|POST_CONTEXT_COMMIT": [
+   0,
+   9,
+   21
+  ],
+  "restart|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": [
+   0,
+   9,
+   21
+  ],
+  "restart|idempotent|PRE_DISPATCH": [
+   0,
+   9,
+   21
+  ],
+  "transcript_checkpoint|decrement|ACK_LOST": [
+   0,
+   9,
+   9
+  ],
+  "transcript_checkpoint|decrement|DURING_GENERATION": [
+   9,
+   9,
+   0
+  ],
+  "transcript_checkpoint|decrement|POST_CONTEXT_COMMIT": [
+   9,
+   9,
+   0
+  ],
+  "transcript_checkpoint|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": [
+   0,
+   9,
+   9
+  ],
+  "transcript_checkpoint|decrement|PRE_DISPATCH": [
+   9,
+   9,
+   0
+  ],
+  "transcript_checkpoint|external|ACK_LOST": [
+   0,
+   9,
+   9
+  ],
+  "transcript_checkpoint|external|DURING_GENERATION": [
+   9,
+   9,
+   0
+  ],
+  "transcript_checkpoint|external|POST_CONTEXT_COMMIT": [
+   9,
+   9,
+   0
+  ],
+  "transcript_checkpoint|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": [
+   0,
+   9,
+   9
+  ],
+  "transcript_checkpoint|external|PRE_DISPATCH": [
+   0,
+   9,
+   0
+  ],
+  "transcript_checkpoint|idempotent|ACK_LOST": [
+   9,
+   9,
+   0
+  ],
+  "transcript_checkpoint|idempotent|DURING_GENERATION": [
+   9,
+   9,
+   0
+  ],
+  "transcript_checkpoint|idempotent|POST_CONTEXT_COMMIT": [
+   9,
+   9,
+   0
+  ],
+  "transcript_checkpoint|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": [
+   9,
+   9,
+   0
+  ],
+  "transcript_checkpoint|idempotent|PRE_DISPATCH": [
+   9,
+   9,
+   0
+  ]
+ },
+ "model": [
+  {
+   "cell": "p2k-f10",
+   "measured_S": -1.0438576421999999,
+   "measured_delta_t": -0.9325535761000001,
+   "v1_delta_t": 0.46841439978541605,
+   "v2_S": -1.1741358705875582,
+   "v2_delta_t": -1.0410507109577274
+  },
+  {
+   "cell": "p2k-f50",
+   "measured_S": 1.2350859727999999,
+   "measured_delta_t": 1.7136682894499997,
+   "v1_delta_t": 2.8903927841192956,
+   "v2_S": 1.2478425137463214,
+   "v2_delta_t": 1.982534683912068
+  },
+  {
+   "cell": "p2k-f90",
+   "measured_S": 3.8278176137499997,
+   "measured_delta_t": 5.01388944995,
+   "v1_delta_t": 5.584104760724621,
+   "v2_S": 3.9415544903516473,
+   "v2_delta_t": 5.388679866279857
+  },
+  {
+   "cell": "p8k-f10",
+   "measured_S": -3.061064852749999,
+   "measured_delta_t": -2.76845674325,
+   "v1_delta_t": 0.8592309177849411,
+   "v2_S": -3.4768167555623566,
+   "v2_delta_t": -3.0743818556350933
+  },
+  {
+   "cell": "p8k-f50",
+   "measured_S": 2.3347659413499993,
+   "measured_delta_t": 3.6661863874000002,
+   "v1_delta_t": 6.32566537163401,
+   "v2_S": 1.989617698286711,
+   "v2_delta_t": 4.07105856993962
+  },
+  {
+   "cell": "p8k-f90",
+   "measured_S": 7.6364224255,
+   "measured_delta_t": 11.0119140357,
+   "v1_delta_t": 12.15633819677936,
+   "v2_S": 7.820290523432062,
+   "v2_delta_t": 11.691563562037164
+  },
+  {
+   "cell": "p16k-f10",
+   "measured_S": -5.604635201850001,
+   "measured_delta_t": -5.049156649899999,
+   "v1_delta_t": 1.5613860302345846,
+   "v2_S": -6.365991513745144,
+   "v2_delta_t": -5.604423626754638
+  },
+  {
+   "cell": "p16k-f50",
+   "measured_S": 6.523417285250001,
+   "measured_delta_t": 9.2098810797,
+   "v1_delta_t": 12.478009382453601,
+   "v2_S": 4.550631838473872,
+   "v2_delta_t": 8.427737645442996
+  },
+  {
+   "cell": "p16k-f90",
+   "measured_S": 17.007491198900002,
+   "measured_delta_t": 22.92993790335,
+   "v1_delta_t": 23.86232661311269,
+   "v2_S": 15.93494906913296,
+   "v2_delta_t": 23.03841899130725
+  }
+ ],
+ "rq1": {
+  "naive_retry": {
+   "completed": 72,
+   "dup": 54,
+   "n": 135,
+   "unsafe": 63
+  },
+  "outcomeserve": {
+   "abstained": 27,
+   "completed": 126,
+   "dup": 0,
+   "n": 153
+  },
+  "restart": {
+   "completed": 9,
+   "dup": 270,
+   "n": 135,
+   "unsafe": 126
+  },
+  "transcript_checkpoint": {
+   "completed": 90,
+   "dup": 36,
+   "n": 135,
+   "unsafe": 45
+  }
+ },
+ "tools": {
+  "naive_retry|decrement": [
+   18,
+   45
+  ],
+  "naive_retry|external": [
+   9,
+   45
+  ],
+  "naive_retry|idempotent": [
+   45,
+   45
+  ],
+  "outcomeserve|decrement": [
+   54,
+   54
+  ],
+  "outcomeserve|external": [
+   45,
+   45
+  ],
+  "outcomeserve|idempotent": [
+   54,
+   54
+  ],
+  "restart|decrement": [
+   0,
+   45
+  ],
+  "restart|external": [
+   0,
+   45
+  ],
+  "restart|idempotent": [
+   9,
+   45
+  ],
+  "transcript_checkpoint|decrement": [
+   27,
+   45
+  ],
+  "transcript_checkpoint|external": [
+   18,
+   45
+  ],
+  "transcript_checkpoint|idempotent": [
+   45,
+   45
+  ]
+ },
+ "verdict": {
+  "naive_retry|decrement|ACK_LOST": "bad",
+  "naive_retry|decrement|DURING_GENERATION": "ok",
+  "naive_retry|decrement|POST_CONTEXT_COMMIT": "bad",
+  "naive_retry|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad",
+  "naive_retry|decrement|PRE_DISPATCH": "ok",
+  "naive_retry|external|ACK_LOST": "bad",
+  "naive_retry|external|DURING_GENERATION": "ok",
+  "naive_retry|external|POST_CONTEXT_COMMIT": "bad",
+  "naive_retry|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad",
+  "naive_retry|external|PRE_DISPATCH": "bad",
+  "naive_retry|idempotent|ACK_LOST": "ok",
+  "naive_retry|idempotent|DURING_GENERATION": "ok",
+  "naive_retry|idempotent|POST_CONTEXT_COMMIT": "ok",
+  "naive_retry|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": "ok",
+  "naive_retry|idempotent|PRE_DISPATCH": "ok",
+  "outcomeserve|decrement|ACK_LOST": "ok",
+  "outcomeserve|decrement|DURING_GENERATION": "ok",
+  "outcomeserve|decrement|DURING_RECOVERY": "ok",
+  "outcomeserve|decrement|POST_CONTEXT_COMMIT": "ok",
+  "outcomeserve|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": "ok",
+  "outcomeserve|decrement|PRE_DISPATCH": "ok",
+  "outcomeserve|external|ACK_LOST": "stop",
+  "outcomeserve|external|DURING_GENERATION": "ok",
+  "outcomeserve|external|POST_CONTEXT_COMMIT": "ok",
+  "outcomeserve|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": "stop",
+  "outcomeserve|external|PRE_DISPATCH": "stop",
+  "outcomeserve|idempotent|ACK_LOST": "ok",
+  "outcomeserve|idempotent|DURING_GENERATION": "ok",
+  "outcomeserve|idempotent|DURING_RECOVERY": "ok",
+  "outcomeserve|idempotent|POST_CONTEXT_COMMIT": "ok",
+  "outcomeserve|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": "ok",
+  "outcomeserve|idempotent|PRE_DISPATCH": "ok",
+  "restart|decrement|ACK_LOST": "bad",
+  "restart|decrement|DURING_GENERATION": "bad",
+  "restart|decrement|POST_CONTEXT_COMMIT": "bad",
+  "restart|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad",
+  "restart|decrement|PRE_DISPATCH": "bad",
+  "restart|external|ACK_LOST": "bad",
+  "restart|external|DURING_GENERATION": "bad",
+  "restart|external|POST_CONTEXT_COMMIT": "bad",
+  "restart|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad",
+  "restart|external|PRE_DISPATCH": "bad",
+  "restart|idempotent|ACK_LOST": "ok",
+  "restart|idempotent|DURING_GENERATION": "bad",
+  "restart|idempotent|POST_CONTEXT_COMMIT": "bad",
+  "restart|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad",
+  "restart|idempotent|PRE_DISPATCH": "bad",
+  "transcript_checkpoint|decrement|ACK_LOST": "bad",
+  "transcript_checkpoint|decrement|DURING_GENERATION": "ok",
+  "transcript_checkpoint|decrement|POST_CONTEXT_COMMIT": "ok",
+  "transcript_checkpoint|decrement|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad",
+  "transcript_checkpoint|decrement|PRE_DISPATCH": "ok",
+  "transcript_checkpoint|external|ACK_LOST": "bad",
+  "transcript_checkpoint|external|DURING_GENERATION": "ok",
+  "transcript_checkpoint|external|POST_CONTEXT_COMMIT": "ok",
+  "transcript_checkpoint|external|POST_TOOL_COMMIT_PRE_RESULT_LOG": "bad",
+  "transcript_checkpoint|external|PRE_DISPATCH": "bad",
+  "transcript_checkpoint|idempotent|ACK_LOST": "ok",
+  "transcript_checkpoint|idempotent|DURING_GENERATION": "ok",
+  "transcript_checkpoint|idempotent|POST_CONTEXT_COMMIT": "ok",
+  "transcript_checkpoint|idempotent|POST_TOOL_COMMIT_PRE_RESULT_LOG": "ok",
+  "transcript_checkpoint|idempotent|PRE_DISPATCH": "ok"
+ }
+}
